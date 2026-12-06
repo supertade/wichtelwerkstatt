@@ -16,3 +16,11 @@ export const keySignIn = async (key: string): Promise<boolean> => {
   if (!error) authClient.$store.notify('$sessionSignal');
   return !error;
 };
+
+export type KeyOwner = { name: string; current: 'none' | 'same' | 'other'; currentName?: string };
+
+/** Whose key this is, and who is signed in on this device right now; null when it fits no account. */
+export const keyPeek = async (key: string): Promise<KeyOwner | null> => {
+  const { data, error } = await authClient.$fetch<KeyOwner>('/key/peek', { method: 'POST', body: { key } });
+  return error || !data ? null : data;
+};

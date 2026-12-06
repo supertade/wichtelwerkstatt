@@ -58,7 +58,7 @@ Namen verlosen, Wunschzettel teilen, anonym nachfragen und gemeinsam auspacken.
 
 | | Was geht |
 |---|---|
-| **Mitmachen** | Nur mit Namen beitreten. Jeder bekommt einen persönlichen Schlüssel-Link, der auf jedem Gerät anmeldet, auf Wunsch auch einen Passkey. |
+| **Mitmachen** | Nur mit Namen beitreten. Jeder bekommt einen persönlichen Schlüssel-Link, der auf jedem Gerät anmeldet, auf Wunsch auch einen Passkey. Ein weiteres Gerät meldet das Handy per QR-Code an. |
 | **Auslosung** | Sofort oder zu einem festen Termin, mit Ausschlüssen für Paare, Haushalte und das Vorjahr. Niemand zieht sich selbst. |
 | **Wunschzettel** | Shop-Links einfügen, Name, Bild und Preis werden ausgelesen. Reservieren verhindert doppelte Geschenke. |
 | **Zwischendurch** | Anonyme Fragen, Tipps und „Psst!“ zwischen Wichtel und Wichtelkind. Wer organisiert, sieht, wer noch kein Geschenk hat, aber nie, wer wen hat. |
@@ -76,7 +76,7 @@ Die App verschickt keine E-Mails und fragt keine ab. Vom Schlüssel-Link speiche
 | Oberfläche | Next.js 16 (Pages Router), React 19, Tailwind CSS 4, next-intl |
 | Schnittstelle | tRPC 11, Live-Bescherung über Server-Sent Events |
 | Daten | MongoDB 8 als Replica-Set, Change Streams für die Live-Ansicht |
-| Anmeldung | Better Auth mit Schlüssel-Link und Passkey |
+| Anmeldung | Better Auth mit Schlüssel-Link, Passkey und Kopplung per QR-Code |
 | Tests | Checks unter `tests/`, dazu eine komplette Familienrunde mit acht Leuten in Playwright bei jedem Push |
 
 <img src=".github/assets/airmail.svg" width="100%" alt="">

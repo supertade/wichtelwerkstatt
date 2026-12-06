@@ -1,7 +1,7 @@
 import { passkey } from '@better-auth/passkey';
 import { betterAuth, type BetterAuthPlugin } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
-import { APIError, createAuthEndpoint, createAuthMiddleware } from 'better-auth/api';
+import { APIError, createAuthEndpoint, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { setSessionCookie } from 'better-auth/cookies';
 import * as v from 'valibot';
 import { locales, PersonName } from '../schema/common';
@@ -11,6 +11,7 @@ import { requireEnv } from './env';
 import { hashKey, keyEmail, newKey } from './key';
 import { preferredLocale } from './locale';
 import { log } from './log';
+import { pairSignIn } from './pair-sign-in';
 import { consumeRateLimit } from './rate-limit';
 import { retention } from '../privacy';
 
@@ -19,6 +20,9 @@ import { retention } from '../privacy';
 const HTTP_PATHS = new Set([
   '/key/sign-up',
   '/key/sign-in',
+  '/key/peek',
+  '/pair/start',
+  '/pair/claim',
   '/passkey/generate-register-options',
   '/passkey/verify-registration',
   '/passkey/generate-authenticate-options',
@@ -67,6 +71,28 @@ const keySignIn = () =>
           return ctx.json({ key });
         }
       ),
+      // Who a key belongs to, before opening the letter (pages/k.tsx): a link alone no longer signs anyone in, so a
+      // stranger's link can't slip someone into another account. Tells the key holder nothing they couldn't see.
+      keyPeek: createAuthEndpoint(
+        '/key/peek',
+        { method: 'POST', body: v.object({ key: v.pipe(v.string(), v.maxLength(100)) }), requireHeaders: true },
+        async (ctx) => {
+          const found = await getMongoDb()
+            .collection('users')
+            .findOne<{ _id: { toHexString(): string }; name?: string }>(
+              { keyHash: hashKey(ctx.body.key) },
+              { projection: { _id: 1, name: 1 } }
+            );
+          if (!found) throw new APIError('BAD_REQUEST', { code: 'INVALID_KEY', message: 'Unknown key' });
+          const current = await getSessionFromCtx(ctx);
+          const same = current?.user.id === found._id.toHexString();
+          return ctx.json({
+            name: found.name ?? '',
+            current: !current ? ('none' as const) : same ? ('same' as const) : ('other' as const),
+            ...(current && !same && { currentName: current.user.name }),
+          });
+        }
+      ),
       keySignIn: createAuthEndpoint(
         '/key/sign-in',
         { method: 'POST', body: v.object({ key: v.pipe(v.string(), v.maxLength(100)) }), requireHeaders: true },
@@ -85,6 +111,7 @@ const keySignIn = () =>
     rateLimit: [
       { pathMatcher: (path: string) => path === '/key/sign-up', window: 10 * 60, max: 10 },
       { pathMatcher: (path: string) => path === '/key/sign-in', window: 60, max: 10 },
+      { pathMatcher: (path: string) => path === '/key/peek', window: 60, max: 10 },
     ],
   }) satisfies BetterAuthPlugin;
 
@@ -147,7 +174,7 @@ const createAuth = () => {
       // Better Auth's messages and arguments can contain tokens: message only, scrubbed.
       log: (level, message) => log[level](scrub(message)),
     },
-    plugins: [keySignIn(), passkey({ rpID: baseURL.hostname, rpName: 'Wichtelpost', origin: baseURL.origin })],
+    plugins: [keySignIn(), pairSignIn(), passkey({ rpID: baseURL.hostname, rpName: 'Wichtelpost', origin: baseURL.origin })],
   });
 };
 

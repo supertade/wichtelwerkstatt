@@ -5,7 +5,7 @@
   "stored": {
     "title": "Was gespeichert wird und warum",
     "account": "<b>Dein Konto:</b> dein Name, deine Sprache und ein Prüfwert deines Schlüssel-Links. Eine E-Mail-Adresse wird nicht abgefragt. Damit du dich anmelden kannst.",
-    "sign-in": "<b>Anmeldung:</b> dein Schlüssel-Link nur als Prüfwert (nicht lesbar), deine Passkeys (nur der öffentliche Teil) und deine Sitzungen mit IP-Adresse und Browser des Geräts. Damit dein Konto sicher bleibt.",
+    "sign-in": "<b>Anmeldung:</b> dein Schlüssel-Link nur als Prüfwert (nicht lesbar), deine Passkeys (nur der öffentliche Teil) und deine Sitzungen mit IP-Adresse und Browser des Geräts. Damit dein Konto sicher bleibt. Beim Anmelden mit dem Handy merkt sich die App höchstens 2,5 Minuten lang, welches Gerät (System und Browser) sich anmelden will.",
     "groups": "<b>Gruppen und Wichtelrunden:</b> Gruppennamen, Namen der Teilnehmenden, Ausschlüsse, Termine, ein Videocall-Link, das Budget, die Auslosung, deine Tipps, wer wen beschenkt, und deine Punkte beim Raten. Damit euer Wichteln läuft.",
     "wishes": "<b>Wunschzettel:</b> deine Wünsche mit Links, Bildern und Preisen, dazu Reservierungen, was als „Geschenk besorgt“ markiert ist, beim Versand per Post, ob es verschickt wurde und angekommen ist, sowie Tipps, Fragen und Psst!-Nachrichten. Damit dein Wichtel weiß, was er besorgen soll. Ist eine Runde vorbei, bleiben die Wunschzettel darin so erhalten, wie sie waren.",
     "addresses": "<b>Postanschriften:</b> die du einträgst, gespeichert in deinem Konto, bis du sie entfernst oder dein Konto löschst. Sichtbar nur für deinen Wichtel in einer Runde mit Versand per Post, von der Auslosung bis nach der Bescherung. Die Orga sieht, wer noch keine eingetragen hat, aber nie die Anschrift.",
