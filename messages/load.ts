@@ -14,7 +14,7 @@ export const loadMessages = async (
       [...new Set([...sharedNamespaces, ...namespaces])].map(
         async (namespace) => [
           namespace,
-          (await import(`./${locale ?? 'en'}/${namespace}.json`)).default,
+          (await import(`./${locale ?? 'de'}/${namespace}.json`)).default,
         ],
       ),
     ),

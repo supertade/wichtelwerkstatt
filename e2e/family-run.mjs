@@ -69,7 +69,26 @@ const open = async (name, device) => {
     if (!res.url().includes('/api/trpc')) return;
     try { bodies.push({ t: Date.now(), url: res.url(), text: await res.text() }); } catch {}
   });
-  return { ctx, page, bodies, save: (as = name) => ctx.storageState({ path: statePath(as) }), close: () => ctx.close() };
+  // Every live message as it arrives in the page, to tell a stalled stream from a view overwritten later.
+  await ctx.addInitScript(() => {
+    const Native = window.EventSource;
+    window.__live = [];
+    window.EventSource = class extends Native {
+      constructor(...args) {
+        super(...args);
+        this.addEventListener('message', (e) => window.__live.push(`${new Date().toISOString().slice(11, 19)} ${e.data.length}B`));
+        this.addEventListener('error', () => window.__live.push(`${new Date().toISOString().slice(11, 19)} error`));
+      }
+    };
+  });
+  // The live stream (server-sent events): when a phone misses an update, this says whether it was ever connected.
+  const streams = [];
+  const live = (req) => req.url().includes('/api/giftday/');
+  page.on('request', (req) => live(req) && streams.push(`${new Date().toISOString().slice(11, 19)} open`));
+  page.on('response', (res) => live(res.request()) && streams.push(`${new Date().toISOString().slice(11, 19)} ${res.status()}`));
+  page.on('requestfailed', (req) => live(req) && streams.push(`${new Date().toISOString().slice(11, 19)} failed ${req.failure()?.errorText}`));
+  page.on('requestfinished', (req) => live(req) && streams.push(`${new Date().toISOString().slice(11, 19)} closed`));
+  return { ctx, page, bodies, streams, save: (as = name) => ctx.storageState({ path: statePath(as) }), close: () => ctx.close() };
 };
 const fresh = async (device) => {
   const browser = (browsers.b ??= await chromium.launch({ channel: 'chromium', args: ['--lang=de-DE'] }));
@@ -107,7 +126,7 @@ const openLetter = async (page) => {
 const steps = {
   async create() {
     const t = await fresh(DESKTOP);
-    await t.page.goto('/de', { waitUntil: 'networkidle' });
+    await t.page.goto('/', { waitUntil: 'networkidle' });
     await t.page.getByRole('link', { name: /Wichteln starten/ }).first().click();
     await t.page.waitForURL('**/new');
     await t.page.waitForLoadState('networkidle');
@@ -356,13 +375,18 @@ const steps = {
       const missing = EVERYONE.filter((g) => g !== santa && !(g in shownAt));
       const slowest = Math.max(...Object.values(shownAt));
       run.latencies.push(slowest);
-      check(`Runde ${turn + 1}: Abstimmung erscheint bei allen außer ${santa} (Wichtel)`, missing.length === 0 && !(santa in shownAt), missing.length ? `fehlt bei ${missing}` : `nach spätestens ${(slowest / 1000).toFixed(1)} s`);
+      for (const g of missing) await shot(phones[g].page, `fehlt-runde${turn + 1}-${g}`);
+      const received = await Promise.all(missing.map((g) => phones[g].page.evaluate(() => window.__live.slice(-6).join(', '))));
+      const streamLog = missing.map((g, i) => `${g}: ${phones[g].streams.join(', ') || 'nie verbunden'} | Nachrichten: ${received[i] || 'keine'}`).join('; ');
+      check(`Runde ${turn + 1}: Abstimmung erscheint bei allen außer ${santa} (Wichtel)`, missing.length === 0 && !(santa in shownAt), missing.length ? `fehlt bei ${streamLog}` : `nach spätestens ${(slowest / 1000).toFixed(1)} s`);
       const unwrapText = await textOf(phones.Oma.page);
       check(`Runde ${turn + 1}: Handys zeigen „${name}“ beim Auspacken`, unwrapText.includes(name));
 
       for (const guesser of EVERYONE) {
-        if (guesser === santa) continue;
+        if (guesser === santa || missing.includes(guesser)) continue;
         const fs = phones[guesser].page.locator('fieldset').filter({ hasText: 'Dein Tipp' });
+        // Wait for the buttons: over a real network the vote can re-render right after it appeared.
+        await fs.getByRole('button').first().waitFor();
         const options = (await fs.getByRole('button').allInnerTexts()).map((o) => o.trim());
         const choice = knows(guesser, turn) && options.includes(santa) ? santa : options.find((o) => o !== santa);
         await fs.getByRole('button', { name: choice, exact: true }).click();

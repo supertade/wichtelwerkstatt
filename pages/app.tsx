@@ -59,5 +59,5 @@ export default function AppHomePage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['dashboard', 'group']) },
+  props: { messages: await loadMessages('de', ['dashboard', 'group']) },
 });

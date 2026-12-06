@@ -8,15 +8,15 @@ export type PublicPath = keyof typeof publicPages;
 export const isPublicPath = (pathname: string): pathname is PublicPath =>
   Object.hasOwn(publicPages, pathname);
 
-/** Only these pages have the language in the URL (`pages/de/`); en has no prefix. */
+/** Only these pages have the language in the URL (`pages/en/`); German, the default, has no prefix. */
 export const localePath = (pathname: PublicPath, locale: string) =>
-  `${locale === 'en' ? '' : `/${locale}`}${pathname === '/' ? '' : pathname}` || '/';
+  `${locale === 'de' ? '' : `/${locale}`}${pathname === '/' ? '' : pathname}` || '/';
 
 export const publicUrl = (pathname: PublicPath, locale: string) =>
   `${siteUrl}${localePath(pathname, locale)}`;
 
-/** The indexable page a route renders, whatever its language: `/de/privacy` is `/privacy`. */
+/** The indexable page a route renders, whatever its language: `/en/privacy` is `/privacy`. */
 export const publicPathOf = (pathname: string): PublicPath | undefined => {
-  const path = pathname.replace(/^\/de(?=\/|$)/, '') || '/';
+  const path = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
   return isPublicPath(path) ? path : undefined;
 };

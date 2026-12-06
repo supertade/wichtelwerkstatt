@@ -3,38 +3,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wichteln.juergensen.me/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/"/>
   </url>
   <url>
-    <loc>https://wichteln.juergensen.me/de</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/"/>
+    <loc>https://wichteln.juergensen.me/en</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/"/>
   </url>
   <url>
     <loc>https://wichteln.juergensen.me/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de/privacy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/privacy"/>
   </url>
   <url>
-    <loc>https://wichteln.juergensen.me/de/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de/privacy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/privacy"/>
+    <loc>https://wichteln.juergensen.me/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/privacy"/>
   </url>
   <url>
     <loc>https://wichteln.juergensen.me/pick</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de/pick"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/pick"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/pick"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en/pick"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/pick"/>
   </url>
   <url>
-    <loc>https://wichteln.juergensen.me/de/pick</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/de/pick"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/pick"/>
+    <loc>https://wichteln.juergensen.me/en/pick</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wichteln.juergensen.me/pick"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wichteln.juergensen.me/en/pick"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wichteln.juergensen.me/pick"/>
   </url>
 </urlset>

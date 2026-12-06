@@ -9,18 +9,18 @@ export const rememberLocale = (locale: string) => {
 };
 
 /**
- * A remembered switch (`NEXT_LOCALE`: the account's language, once signed in) > browser language > de.
+ * A remembered switch (`NEXT_LOCALE`: the account's language, once signed in), else German. The browser's
+ * language doesn't count: German is the default, English a switch away.
  * Self-contained: `localeScript` inlines its source to run before the first paint.
  */
 export function browserLocale(): Locale {
   const supported: typeof locales = ['de', 'en'];
   const cookie = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/)?.[1];
-  const preferred = [cookie, ...navigator.languages.map((language) => language.split('-')[0].toLowerCase())];
-  return (preferred.find((language) => supported.includes(language as Locale)) as Locale | undefined) ?? 'de';
+  return supported.includes(cookie as Locale) ? (cookie as Locale) : 'de';
 }
 
 /**
- * For app pages, whose static HTML is English: hides the page before the first paint when the
- * visitor's language is another one, until `_app` has rendered it (`data-locale-pending`).
+ * For app pages, whose static HTML is German: hides the page before the first paint when the
+ * visitor switched to another language, until `_app` has rendered it (`data-locale-pending`).
  */
-export const localeScript = `if((${browserLocale})()!=='en')document.documentElement.setAttribute('data-locale-pending','')`;
+export const localeScript = `if((${browserLocale})()!=='de')document.documentElement.setAttribute('data-locale-pending','')`;

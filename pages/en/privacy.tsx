@@ -6,5 +6,5 @@ import { ownerContact } from '../privacy';
 export { default } from '../privacy';
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { locale: 'de', messages: await loadMessages('de', ['privacy', 'seo']), owner: ownerContact() },
+  props: { locale: 'en', messages: await loadMessages('en', ['privacy', 'seo']), owner: ownerContact() },
 });

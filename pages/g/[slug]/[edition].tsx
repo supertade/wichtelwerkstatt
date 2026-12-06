@@ -32,5 +32,5 @@ export default function EditionPage() {
 export const getStaticPaths: GetStaticPaths = async () => ({ paths: [], fallback: 'blocking' });
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['group', 'wishlist', 'between', 'draw', 'giftday', 'manage', 'guess', 'account']) },
+  props: { messages: await loadMessages('de', ['group', 'wishlist', 'between', 'draw', 'giftday', 'manage', 'guess', 'account']) },
 });

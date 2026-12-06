@@ -27,5 +27,5 @@ export default function GroupSettingsPage() {
 export const getStaticPaths: GetStaticPaths = async () => ({ paths: [], fallback: 'blocking' });
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['group', 'settings', 'draw', 'create', 'guess', 'giftday']) },
+  props: { messages: await loadMessages('de', ['group', 'settings', 'draw', 'create', 'guess', 'giftday']) },
 });

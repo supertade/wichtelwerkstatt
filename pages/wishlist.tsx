@@ -19,5 +19,5 @@ export default function WishlistPage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['wishlist']) },
+  props: { messages: await loadMessages('de', ['wishlist']) },
 });

@@ -53,5 +53,5 @@ export default function KeyPage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['auth']) },
+  props: { messages: await loadMessages('de', ['auth']) },
 });

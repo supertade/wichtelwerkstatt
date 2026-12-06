@@ -42,5 +42,5 @@ export default function AccountPage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['account', 'auth']) },
+  props: { messages: await loadMessages('de', ['account', 'auth']) },
 });

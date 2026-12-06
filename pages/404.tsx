@@ -7,5 +7,5 @@ export default function NotFoundPage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['errors']) },
+  props: { messages: await loadMessages('de', ['errors']) },
 });

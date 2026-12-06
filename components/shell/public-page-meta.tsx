@@ -32,7 +32,7 @@ export const PublicPageMeta = ({ pathname }: { pathname: PublicPath }) => {
       <link
         rel="alternate"
         hrefLang="x-default"
-        href={publicUrl(pathname, 'en')}
+        href={publicUrl(pathname, 'de')}
       />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Wichtelpost" />

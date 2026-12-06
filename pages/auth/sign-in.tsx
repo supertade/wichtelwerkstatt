@@ -32,5 +32,5 @@ export default function SignInPage() {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['auth']) },
+  props: { messages: await loadMessages('de', ['auth']) },
 });

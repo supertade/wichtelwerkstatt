@@ -42,7 +42,7 @@ jobs:
       - name: Start app
         run: |
           nohup pnpm start > app.log 2>&1 &
-          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/de && break; sleep 1; done
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/ && break; sleep 1; done
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Family round (e2e)

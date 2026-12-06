@@ -1,8 +1,8 @@
 import { loadMessages } from '@/messages/load';
 import type { GetStaticProps } from 'next';
 
-export { default } from '../pick';
+export { default } from '../index';
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { locale: 'de', messages: await loadMessages('de', ['pick', 'seo']) },
+  props: { locale: 'en', messages: await loadMessages('en', ['home', 'seo']) },
 });
