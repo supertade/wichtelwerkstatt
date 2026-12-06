@@ -1,3 +1,5 @@
+import { untilClosing } from './html-text';
+
 type JsonObject = Record<string, unknown>;
 
 const isObject = (value: unknown): value is JsonObject =>
@@ -31,8 +33,13 @@ const findProduct = (node: unknown, depth = 0): JsonObject | undefined => {
 
 /** The first Product in the page's `<script type="application/ld+json">` blocks. Broken JSON is skipped. */
 export const jsonLdProduct = (html: string): JsonObject | undefined => {
-  const scripts = html.matchAll(/<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi);
-  for (const [, content] of scripts) {
+  const starts = /<script\b[^<>]*type\s*=\s*["']?application\/ld\+json["']?[^<>]*>/gi;
+  for (let start = starts.exec(html); start; start = starts.exec(html)) {
+    const from = start.index + start[0].length;
+    const content = untilClosing(html, from, 'script');
+    // No closing tag after this one means none after the later ones either.
+    if (content === undefined) return undefined;
+    starts.lastIndex = from + content.length;
     try {
       const product = findProduct(JSON.parse(content.trim()));
       if (product) return product;

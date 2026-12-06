@@ -7,6 +7,7 @@ import { AppError } from '../errors';
 import { currentGifts, giftCounts } from '../gift/marks';
 import { editionProcedure, organizerEditionProcedure, router } from '../trpc';
 import { santaWishes } from '../wishlist/wish-view';
+import { shoppingProgress } from '@/lib/gift-progress';
 
 /** By post: posting and arrival change only from the draw until gift day is over, and never in person. */
 const checkPostable = (edition: Edition) => {
@@ -117,19 +118,17 @@ export const giftRouter = router({
     return { arrived: input.arrived };
   }),
 
-  /**
-   * Organizer: the names of Santas who haven't marked a gift yet and, by post, who hasn't posted theirs. Never
-   * what anyone got, for whom, or whether it arrived.
-   */
+  /** Organizer: how many Santas still need a gift (see `shoppingProgress` for when it names them). */
   stillShopping: organizerEditionProcedure.query(async ({ ctx }) => {
     const { edition, group } = ctx;
     if (!isDrawn(edition)) return null;
-    const santas = Object.keys(edition.draw?.assignments ?? {});
-    const gifts = await currentGifts(ctx.db, edition);
-    const namesOf = (ids: string[]) =>
-      ids.map((id) => group.members.find((m) => m.id === id)?.name ?? '?').toSorted((a, b) => a.localeCompare(b));
-    const notPosted = isPosted(edition) && { notPosted: namesOf(santas.filter((id) => !gifts.get(id)?.postedAt)) };
-    return { santas: santas.length, stillShopping: namesOf(santas.filter((id) => !gifts.has(id))), ...notPosted };
+    return shoppingProgress({
+      assignments: edition.draw?.assignments ?? {},
+      gifts: await currentGifts(ctx.db, edition),
+      viewerId: ctx.member.id,
+      posted: isPosted(edition),
+      nameOf: (id) => group.members.find((m) => m.id === id)?.name ?? '?',
+    });
   }),
 
   /** "3 gifts to open": how many gifts I get, from gift day on; null before, or when my Santa marked nothing. */

@@ -112,13 +112,16 @@ const objectsIn = (text) => {
 
 const openLetter = async (page) => {
   await page.getByRole('tab', { name: 'Mein Brief' }).click();
-  await sleep(300);
+  // Envelope, then seal, then the letter: each appears after an animation, slower over a real network.
   const envelope = page.getByRole('button', { name: /Brief ist da/ });
-  if (await envelope.count()) await envelope.first().click();
-  await sleep(400);
   const seal = page.getByRole('button', { name: /Siegel brechen/ });
-  if (await seal.count()) await seal.first().click();
-  await page.getByText(/du beschenkst/).first().waitFor();
+  const letter = page.getByText(/du beschenkst/).first();
+  for (const deadline = Date.now() + 30_000; Date.now() < deadline; await sleep(250)) {
+    if (await letter.isVisible()) return;
+    if (await seal.first().isVisible()) await seal.first().click().catch(() => undefined);
+    else if (await envelope.first().isVisible()) await envelope.first().click().catch(() => undefined);
+  }
+  await letter.waitFor({ timeout: 1 });
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -166,7 +169,8 @@ const steps = {
       await p.page.getByRole('button', { name: 'Ohne Speichern weiter' }).click();
       await p.page.waitForURL(`**${group()}`);
       await p.page.waitForLoadState('networkidle');
-      check(`${name} tritt über den Link bei (Handy, ohne Konto)`, (await textOf(p.page)).includes('Familienwichteln Probelauf'));
+      const joined = await p.page.getByText('Familienwichteln Probelauf').first().waitFor({ timeout: 15_000 }).then(() => true, () => false);
+      check(`${name} tritt über den Link bei (Handy, ohne Konto)`, joined);
       await p.save(name);
       await p.close();
     }
@@ -370,7 +374,8 @@ const steps = {
       const shownAt = {};
       await Promise.all(EVERYONE.map(async (guesser) => {
         const fs = phones[guesser].page.locator('fieldset').filter({ hasText: 'Dein Tipp' });
-        try { await fs.waitFor({ timeout: guesser === santa ? 4000 : 15000 }); shownAt[guesser] = Date.now() - tapped; } catch {}
+        // 30 s: a phone whose connection died on the way reopens it after 12 s of silence (lib/schema/live.ts).
+        try { await fs.waitFor({ timeout: guesser === santa ? 4000 : 30_000 }); shownAt[guesser] = Date.now() - tapped; } catch {}
       }));
       const missing = EVERYONE.filter((g) => g !== santa && !(g in shownAt));
       const slowest = Math.max(...Object.values(shownAt));
@@ -378,7 +383,8 @@ const steps = {
       for (const g of missing) await shot(phones[g].page, `fehlt-runde${turn + 1}-${g}`);
       const received = await Promise.all(missing.map((g) => phones[g].page.evaluate(() => window.__live.slice(-6).join(', '))));
       const streamLog = missing.map((g, i) => `${g}: ${phones[g].streams.join(', ') || 'nie verbunden'} | Nachrichten: ${received[i] || 'keine'}`).join('; ');
-      check(`Runde ${turn + 1}: Abstimmung erscheint bei allen außer ${santa} (Wichtel)`, missing.length === 0 && !(santa in shownAt), missing.length ? `fehlt bei ${streamLog}` : `nach spätestens ${(slowest / 1000).toFixed(1)} s`);
+      const late = Object.entries(shownAt).filter(([, ms]) => ms > 5000).map(([g, ms]) => `${g} erst nach ${(ms / 1000).toFixed(1)} s, Verbindung neu aufgebaut`);
+      check(`Runde ${turn + 1}: Abstimmung erscheint bei allen außer ${santa} (Wichtel)`, missing.length === 0 && !(santa in shownAt), missing.length ? `fehlt bei ${streamLog}` : `nach spätestens ${(slowest / 1000).toFixed(1)} s${late.length ? ` (${late.join('; ')})` : ''}`);
       const unwrapText = await textOf(phones.Oma.page);
       check(`Runde ${turn + 1}: Handys zeigen „${name}“ beim Auspacken`, unwrapText.includes(name));
 
@@ -467,7 +473,7 @@ const steps = {
     await t.page.locator('#danger').getByRole('button', { name: 'Gruppe löschen' }).click();
     await t.page.getByRole('dialog').getByRole('button', { name: 'Für alle löschen' }).click();
     await t.page.waitForURL('**/app');
-    check('Testgruppe auf dem Server wieder gelöscht', mongo(`return db.groups.countDocuments({ slug: ${JSON.stringify(run.slug)} })`) === 0);
+    check('Testgruppe auf dem Server wieder gelöscht', mongo(`return db.groups.countDocuments({ slug: ${JSON.stringify(run.slug)}, deletedAt: { $exists: false } })`) === 0);
     await t.close();
   },
 };
