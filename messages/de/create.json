@@ -1,0 +1,66 @@
+{
+  "page-title": "Wichteln starten",
+  "step": "Schritt {step} von {total}",
+  "titles": {
+    "details": "Neue Runde",
+    "organizer": "Und wer bist du?",
+    "code": "Schau in dein Postfach"
+  },
+  "create": "Runde anlegen",
+  "errors": {
+    "RATE_LIMITED": "Das sind viele Gruppen für einen Tag. Versuch es morgen wieder.",
+    "DATE_IN_PAST": "Die Bescherung kann nicht in der Vergangenheit liegen.",
+    "INVALID_INPUT": "Im Formular stimmt etwas nicht. Prüf die Felder und versuch es noch mal.",
+    "UNAUTHENTICATED": "Deine Anmeldung ist abgelaufen. Öffne deinen Schlüssel-Link noch mal.",
+    "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+  },
+  "details": {
+    "kind": {
+      "label": "Welche Sorte Post?",
+      "secretSanta": "Klassisch",
+      "whiteElephant": "Klauwichteln",
+      "conspiracy": "Gemeinsam schenken",
+      "subtitle": {
+        "secretSanta": "Alle ziehen heimlich einen Namen und beschenken genau diese Person.",
+        "whiteElephant": "Alle bringen ein Geschenk mit. Reihum wird ausgepackt oder schon Ausgepacktes geklaut.",
+        "conspiracy": "Für jede Person planen alle anderen zusammen ein Geschenk, ohne dass sie es mitbekommt."
+      }
+    },
+    "name": "Wie heißt eure Runde?",
+    "name-placeholder": "z. B. Familie Sommer",
+    "next": "Weiter zu den Leuten",
+    "gift-day": {
+      "legend": "Wann ist Bescherung?",
+      "time": "Uhrzeit"
+    },
+    "exchange": {
+      "label": "Wo wird beschert?",
+      "inPerson": "Unterm Baum",
+      "online": "Im Videocall",
+      "inPerson-help": "Alle bringen ihr Geschenk zur Bescherung mit.",
+      "online-help": "Geschenke gehen per Post, dafür trägt jede Person eine Anschrift ein. Ausgepackt wird zusammen im Videocall."
+    },
+    "budget": {
+      "legend": "Budget pro Geschenk",
+      "max": "bis",
+      "from": "von"
+    }
+  },
+  "organizer": {
+    "name": "Dein Name",
+    "name-help": "Diesen Namen sehen alle in der Gruppe.",
+    "email": "Deine E-Mail",
+    "email-help": "Wir schicken dir einen Code, um zu prüfen, dass du es bist.",
+    "signed-in": "Du bist angemeldet als {email}.",
+    "send-code": "Code per E-Mail schicken",
+    "back": "Zurück"
+  },
+  "share": {
+    "title": "{group} ist bereit!",
+    "description": "Teil den Link mit Familie oder Freunden, z.B. im Gruppenchat.",
+    "later": "Den Link findest du auch auf der Gruppenseite.",
+    "go-to-group": "Zur Gruppe"
+  },
+  "intro": "Bis die Lose gezogen sind, lässt sich alles noch ändern.",
+  "close": "Schließen"
+}

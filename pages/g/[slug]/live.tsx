@@ -1,0 +1,31 @@
+import { LiveStage } from '@/components/giftday/live-stage';
+import { useTRPC } from '@/lib/client/trpc';
+import { loadMessages } from '@/messages/load';
+import { useQuery } from '@tanstack/react-query';
+import type { GetStaticPaths, GetStaticProps } from 'next';
+import { useTranslations } from 'next-intl';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+
+/** /g/[slug]/live: members follow the presenter on their phone and guess at each turn. */
+export default function LivePage() {
+  const t = useTranslations('giftday.live');
+  const slug = String(useRouter().query.slug ?? '');
+  // Read from the cache the page's component fills: no request of its own.
+  const group = useQuery({ ...useTRPC().group.get.queryOptions({ groupSlug: slug }), enabled: false });
+  return (
+    <>
+      <Head>
+        <title>{[t('page-title'), group.data?.name, 'Wichtelpost'].filter(Boolean).join(' · ')}</title>
+      </Head>
+      <LiveStage key={slug} groupSlug={slug} />
+    </>
+  );
+}
+
+// Same as /g/[slug]: one static shell per path on first request, no database.
+export const getStaticPaths: GetStaticPaths = async () => ({ paths: [], fallback: 'blocking' });
+
+export const getStaticProps: GetStaticProps = async () => ({
+  props: { messages: await loadMessages('en', ['giftday', 'group', 'guess']) },
+});

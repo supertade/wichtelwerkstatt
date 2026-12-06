@@ -1,0 +1,87 @@
+import { ObjectId } from 'mongodb';
+import { retention } from '../../privacy';
+import type { Collections } from '../db';
+import { getMongoDb } from '../db';
+import { deleteWishImage } from '../import/wish-images';
+import { isoDate, monthsBefore } from './dates';
+import { cleanUpInactiveGroups } from './inactive-groups';
+
+const HOUR = 60 * 60 * 1000;
+/** Imported images that never made it onto a wish (29 Findings). */
+const ORPHAN_IMAGE_HOURS = 24;
+/** Deleted tips and board posts: kept only for the author's undo. */
+const DELETED_TIP_HOURS = 24;
+
+/**
+ * Editions without a gift day (58: migrated; or never set) that ended before `before`: marked done, or
+ * the group's next edition started. The group's latest edition doesn't end this way: it goes with the
+ * group once that's inactive (`inactiveGroupMonths`).
+ */
+const endedWithoutGiftDay = async (db: Collections, before: Date) => {
+  const editions = await db.editions
+    .aggregate<{ _id: string }>([
+      { $match: { giftDay: { $exists: false } } },
+      {
+        $lookup: {
+          from: 'editions',
+          localField: 'groupId',
+          foreignField: 'groupId',
+          let: { number: '$number' },
+          pipeline: [{ $match: { $expr: { $gt: ['$number', '$$number'] }, createdAt: { $lt: before } } }, { $limit: 1 }, { $project: { _id: 1 } }],
+          as: 'next',
+        },
+      },
+      { $match: { $or: [{ 'statusChangedAt.done': { $lt: before } }, { 'next.0': { $exists: true } }] } },
+      { $project: { _id: 1 } },
+    ])
+    .toArray();
+  return editions.map((edition) => edition._id);
+};
+
+/** Claims, gifts marked, guesses, tips, questions, Psst!s and digests: `editionMessagesMonths` after gift day (or the end, without one). */
+const deleteEditionMessages = async (db: Collections, now: Date) => {
+  const cutoff = monthsBefore(now, retention.editionMessagesMonths);
+  const pastGiftDay = await db.editions.find({ 'giftDay.date': { $lt: isoDate(cutoff) } }, { projection: { _id: 1 } }).toArray();
+  const ids = [...pastGiftDay.map((e) => e._id), ...(await endedWithoutGiftDay(db, cutoff))];
+  const inEditions = { editionId: { $in: ids } };
+  const results = await Promise.all([
+    db.claims.deleteMany(inEditions),
+    db.gifts.deleteMany(inEditions),
+    db.guesses.deleteMany(inEditions),
+    db.tips.deleteMany(inEditions),
+    db.questions.deleteMany(inEditions),
+    db.nudges.deleteMany(inEditions),
+    db.wishlistNotifications.deleteMany(inEditions),
+  ]);
+  return results.reduce((sum, result) => sum + result.deletedCount, 0);
+};
+
+const deleteOrphanImages = async (now: Date) => {
+  const orphans = await getMongoDb()
+    .collection<{ _id: ObjectId }>('wishImages.files')
+    .aggregate<{ _id: ObjectId }>([
+      { $match: { uploadDate: { $lt: new Date(now.getTime() - ORPHAN_IMAGE_HOURS * HOUR) } } },
+      {
+        $lookup: {
+          from: 'wishes',
+          let: { id: { $toString: '$_id' } },
+          pipeline: [{ $match: { $expr: { $in: ['$$id', { $ifNull: ['$links.imageId', []] }] } } }, { $limit: 1 }],
+          as: 'wishes',
+        },
+      },
+      { $match: { wishes: { $size: 0 } } },
+      { $limit: 500 },
+      { $project: { _id: 1 } },
+    ])
+    .toArray();
+  for (const file of orphans) await deleteWishImage(file._id.toHexString());
+  return orphans.length;
+};
+
+/** Retention, with the periods from lib/privacy.ts that /privacy shows. Daily. */
+export const runRetention = async (db: Collections, now: Date) => ({
+  editionMessages: await deleteEditionMessages(db, now),
+  deletedTips: (await db.tips.deleteMany({ deletedAt: { $lt: new Date(now.getTime() - DELETED_TIP_HOURS * HOUR) } })).deletedCount,
+  orphanImages: await deleteOrphanImages(now),
+  ...(await cleanUpInactiveGroups(db, now)),
+});

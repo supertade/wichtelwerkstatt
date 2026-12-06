@@ -1,0 +1,109 @@
+{
+  "hero": {
+    "eyebrow": "For family, friends and team",
+    "title": "Ho ho <red>hush.</red>",
+    "lead": "You send one link to the group chat, Wichtelpost draws the names. Wishlists, anonymous questions and the gift day are all in one place.",
+    "cta": "Start a Secret Santa",
+    "how-it-works": "How a round works",
+    "claims": "In short",
+    "claim": {
+      "link": "Join by link, no account",
+      "self": "Nobody draws themselves",
+      "browser": "Runs in the browser, no app needed"
+    },
+    "letter": {
+      "from": "Wichtelpost · The Smiths",
+      "alone": "Please open on your own",
+      "budget": "€50",
+      "postmark": "Drawn 20.11. North Pole",
+      "you-give": "You're giving to …",
+      "name": "Daniel",
+      "north-pole": "North Pole",
+      "line": "Budget €30–50, gift day on the 24th."
+    },
+    "claim-wide": {
+      "link": "Join without an account",
+      "self": "Nobody draws themselves",
+      "browser": "Runs in the browser"
+    }
+  },
+  "games": {
+    "title": "Three kinds of post",
+    "lead": "You pick one when you create the round. Steps and hints follow it.",
+    "secretSanta": {
+      "title": "Classic",
+      "description": "Everyone secretly draws a name and gives that person a gift."
+    },
+    "whiteElephant": {
+      "title": "White elephant",
+      "description": "Everyone brings a gift. In turn, you unwrap one or steal one."
+    },
+    "conspiracy": {
+      "title": "Gift together",
+      "description": "For each person, everyone else plans one gift together.",
+      "description-wide": "For each person, the rest of the group plans one gift together."
+    }
+  },
+  "steps": {
+    "title": "The way of the post",
+    "start": {
+      "title": "Create a round",
+      "description": "Name, date, budget. Send the link or QR code to your group chat."
+    },
+    "draw": {
+      "title": "Draw names",
+      "description": "Once everyone's in, names are drawn. Each person gets their own envelope."
+    },
+    "wishlists": {
+      "title": "Wish and ask",
+      "description": "Write a wishlist, ask anonymously, leave tips for others."
+    },
+    "gift-day": {
+      "title": "Gift day",
+      "description": "In person or on a video call. Before that, guess who was whose Santa."
+    }
+  },
+  "wishlist": {
+    "title": "One wishlist for all groups",
+    "lead": "Write it once, share it per group. You never see what's taken.",
+    "dear": "Dear Santa,",
+    "wishes": {
+      "one": "Moka pot, 6 cups",
+      "two": "Wool socks, 9–12",
+      "three": "Surprise me!"
+    }
+  },
+  "questions": {
+    "title": "Ask without giving yourself away",
+    "lead": "Your Santa asks anonymously, you answer. Others can leave tips.",
+    "santa": "Your Santa",
+    "question": "Tea or coffee?",
+    "answer": "Coffee. With oat milk, please.",
+    "tip-label": "Psst, a tip from the group",
+    "tip": "She's been looking at green scarves for weeks."
+  },
+  "faq": {
+    "title": "Questions",
+    "account": {
+      "question": "Does everyone need an account?",
+      "answer": "No. Joining by link takes just a name, and you get a personal key link. No email, no password, no app."
+    },
+    "apart": {
+      "question": "Can I keep couples apart?",
+      "answer": "Yes. In the round's settings you choose who shouldn't draw each other."
+    },
+    "secret": {
+      "question": "Who sees who drew whom?",
+      "answer": "Nobody, not even the organizer. It's revealed at the gift day."
+    },
+    "cost": {
+      "question": "What does it cost?",
+      "answer": "Nothing. Wichtelpost runs on our own server, without ads."
+    }
+  },
+  "closing": {
+    "title": "The Santa is waiting for the go.",
+    "lead": "Create a round, send the link. Names are drawn once everyone's in.",
+    "cta": "Start a Secret Santa"
+  }
+}

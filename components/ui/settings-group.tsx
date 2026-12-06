@@ -1,0 +1,135 @@
+import { cn } from '@/lib/utils';
+import type { LucideIcon } from 'lucide-react';
+import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react';
+import { DisclosureCard } from './disclosure-card';
+import { IconTile, type Tone } from './icon-tile';
+import { Label } from './label';
+
+type SettingsGroupProps = {
+  title: string;
+  description?: ReactNode;
+  icon?: LucideIcon;
+  tone?: Tone;
+  /** `plain` inside something that's already framed, like a dialog: no card, an h3. */
+  variant?: 'card' | 'plain';
+  /** Starts closed, unless the URL hash names its `id`: for what's rarely changed. Card only. */
+  collapsible?: boolean;
+  /** Coral, for what can't be undone. Card only. */
+  danger?: boolean;
+  id?: string;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Related settings under one heading, most important first: each child is a `SettingsRow` (or any block), divided. */
+export const SettingsGroup = ({ title, description, icon, tone = 'primary-muted', variant = 'card', collapsible = false, danger = false, id, className, children }: SettingsGroupProps) => {
+  const headingId = useId();
+  const details = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!collapsible || !id) return;
+    const openIfTargeted = () => {
+      if (location.hash === `#${id}` && details.current) details.current.open = true;
+    };
+    openIfTargeted();
+    window.addEventListener('hashchange', openIfTargeted);
+    return () => window.removeEventListener('hashchange', openIfTargeted);
+  }, [collapsible, id]);
+  const plain = variant === 'plain';
+  const Heading = plain ? 'h3' : 'h2';
+  const header = (
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="flex items-center gap-3">
+        {icon && <IconTile icon={icon} tone={tone} className={plain ? 'size-8' : undefined} />}
+        <Heading id={headingId} className={plain ? 'text-base font-bold' : 'font-heading text-xl leading-tight font-bold'}>
+          {title}
+        </Heading>
+      </div>
+      {description && <div className="text-sm text-muted">{description}</div>}
+    </div>
+  );
+  const rows = (
+    <div
+      className={cn(
+        'flex flex-col divide-y-2 divide-dashed divide-tan',
+        plain ? '*:py-3 *:first:pt-0 *:last:pb-0' : 'border-t-2 border-dashed border-outline *:px-6 *:py-4'
+      )}
+    >
+      {children}
+    </div>
+  );
+
+  if (plain) {
+    return (
+      <section id={id} aria-labelledby={headingId} className={cn('flex flex-col gap-3', className)}>
+        {header}
+        {rows}
+      </section>
+    );
+  }
+  // On coral, muted text is ink and the header keeps the coral on hover: grey text, and ink on the dark
+  // theme's page fill, are under 4.5:1.
+  const tint = cn(danger && 'bg-coral [--color-muted:var(--color-ink)] [&>summary:hover]:bg-transparent', className);
+  if (collapsible) {
+    return (
+      <DisclosureCard ref={details} id={id} title={title} description={description} icon={icon} tone={tone} className={tint}>
+        {children}
+      </DisclosureCard>
+    );
+  }
+  return (
+    <section id={id} aria-labelledby={headingId} className={cn('scroll-mt-8 bg-surface text-ink bordered shadow-md', tint)}>
+      <div className="p-6">{header}</div>
+      {rows}
+    </section>
+  );
+};
+
+type SettingsRowProps = {
+  label: ReactNode;
+  description?: ReactNode;
+  /** The control's id: the label names it, and it should set `aria-describedby={settingsHelpId(id)}`. Leave out when the control names itself (a button). */
+  htmlFor?: string;
+  /** The control, beside the label; it wraps under it when there's no room. */
+  children?: ReactNode;
+  /** Shown under the label and control, full width: an editor or a list. */
+  below?: ReactNode;
+};
+
+export const settingsHelpId = (controlId: string) => `${controlId}-help`;
+
+/** Inside the wide settings panels (design/wichtelpost-web WebEinstellungen): larger titles and descriptions. */
+export const WideSettingsRows = createContext(false);
+
+/** One setting: what it is and what it does on the left, its control on the right. */
+export const SettingsRow = ({ label, description, htmlFor, children, below }: SettingsRowProps) => {
+  const wide = useContext(WideSettingsRows);
+  const rowId = useId();
+  const labelId = `${rowId}-label`;
+  const descriptionId = htmlFor ? settingsHelpId(htmlFor) : `${rowId}-help`;
+  // A labelled control already carries the name; a group would say it twice.
+  const group = htmlFor ? {} : { role: 'group', 'aria-labelledby': labelId, 'aria-describedby': description ? descriptionId : undefined };
+  return (
+    <div {...group} className="flex flex-col gap-4">
+      <div className={cn('flex flex-wrap items-center justify-between gap-x-6 gap-y-3', wide && 'gap-y-3.5')}>
+        <div className={cn('flex min-w-0 flex-1 basis-40 flex-col gap-1', wide && 'basis-80')}>
+          {htmlFor ? (
+            <Label htmlFor={htmlFor} className={wide ? 'text-[18px] leading-[normal] font-black' : 'text-base'}>
+              {label}
+            </Label>
+          ) : (
+            <span id={labelId} className={wide ? 'text-[18px] font-black' : 'leading-snug font-black'}>
+              {label}
+            </span>
+          )}
+          {description && (
+            <p id={descriptionId} className={wide ? 'text-[15px] leading-normal font-bold text-muted' : 'text-sm font-bold text-muted'}>
+              {description}
+            </p>
+          )}
+        </div>
+        {children && <div className="shrink-0">{children}</div>}
+      </div>
+      {below}
+    </div>
+  );
+};

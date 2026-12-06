@@ -1,0 +1,66 @@
+{
+  "page-title": "Start a Secret Santa",
+  "step": "Step {step} of {total}",
+  "titles": {
+    "details": "New round",
+    "organizer": "And you are?",
+    "code": "Check your email"
+  },
+  "create": "Create round",
+  "errors": {
+    "RATE_LIMITED": "That's a lot of groups for one day. Try again tomorrow.",
+    "DATE_IN_PAST": "Gift day can't be in the past.",
+    "INVALID_INPUT": "Something in the form doesn't look right. Check the fields and try again.",
+    "UNAUTHENTICATED": "Your sign-in expired. Send yourself a new code.",
+    "INTERNAL": "Something went wrong on our side. Try again in a moment."
+  },
+  "details": {
+    "kind": {
+      "label": "Which kind of post?",
+      "secretSanta": "Classic",
+      "whiteElephant": "White Elephant",
+      "conspiracy": "Gift together",
+      "subtitle": {
+        "secretSanta": "Everyone secretly draws a name and gives that person a gift.",
+        "whiteElephant": "Everyone brings a gift. In turn, you unwrap one or steal an opened one.",
+        "conspiracy": "For each person, everyone else plans one gift together, without them knowing."
+      }
+    },
+    "name": "What is your round called?",
+    "name-placeholder": "e.g. The Smiths",
+    "next": "On to the people",
+    "gift-day": {
+      "legend": "When's gift day?",
+      "time": "Time"
+    },
+    "exchange": {
+      "label": "Where do you unwrap?",
+      "inPerson": "Under the tree",
+      "online": "On a video call",
+      "inPerson-help": "Everyone brings their gift to the gift day.",
+      "online-help": "Gifts go by post, so everyone adds an address. You unwrap together on a video call."
+    },
+    "budget": {
+      "legend": "Budget per gift",
+      "max": "to",
+      "from": "from"
+    }
+  },
+  "organizer": {
+    "name": "Your name",
+    "name-help": "Everyone in the group sees this name. Already have an account? We'll use its name.",
+    "email": "Your email",
+    "email-help": "We'll send you a code to check it's you. Nothing gets sent to anyone else.",
+    "signed-in": "You're signed in as {email}.",
+    "send-code": "Email me a code",
+    "back": "Back"
+  },
+  "share": {
+    "title": "{group} is ready!",
+    "description": "Share the link with your family or friends, or invite them by email.",
+    "later": "You'll find the link on the group page too.",
+    "go-to-group": "Go to your group"
+  },
+  "intro": "Until names are drawn, you can still change everything.",
+  "close": "Close"
+}

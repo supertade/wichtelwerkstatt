@@ -1,0 +1,47 @@
+{
+  "title": "Datenschutz",
+  "updated": "Stand: {date}",
+  "intro": "Die Wichtelpost ist eine kleine Wichtel-App für Familie und Freunde. Gespeichert wird nur, was euer Wichteln braucht. Nichts wird verkauft, niemand wird getrackt.",
+  "stored": {
+    "title": "Was gespeichert wird und warum",
+    "account": "<b>Dein Konto:</b> dein Name, deine Sprache und ein Prüfwert deines Schlüssel-Links. Eine E-Mail-Adresse wird nicht abgefragt. Damit du dich anmelden kannst.",
+    "sign-in": "<b>Anmeldung:</b> dein Schlüssel-Link nur als Prüfwert (nicht lesbar), deine Passkeys (nur der öffentliche Teil) und deine Sitzungen mit IP-Adresse und Browser des Geräts. Damit dein Konto sicher bleibt.",
+    "groups": "<b>Gruppen und Wichtelrunden:</b> Gruppennamen, Namen der Teilnehmenden, Ausschlüsse, Termine, ein Videocall-Link, das Budget, die Auslosung, deine Tipps, wer wen beschenkt, und deine Punkte beim Raten. Damit euer Wichteln läuft.",
+    "wishes": "<b>Wunschzettel:</b> deine Wünsche mit Links, Bildern und Preisen, dazu Reservierungen, was als „Geschenk besorgt“ markiert ist, beim Versand per Post, ob es verschickt wurde und angekommen ist, sowie Tipps, Fragen und Psst!-Nachrichten. Damit dein Wichtel weiß, was er besorgen soll. Ist eine Runde vorbei, bleiben die Wunschzettel darin so erhalten, wie sie waren.",
+    "addresses": "<b>Postanschriften:</b> die du einträgst, gespeichert in deinem Konto, bis du sie entfernst oder dein Konto löschst. Sichtbar nur für deinen Wichtel in einer Runde mit Versand per Post, von der Auslosung bis nach der Bescherung. Die Orga sieht, wer noch keine eingetragen hat, aber nie die Anschrift.",
+    "emails": "<b>E-Mails:</b> Die Wichtelpost verschickt keine E-Mails.",
+    "cookies": "<b>Cookies:</b> eins, damit du angemeldet bleibst, und eins für deine Sprache. Keine Tracking- oder Werbe-Cookies, keine Statistik, deshalb auch kein Cookie-Banner."
+  },
+  "basis": "Die Daten werden verwendet, um dir die Wichtelpost bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Anmeldeschutz und Begrenzung von Anfragen beruhen auf dem berechtigten Interesse, die App sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO).",
+  "retention": {
+    "title": "Wie lange gespeichert wird",
+    "sign-in": "Einmal-Codes laufen nach {minutes} Minuten ab.",
+    "sessions": "Nach {days} Tagen ohne Besuch wirst du abgemeldet.",
+    "edition-messages": "Reservierungen, als besorgt markierte Geschenke, Tipps, Fragen und Psst!-Nachrichten werden {months} Monate nach der Bescherung gelöscht. Ohne Bescherungstermin zählt das Ende der Runde oder der Start der nächsten.",
+    "results": "Punkte beim Raten und wer den eigenen Wichtel erraten hat, bleiben pro Runde erhalten, solange es die Gruppe gibt. Wenn du dein Konto löschst, werden deine entfernt.",
+    "draw": "Die Auslosung bleibt erhalten, solange es die Gruppe gibt: Ist eine Runde vorbei, sehen alle Beteiligten, wer wen beschenkt hat, und niemand bekommt zweimal hintereinander dasselbe Wichtelkind.",
+    "wishlists": "Ist eine Runde vorbei, bleibt jeder Wunschzettel darin so erhalten, wie er war (ohne Bilder), solange es die Gruppe gibt. Wenn du dein Konto löschst, wird deiner entfernt.",
+    "groups": "Gruppen ohne Aktivität seit {months} Monaten werden gelöscht.",
+    "account": "Dein Konto und dein Wunschzettel bleiben, bis du sie löschst.",
+    "errors": "Fehlerberichte werden spätestens nach {days} Tagen gelöscht.",
+    "emails": "Es werden keine E-Mails verschickt, also auch keine Versandprotokolle gespeichert ({days} Tage wären die Frist).",
+    "logs": "Server-Logs enthalten keine Namen und keine Wünsche."
+  },
+  "processors": {
+    "title": "Wer beim Betrieb hilft",
+    "intro": "Die Wichtelpost läuft auf einem eigenen, gemieteten Server. Externe Dienste kommen nicht zum Einsatz:",
+    "hosting": "<b>Hosting:</b> ein gemieteter Server, auf dem App und Server-Logs liegen.",
+    "database": "<b>Datenbank:</b> läuft auf demselben Server.",
+    "errors": "<b>Fehlerberichte:</b> nur im Server-Log, nichts wird nach außen geschickt.",
+    "own-logs": "Der Server-Anbieter hält eigene Logs und Sicherungen für begrenzte Zeit nach seinen eigenen Bedingungen."
+  },
+  "rights": {
+    "title": "Deine Rechte",
+    "account": "Auf deiner <link>Kontoseite</link> kannst du alle deine Daten herunterladen und dein Konto löschen. Dabei werden deine Wünsche, Mitgliedschaften und Tipps entfernt; die Auslosungen der anderen funktionieren weiter.",
+    "other": "Du kannst auch Auskunft verlangen, Daten berichtigen lassen oder der Verwendung widersprechen. Und du kannst dich jederzeit bei einer Datenschutzaufsichtsbehörde beschweren."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "text": "Verantwortlich für die Wichtelpost und deine Daten ist {controller}. Fragen oder Anliegen? Schreib an <link>{email}</link>."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "page-title": "Group",
+  "load-failed": "We couldn't load this group. Check your connection and try again.",
+  "summary": {
+    "gift-day": "Gift day",
+    "no-gift-day": "Not set yet",
+    "online": "Celebrating online",
+    "budget": "{budget} budget",
+    "no-budget": "No budget",
+    "draw-on": "Names are drawn on {date}",
+    "drawn": "Names are drawn",
+    "wishlist-by": "Wishlists ready by {date}",
+    "post-by": "Post gifts by {date}",
+    "drawn-on": "Names drawn on {date}",
+    "at-place": "at {place}",
+    "oclock": "{time}",
+    "in": "in {when}",
+    "today": "today"
+  },
+  "people": {
+    "title": "People",
+    "organizer": "Organizer",
+    "owner": "Owner",
+    "you": "You",
+    "status": {
+      "invited": "Invited",
+      "requested": "Wants to join",
+      "declined": "Sits this one out",
+      "removed": "Left"
+    },
+    "bounced": "Email bounced: check the address",
+    "manage": "Invite and manage people"
+  },
+  "requests": {
+    "title": "{count, plural, one {# person wants} other {# people want}} to join",
+    "approve": "Let in",
+    "reject": "Decline",
+    "wide-label": "Request to join",
+    "knock": "Knock, knock",
+    "wants-in": "{name} wants to join",
+    "via-link": "via the invite link"
+  },
+  "share": {
+    "title": "Invite people",
+    "joined": "{count, plural, one {# person has} other {# people have}} joined",
+    "revoked": "The join link is off.",
+    "link-label": "Join link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copy-failed": "Couldn't copy. Select the link and copy it yourself.",
+    "share": "Share",
+    "share-text": "Join {group} on Wichtelpost",
+    "show-qr": "Show QR code",
+    "qr-label": "QR code with the join link for {group}",
+    "settings": {
+      "title": "Link settings",
+      "approval": "I let people in myself",
+      "cap": "Most people",
+      "cap-help": "When this many people are in, the link stops letting people join.",
+      "revoke": "Turn off the link",
+      "regenerate": "Make a new link"
+    },
+    "or": "or"
+  },
+  "invite": {
+    "label": "Invite by email",
+    "placeholder": "name@example.com",
+    "help": "Separate addresses with a comma or a space.",
+    "remove": "Remove {email}",
+    "send": "{count, plural, =0 {Send invites} one {Send invite} other {Send # invites}}",
+    "sent": "{count, plural, one {Invite sent} other {# invites sent}}",
+    "failed": "{email}: {reason}",
+    "invalid": "That's not an email address.",
+    "errors": {
+      "ALREADY_MEMBER": "Already in this group.",
+      "RATE_LIMITED": "That's a lot of invites for one day. Share the link instead, or try again tomorrow.",
+      "GROUP_FULL": "This group is full.",
+      "INVITE_LIMIT": "That's 3 invites to this address today. Try again tomorrow.",
+      "EMAIL_SUPPRESSED": "Email to this address bounced or was marked as spam, so Wichtelpost doesn't send there anymore.",
+      "INVALID_INPUT": "Check the email address and try again.",
+      "INTERNAL": "Something went wrong on our side. Try again in a moment."
+    }
+  },
+  "leave": {
+    "button": "Leave the group",
+    "title": "Leave {group}?",
+    "description": "{kind, select, whiteElephant {You won't see the group anymore. If it's locked in already, you sit this one out, also if you come back.} conspiracy {You won't see the group or the boards anymore, and your own board goes away. If it's locked in already, you sit this one out, also if you come back. Your posts stay on the boards, and your wishlist stays yours.} other {You'll be out of the draw and won't see the group anymore. If names are drawn already, you sit this one out, also if you come back. Your wishlist stays yours.}}",
+    "cancel": "Stay",
+    "confirm": "Leave",
+    "errors": {
+      "INTERNAL": "Something went wrong on our side. Try again in a moment."
+    }
+  },
+  "keep-apart": {
+    "title": "Keep apart",
+    "description": "Who shouldn't draw each other? People in the same row never draw each other.",
+    "save": "Save",
+    "saved": "Saved",
+    "errors": {
+      "DRAW_IMPOSSIBLE": "With these rows nobody can draw names. Take someone out of a row and try again.",
+      "INTERNAL": "Something went wrong on our side. Try again in a moment."
+    },
+    "rows": {
+      "label": "Row {number}",
+      "add": "Add a row",
+      "add-person": "Add someone…",
+      "remove-person": "Take {name} out",
+      "remove": "Remove row",
+      "needs-two": "Add at least two people to this row.",
+      "add-person-short": "+ Person",
+      "add-person-to": "Add someone to {row}",
+      "remove-person-from": "Remove {name} from {row}",
+      "remove-row": "Delete {row}"
+    },
+    "feasibility": {
+      "too-few": "The draw needs at least {min} people.",
+      "stuck": "{count, plural, =0 {{givers} can't give to anyone} other {{givers} can only give to {receivers}}}. Take someone out of a row.",
+      "works": "With {people} people{rows, plural, =0 {} one { and this row} other { and these rows}} the draw works. At least {min} people are needed."
+    },
+    "description-wide": "People in the same row never draw each other. Handy for couples or siblings."
+  },
+  "not-found": {
+    "title": "We couldn't find this group",
+    "description": "It doesn't exist, or you're not in it with this account. Joining? Open the link from your organizer again.",
+    "my-secret-santas": "Go to my groups",
+    "switch-account": "Sign in with another email"
+  },
+  "issues": {
+    "required": "Fill this in.",
+    "no_line_breaks": "Keep it on one line.",
+    "invalid_price_range": "The second amount should be bigger.",
+    "too_long": "That's too long.",
+    "invalid": "That doesn't look right.",
+    "invalid_email": "Enter a full email address."
+  },
+  "settings-link": "Settings",
+  "editions": {
+    "title": "Editions",
+    "current": "Current",
+    "past": "This is {edition}, an earlier edition.",
+    "go-current": "Go to the current edition",
+    "not-found": "This edition doesn't exist.",
+    "champions": "{count, plural, one {Champion} other {Champions}}: {names}"
+  },
+  "budget-chip": "Budget {budget}",
+  "phase": {
+    "label": "Where this edition is",
+    "join": "Join",
+    "draw": "Draw",
+    "lock-in": "Lock in",
+    "shop": "Shop",
+    "giftday": "Gift day",
+    "done": "Done",
+    "done-state": "finished"
+  },
+  "tabs": {
+    "label": "This group",
+    "overview": "Overview",
+    "giftee": "My letter",
+    "boards": "Boards",
+    "wishlist": "Wishes",
+    "wishlists": "Wishlists",
+    "people": "People"
+  },
+  "stats": {
+    "gifts": "Got their gift",
+    "gifts-still": "Still shopping: {names}",
+    "gifts-all": "Everyone has a gift",
+    "addresses": "Added their address",
+    "addresses-missing": "No address yet: {names}",
+    "addresses-all": "Everyone added theirs",
+    "posted": "Posted their gift",
+    "posted-not-yet": "Not posted yet: {names}",
+    "posted-all": "Everyone has posted theirs",
+    "wishlists": "Added wishes",
+    "wishlists-empty": "Empty wishlist: {names}",
+    "wishlists-all": "Everyone has wishes on their list"
+  },
+  "overview": {
+    "to-giftee": "Their wishlist and tips",
+    "to-boards": "To the boards"
+  },
+  "address": {
+    "title": "Your address",
+    "private": "Gifts go by post. Only your Santa sees your address, once names are drawn.",
+    "change": "Change",
+    "pick-label": "Address for this group",
+    "default-option": "{address} (default)",
+    "use": "Use this address",
+    "add-new": "Add a new one",
+    "picked": "Address changed",
+    "post-to": "Post it to",
+    "giftee-missing": "{name} hasn't added their address yet."
+  },
+  "arrival": {
+    "title": "Your gift is on its way",
+    "description": "Your Santa posted it. Let them know when it's there.",
+    "mark": "It arrived",
+    "arrived-title": "Your gift arrived",
+    "arrived-description": "Your Santa sees that it arrived, nothing more.",
+    "arrived": "Arrived",
+    "undo": "Undo"
+  },
+  "back": "Groups",
+  "kind": {
+    "secretSanta": "Classic",
+    "whiteElephant": "White Elephant",
+    "conspiracy": "Gift together"
+  },
+  "people-count": "{count, plural, =1 {1 person} other {# people}}",
+  "back-all": "All groups"
+}

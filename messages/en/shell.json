@@ -1,0 +1,19 @@
+{
+  "description": "Secret Santa for family and friends: invite everyone by link or email, and Wichtelpost draws the names.",
+  "skip-to-content": "Skip to content",
+  "main-navigation": "Main",
+  "home": "Groups",
+  "my-wishlist": "Wishlist",
+  "retry": "Try again",
+  "sign-in": "Sign in",
+  "account": "Account",
+  "sign-out": "Sign out",
+  "language": "Language",
+  "privacy": "Privacy",
+  "source-code": "Source code on GitHub",
+  "nav": {
+    "games": "Kinds",
+    "how-it-works": "How it works",
+    "faq": "Questions"
+  }
+}

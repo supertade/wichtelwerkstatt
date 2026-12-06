@@ -1,0 +1,17 @@
+{
+  "close": "Schließen",
+  "close-toast": "Hinweis schließen",
+  "loading": "Lädt …",
+  "notifications": "Hinweise",
+  "field": {
+    "optional": "optional",
+    "more-info": "Mehr dazu"
+  },
+  "holidays": {
+    "christmasEve": "Heiligabend",
+    "christmasDay": "1. Weihnachtstag",
+    "newYearsEve": "Silvester",
+    "newYearsDay": "Neujahr",
+    "thanksgiving": "Thanksgiving"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Wichteln mit Familie und Freunden: Link teilen, Wunschzettel schreiben, die Wichtelpost lost aus.",
+  "skip-to-content": "Zum Inhalt springen",
+  "main-navigation": "Hauptmenü",
+  "home": "Gruppen",
+  "my-wishlist": "Wunschzettel",
+  "retry": "Noch mal versuchen",
+  "sign-in": "Anmelden",
+  "account": "Konto",
+  "sign-out": "Abmelden",
+  "language": "Sprache",
+  "privacy": "Datenschutz",
+  "source-code": "Quellcode auf GitHub",
+  "nav": {
+    "games": "Varianten",
+    "how-it-works": "So geht's",
+    "faq": "Fragen"
+  }
+}

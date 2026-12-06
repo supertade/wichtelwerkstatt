@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wichtelpost – Startseite (Web)</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Caveat:wght@600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#A81A2D}a:hover{color:#2B1D14}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.paper{background-color:#F1DFC0;background-image:radial-gradient(rgba(255,248,236,0.95) 1.4px,transparent 2px);background-size:26px 26px}
+.zz{height:12px;background:linear-gradient(135deg,#D7263D 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,#D7263D 25%,transparent 25%) -6px 0/12px 12px}
+.zzg{height:12px;background:linear-gradient(135deg,#1E6B4A 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,#1E6B4A 25%,transparent 25%) -6px 0/12px 12px}
+.zzk{height:12px;background:linear-gradient(315deg,#1E6B4A 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(45deg,#1E6B4A 25%,transparent 25%) -6px 0/12px 12px}
+.airmail{background:repeating-linear-gradient(-45deg,#D7263D 0 14px,#FFF8EC 14px 28px,#1E6B4A 28px 42px,#FFF8EC 42px 56px)}
+.stamp{background:#FFF8EC radial-gradient(circle,#F1DFC0 4px,transparent 4.6px) -7px -7px/14px 14px}
+.lined{background:#FFF8EC repeating-linear-gradient(#FFF8EC 0 38px,#E7CFA6 38px 40px)}
+</style>
+</helmet>
+<div class="paper" style="width: 100%; min-height: 2700px; font-family: Nunito, system-ui, sans-serif; color: #2B1D14; display: flex; flex-direction: column">
+
+<header style="position: relative; background: #FFF8EC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="WebMain.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2B1D14">
+<svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 4C40 10 50 24 54 38H10C14 24 22 12 30 4z" fill="#D7263D" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="30" cy="6" r="5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></circle><rect x="7" y="34" width="50" height="9" rx="4.5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></rect><path d="M12 44c0 11 9 18 20 18s20-7 20-18z" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="32" cy="46" r="6" fill="#F6A28F" stroke="#2B1D14" stroke-width="3"></circle></svg>
+<span style="font-family: 'Bagel Fat One', Nunito, sans-serif; font-size: 30px">Wichtelpost</span>
+</a>
+<nav aria-label="Seitennavigation" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 900; font-size: 16px">
+<a href="#sorten" style="color: #2B1D14; text-decoration: none">Varianten</a>
+<a href="#ablauf" style="color: #2B1D14; text-decoration: none">So geht's</a>
+<a href="#fragen" style="color: #2B1D14; text-decoration: none">Fragen</a>
+<a href="WebGruppen.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 12px; border: 2.5px solid #2B1D14; background: #1E6B4A; color: #FFFFFF; text-decoration: none; box-shadow: 3px 3px 0 #2B1D14">Anmelden</a>
+</nav>
+</div>
+<div class="zz" style="position: absolute; left: 0; right: 0; bottom: -12px"></div>
+</header>
+
+<section style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 88px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 64px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; transform: rotate(-3deg); padding: 7px 16px; background: rgba(242,182,50,0.85); font-weight: 900; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase">Für Familie, Freunde und Team</span>
+<h1 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 88px; line-height: 0.95">Ho ho <span style="color: #D7263D">heimlich.</span></h1>
+<p style="margin: 0; max-width: 520px; font-size: 21px; line-height: 1.5; font-weight: 600">Ihr schickt einen Link in die Gruppe, Wichtelpost verlost die Namen. Wunschzettel, anonyme Fragen und der Termin für die Bescherung liegen an einem Ort.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+<a href="Start.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 62px; padding: 0 30px; border-radius: 14px; border: 2.5px solid #2B1D14; background: #D7263D; color: #FFFFFF; font-weight: 900; font-size: 19px; text-decoration: none; box-shadow: 5px 5px 0 #2B1D14">Wichteln starten<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#ablauf" style="display: inline-flex; align-items: center; height: 62px; padding: 0 28px; border-radius: 14px; border: 2.5px solid #2B1D14; background: #FFF8EC; color: #2B1D14; font-weight: 900; font-size: 18px; text-decoration: none; box-shadow: 5px 5px 0 #2B1D14">So läuft eine Runde</a>
+</div>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 17px; font-weight: 800">
+<li style="display: flex; gap: 8px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#F2B632" stroke="#2B1D14" stroke-width="1.8" stroke-linejoin="round"></path></svg>Mitmachen ohne Konto</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#F2B632" stroke="#2B1D14" stroke-width="1.8" stroke-linejoin="round"></path></svg>Niemand zieht sich selbst</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#F2B632" stroke="#2B1D14" stroke-width="1.8" stroke-linejoin="round"></path></svg>Läuft im Browser</li>
+</ul>
+</div>
+
+<div style="position: relative; padding: 30px 10px 40px">
+<svg width="150" height="150" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; right: -10px; bottom: -30px; transform: rotate(12deg); z-index: 2"><path d="M30 4C40 10 50 24 54 38H10C14 24 22 12 30 4z" fill="#1E6B4A" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="30" cy="6" r="5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></circle><rect x="7" y="34" width="50" height="9" rx="4.5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></rect><path d="M12 44c0 11 9 18 20 18s20-7 20-18z" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="32" cy="46" r="6" fill="#F6A28F" stroke="#2B1D14" stroke-width="3"></circle></svg>
+<div class="airmail" style="padding: 12px; border: 2.5px solid #2B1D14; border-radius: 20px; transform: rotate(-2deg); box-shadow: 8px 8px 0 #2B1D14">
+<div class="lined" style="position: relative; padding: 26px 28px 34px; border-radius: 10px; min-height: 340px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px"><span style="font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5440">Wichtelpost · Familie Sommer</span><span style="font-size: 15px; font-weight: 800; color: #6B5440">Bitte erst allein öffnen</span></div>
+<div class="stamp" style="padding: 8px; transform: rotate(5deg)"><div style="width: 86px; height: 100px; background: #D7263D; border: 2px solid #2B1D14; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 4C40 10 50 24 54 38H10C14 24 22 12 30 4z" fill="#1E6B4A" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="30" cy="6" r="5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></circle><rect x="7" y="34" width="50" height="9" rx="4.5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></rect><path d="M12 44c0 11 9 18 20 18s20-7 20-18z" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="32" cy="46" r="6" fill="#F6A28F" stroke="#2B1D14" stroke-width="3"></circle></svg><span style="font-size: 11px; font-weight: 900; color: #FFF8EC">NORDPOL</span></div></div>
+</div>
+<div style="position: absolute; left: 46%; top: 70px; width: 110px; height: 110px; border-radius: 50%; border: 3px solid rgba(168,26,45,0.75); transform: rotate(-16deg); display: flex; align-items: center; justify-content: center"><div style="width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid rgba(168,26,45,0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(168,26,45,0.85); font-weight: 900; font-size: 12px; letter-spacing: 0.06em; line-height: 1.25; text-align: center">GEZOGEN<br>20.11.<br>NORDPOL</div></div>
+<p style="margin: 34px 0 0; font-family: Caveat, cursive; font-size: 32px; font-weight: 600; line-height: 40px; color: #6B5440">Du beschenkst …</p>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 84px; font-weight: 700; line-height: 80px; color: #D7263D">Daniel</p>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 28px; font-weight: 600; line-height: 40px">Budget 30–50 €, Bescherung am 24.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="zzk"></div>
+<section id="sorten" style="background: #1E6B4A; color: #FFF8EC; padding: 72px 32px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 52px; line-height: 1">Drei Sorten Post</h2>
+<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.5; font-weight: 600; color: #E4F0E9">Die Variante legt ihr beim Anlegen fest. Ablauf und Hinweise passen sich an.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
+<div style="padding: 26px; border-radius: 16px; border: 2.5px solid #2B1D14; background: #FFF8EC; color: #2B1D14; box-shadow: 6px 6px 0 #134634; transform: rotate(-1.2deg); display: flex; flex-direction: column; gap: 14px">
+<div class="stamp" style="align-self: flex-start; padding: 7px"><div style="width: 76px; height: 86px; background: #D7263D; border: 2px solid #2B1D14; color: #FFF8EC; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></div></div>
+<h3 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 28px">Klassisch</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Alle ziehen heimlich einen Namen und beschenken genau diese Person.</p>
+</div>
+<div style="padding: 26px; border-radius: 16px; border: 2.5px solid #2B1D14; background: #FFF8EC; color: #2B1D14; box-shadow: 6px 6px 0 #134634; transform: rotate(0.8deg); display: flex; flex-direction: column; gap: 14px">
+<div class="stamp" style="align-self: flex-start; padding: 7px"><div style="width: 76px; height: 86px; background: #F2B632; border: 2px solid #2B1D14; color: #2B1D14; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg></div></div>
+<h3 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 28px">Klauwichteln</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Alle bringen ein Päckchen mit. Reihum wird ausgepackt oder geklaut.</p>
+</div>
+<div style="padding: 26px; border-radius: 16px; border: 2.5px solid #2B1D14; background: #FFF8EC; color: #2B1D14; box-shadow: 6px 6px 0 #134634; transform: rotate(-0.6deg); display: flex; flex-direction: column; gap: 14px">
+<div class="stamp" style="align-self: flex-start; padding: 7px"><div style="width: 76px; height: 86px; background: #1E6B4A; border: 2px solid #2B1D14; color: #FFF8EC; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"></path></svg></div></div>
+<h3 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 28px">Gemeinsam schenken</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Für jede Person plant der Rest der Gruppe zusammen ein Geschenk.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="zzg"></div>
+
+<section id="ablauf" style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 52px; line-height: 1">Der Weg der Post</h2>
+<ol style="position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<li style="display: flex; flex-direction: column; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #2B1D14; background: #F2B632; font-family: 'Bagel Fat One', Nunito, sans-serif; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #2B1D14">1</span><span style="border-top: 3px dashed #D7263D"></span><h3 style="margin: 0; font-size: 22px; font-weight: 900">Runde anlegen</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Name, Termin, Budget. Den Link oder QR-Code schickt ihr in den Gruppenchat.</p></li>
+<li style="display: flex; flex-direction: column; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #2B1D14; background: #F2B632; font-family: 'Bagel Fat One', Nunito, sans-serif; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #2B1D14">2</span><span style="border-top: 3px dashed #D7263D"></span><h3 style="margin: 0; font-size: 22px; font-weight: 900">Lose ziehen</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Sind alle dabei, wird verlost. Jede Person bekommt ihren eigenen Umschlag.</p></li>
+<li style="display: flex; flex-direction: column; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #2B1D14; background: #F2B632; font-family: 'Bagel Fat One', Nunito, sans-serif; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #2B1D14">3</span><span style="border-top: 3px dashed #D7263D"></span><h3 style="margin: 0; font-size: 22px; font-weight: 900">Wünschen und fragen</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Wunschzettel schreiben, anonym nachhaken, Tipps für andere dalassen.</p></li>
+<li style="display: flex; flex-direction: column; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #2B1D14; background: #D7263D; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #2B1D14"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#FFF8EC"></path></svg></span><span style="border-top: 3px dashed transparent"></span><h3 style="margin: 0; font-size: 22px; font-weight: 900">Bescherung</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #6B5440">Vor Ort oder im Videocall. Vorher darf geraten werden, wer wessen Wichtel war.</p></li>
+</ol>
+</section>
+
+<section style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 32px 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.02">Ein Wunschzettel für alle Gruppen</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: #6B5440">Einmal schreiben, pro Gruppe freigeben. Was schon reserviert ist, siehst du nicht.</p>
+<div style="position: relative; margin-top: 14px">
+<span style="position: absolute; left: 40%; top: -14px; width: 120px; height: 30px; background: rgba(242,182,50,0.8); transform: rotate(-4deg); z-index: 1"></span>
+<div class="lined" style="position: relative; padding: 28px 24px 24px 64px; border: 2.5px solid #2B1D14; border-radius: 6px; transform: rotate(1.2deg); box-shadow: 6px 6px 0 #2B1D14">
+<span style="position: absolute; left: 46px; top: 0; bottom: 0; border-left: 2px solid #E58A93"></span>
+<p style="margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 34px; line-height: 40px; color: #D7263D">Lieber Wichtel,</p>
+<p style="margin: 0; font-family: Caveat, cursive; font-weight: 600; font-size: 30px; line-height: 40px">1. Espressokocher, 6 Tassen</p>
+<p style="margin: 0; font-family: Caveat, cursive; font-weight: 600; font-size: 30px; line-height: 40px">2. Wollsocken, 43–46</p>
+<p style="margin: 0; font-family: Caveat, cursive; font-weight: 600; font-size: 30px; line-height: 40px">3. Überrasch mich!</p>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.02">Fragen, ohne sich zu verraten</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: #6B5440">Dein Wichtel fragt anonym, du antwortest. Andere können Tipps dalassen.</p>
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 14px">
+<div style="align-self: flex-start; max-width: 360px; padding: 14px 18px; border-radius: 18px 18px 18px 4px; border: 2.5px solid #2B1D14; background: #FFF8EC; font-size: 18px; font-weight: 700; box-shadow: 4px 4px 0 #2B1D14"><span style="display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5440; margin-bottom: 2px">Dein Wichtel</span>Tee oder Kaffee?</div>
+<div style="align-self: flex-end; max-width: 360px; padding: 14px 18px; border-radius: 18px 18px 4px 18px; border: 2.5px solid #2B1D14; background: #1E6B4A; color: #FFFFFF; font-size: 18px; font-weight: 700; box-shadow: 4px 4px 0 #2B1D14">Kaffee. Mit Hafermilch, bitte.</div>
+<div style="align-self: flex-start; max-width: 380px; padding: 14px 18px; border-radius: 18px 18px 18px 4px; border: 2.5px solid #2B1D14; background: #F2B632; font-size: 18px; font-weight: 700; box-shadow: 4px 4px 0 #2B1D14; transform: rotate(-1deg)"><span style="display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px">Psst, Tipp aus der Gruppe</span>Sie schaut seit Wochen nach einem grünen Schal.</div>
+</div>
+</div>
+</section>
+
+<section id="fragen" style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 32px 88px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 52px; line-height: 1">Fragen</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start">
+<details style="border-radius: 14px; border: 2.5px solid #2B1D14; background: #FFF8EC; padding: 0 20px; box-shadow: 4px 4px 0 #2B1D14"><summary style="display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 900; font-size: 18px">Braucht jede Person ein Konto?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; font-weight: 600; color: #6B5440">Nein. Wer per Link beitritt, bekommt einen persönlichen Schlüssel. Ein Konto lohnt sich erst bei mehreren Gruppen.</p></details>
+<details style="border-radius: 14px; border: 2.5px solid #2B1D14; background: #FFF8EC; padding: 0 20px; box-shadow: 4px 4px 0 #2B1D14"><summary style="display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 900; font-size: 18px">Kann ich Paare ausschließen?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; font-weight: 600; color: #6B5440">Ja. In den Einstellungen der Runde legst du fest, wer sich nicht gegenseitig ziehen soll.</p></details>
+<details style="border-radius: 14px; border: 2.5px solid #2B1D14; background: #FFF8EC; padding: 0 20px; box-shadow: 4px 4px 0 #2B1D14"><summary style="display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 900; font-size: 18px">Wer sieht, wer wen gezogen hat?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; font-weight: 600; color: #6B5440">Niemand, auch nicht die Orga. Aufgedeckt wird erst bei der Bescherung.</p></details>
+<details style="border-radius: 14px; border: 2.5px solid #2B1D14; background: #FFF8EC; padding: 0 20px; box-shadow: 4px 4px 0 #2B1D14"><summary style="display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 900; font-size: 18px">Was kostet das?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; font-weight: 600; color: #6B5440">[PREISMODELL]</p></details>
+</div>
+</section>
+
+<section style="max-width: 1200px; width: calc(100% - 64px); margin: 0 auto 88px">
+<div class="airmail" style="padding: 12px; border: 2.5px solid #2B1D14; border-radius: 22px; box-shadow: 8px 8px 0 #2B1D14">
+<div style="padding: 44px 40px; border-radius: 12px; background: #FFF8EC; display: flex; flex-wrap: wrap; align-items: center; gap: 36px">
+<svg width="140" height="140" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; transform: rotate(-6deg)"><path d="M30 4C40 10 50 24 54 38H10C14 24 22 12 30 4z" fill="#D7263D" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="30" cy="6" r="5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></circle><rect x="7" y="34" width="50" height="9" rx="4.5" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3"></rect><path d="M12 44c0 11 9 18 20 18s20-7 20-18z" fill="#FFF8EC" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"></path><circle cx="32" cy="46" r="6" fill="#F6A28F" stroke="#2B1D14" stroke-width="3"></circle></svg>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', Nunito, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.02">Der Wichtel wartet aufs Startsignal.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: #6B5440">Runde anlegen, Link verschicken. Ausgelost wird, wenn alle dabei sind.</p>
+</div>
+<a href="Start.dc.html" style="display: inline-flex; align-items: center; height: 62px; padding: 0 30px; border-radius: 14px; border: 2.5px solid #2B1D14; background: #D7263D; color: #FFFFFF; font-weight: 900; font-size: 19px; text-decoration: none; box-shadow: 5px 5px 0 #2B1D14">Wichteln starten</a>
+</div>
+</div>
+</section>
+
+<footer style="margin-top: auto; background: #2B1D14; color: #F1DFC0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 16px; font-weight: 700">
+<span style="font-family: 'Bagel Fat One', Nunito, sans-serif; font-size: 22px">Wichtelpost</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px"><a href="#" style="color: #F2B632">Datenschutz</a><a href="#" style="color: #F2B632">Impressum</a><a href="#" style="color: #F2B632">Quellcode</a>
+<label style="display: flex; align-items: center; gap: 10px">Sprache<select style="height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid #F1DFC0; background: #2B1D14; font: inherit; color: #F1DFC0"><option>Deutsch</option><option>English</option></select></label></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

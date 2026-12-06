@@ -1,0 +1,77 @@
+{
+  "button": "Mehr",
+  "cancel": "Abbrechen",
+  "startGiftDay": {
+    "item": "Bescherung jetzt starten",
+    "title": "Bescherung jetzt starten?",
+    "description": "Die Bescherung startet sofort für alle, ohne auf den Termin zu warten.",
+    "points": {
+      "date": "Bescherung ist dann heute, am {today}.",
+      "order": "Die Auspack-Reihenfolge wird gemischt, weil das noch niemand gemacht hat.",
+      "open": "{kind, select, secretSanta {Reservierungen, Tipps und Fragen bleiben bis zum Ende des Tages offen.} conspiracy {Die Pinnwände bleiben bis zum Ende des Tages offen.} other {Die Bescherung dauert bis zum Ende des Tages.}} Dann ist sie vorbei.",
+      "secret": "{santas, select, revealed {Alle sehen, wer wessen Wichtel war: am Ende der Präsentation oder wenn die Bescherung vorbei ist.} turns {Wer wen gezogen hat, bleibt geheim, auch nach der Bescherung. Ausnahme: die Wichtel, die in der Präsentation aufgedeckt werden.} other {Wer wen gezogen hat, bleibt geheim, auch nach der Bescherung.}}"
+    },
+    "confirm": "Bescherung starten",
+    "done": "Die Bescherung hat begonnen"
+  },
+  "finishGiftDay": {
+    "item": "Bescherung beenden",
+    "title": "Bescherung jetzt beenden?",
+    "description": "Die Bescherung ist für alle vorbei, ohne auf morgen zu warten.",
+    "points": {
+      "closed": "{kind, select, secretSanta {Reservierungen, Tipps, Fragen und die Einstellungen werden geschlossen.} conspiracy {Die Pinnwände und die Einstellungen werden geschlossen.} other {Die Einstellungen werden geschlossen.}}",
+      "received": "Alle können abhaken, was sie bekommen haben.",
+      "secret": "{santas, select, revealed {Alle sehen, wer wessen Wichtel war.} turns {Wer wen gezogen hat, bleibt geheim, bis auf die Wichtel, die aufgedeckt wurden.} other {Wer wen gezogen hat, bleibt geheim.}}",
+      "next": "Du kannst eine neue Runde starten.",
+      "undo": "Doch anders überlegt? In diesem Menü kannst du die Bescherung wieder öffnen."
+    },
+    "confirm": "Bescherung beenden",
+    "done": "Die Bescherung ist vorbei"
+  },
+  "backToShopping": {
+    "item": "Zurück zum Einkaufen",
+    "underway": "Nicht mehr, sobald etwas ausgepackt oder aufgedeckt ist",
+    "title": "Zurück zum Einkaufen?",
+    "description": "Die Bescherung wird angehalten: Alle kaufen wieder ein, bis zur neuen Bescherung.",
+    "points": {
+      "date": "Die Bescherung wird auf das Datum unten verschoben. Erinnerungen ziehen mit.",
+      "order": "Die Auspack-Reihenfolge bleibt eine Überraschung; das Auspacken beginnt von vorn.",
+      "secret": "Noch ist nichts ausgepackt oder aufgedeckt, also erfährt niemand etwas."
+    },
+    "date": "Neue Bescherung",
+    "date-help": "Nach heute. In den Einstellungen kannst du es noch ändern.",
+    "confirm": "Zurück zum Einkaufen",
+    "done": "Zurück beim Einkaufen"
+  },
+  "reopenGiftDay": {
+    "item": "Bescherung wieder öffnen",
+    "title": "Bescherung für heute wieder öffnen?",
+    "description": "Für Korrekturen: Bis zum Ende des heutigen Tages, {today}, ist wieder Bescherung. Danach ist sie wieder vorbei.",
+    "points": {
+      "open": "{kind, select, secretSanta {Reservierungen, Tipps, Fragen, die Auspack-Reihenfolge und die Einstellungen sind wieder offen.} conspiracy {Die Pinnwände, die Auspack-Reihenfolge und die Einstellungen sind wieder offen.} other {Die Auspack-Reihenfolge und die Einstellungen sind wieder offen.}}",
+      "date": "Als Datum der Bescherung gilt dann heute.",
+      "secret": "Ob die Wichtel aufgedeckt sind, bleibt, wie es ist."
+    },
+    "confirm": "Bescherung wieder öffnen",
+    "done": "Die Bescherung ist wieder offen"
+  },
+  "newEdition": {
+    "item": "Neue Runde starten",
+    "title": "Neue Runde starten?",
+    "description": "Ein Entwurf mit denselben Leuten und demselben Budget wie {title}, ohne Termine. Verschickt wird erst, wenn du ihn öffnest.",
+    "finish": "{title} wird vorher beendet, weil immer nur eine Runde läuft: Die Bescherung ist dann vorbei und {kind, select, secretSanta {Reservierungen, Tipps, Fragen und die Einstellungen werden geschlossen.} conspiracy {die Pinnwände und Einstellungen werden geschlossen.} other {die Einstellungen werden geschlossen.}}",
+    "name": "Name",
+    "confirm": "Neue Runde starten"
+  },
+  "errors": {
+    "NOT_DRAWN": "Die Lose sind noch nicht gezogen.",
+    "NOT_GIFT_DAY": "Es ist noch nicht Bescherung.",
+    "GIFT_DAY_UNDERWAY": "Es wurde schon etwas ausgepackt oder aufgedeckt, deshalb geht es nicht zurück.",
+    "DATE_IN_PAST": "Wähl einen Tag nach heute.",
+    "EDITION_CLOSED": "Nur die neueste Runde kann wieder geöffnet werden.",
+    "EDITION_CHANGED": "Jemand hat diese Runde gerade geändert. Lad die Seite neu und versuch es noch mal.",
+    "EDITION_IN_PROGRESS": "Es gibt schon eine Runde, die noch nicht ausgelost oder festgelegt ist.",
+    "TOO_FEW_PEOPLE": "Klauwichteln braucht mindestens {min} Leute. Lad erst mehr ein.",
+    "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+  }
+}

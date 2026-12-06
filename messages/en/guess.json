@@ -1,0 +1,58 @@
+{
+  "card": {
+    "title": "Guess your Santa",
+    "open": "Who's buying your gift? You can change your guesses until the Santas are shown.",
+    "make": "Make your guess",
+    "change": "Change your guesses",
+    "you-guessed": "You guessed <name>{guess}</name>",
+    "closed": "Guessing is closed.",
+    "from": "Your gift was from <name>{santa}</name>",
+    "no-guess": "You didn't guess this time.",
+    "so-far": "Guesses so far"
+  },
+  "dialog": {
+    "title": "Who's whose Santa?",
+    "description": "A point for every pair you get right. Nobody sees your guesses until those Santas are shown on gift day.",
+    "yours": "Your Santa",
+    "cancel": "Not yet",
+    "save": "Save guesses",
+    "saved": "Guesses saved",
+    "row": "{giftee}'s Santa",
+    "you": "You",
+    "no-guess": "No guess"
+  },
+  "result": {
+    "guessed": "guessed <name>{guess}</name>",
+    "no-guess": "no guess",
+    "right": "Nailed it!",
+    "wrong": "Not quite",
+    "score": "{right} of {total} guessed their Santa",
+    "leaderboard": "Leaderboard",
+    "points": "{points, plural, one {# point} other {# points}}"
+  },
+  "present": {
+    "show": "Who was it from?",
+    "from": "From <name>{santa}</name>",
+    "you-guessed": "You guessed <name>{guess}</name>",
+    "no-guess": "No guess this time",
+    "on-phones": "Guess on your phones: who's it from?"
+  },
+  "live": {
+    "ask": "Your guess",
+    "hint": "Tap a name. You can change it until the Santa is shown.",
+    "tally": "Everyone's guesses",
+    "no-guesses": "No guesses",
+    "guesses": "{count, plural, one {# guess} other {# guesses}}",
+    "picked": "Guessed: {guess}. Revealed when {name} holds up the gift."
+  },
+  "settings": {
+    "switch": "Guess your Santa",
+    "description": "Everyone guesses who's whose Santa, for points. The presenter shows each Santa at their turn."
+  },
+  "errors": {
+    "GUESSING_CLOSED": "Guessing is closed.",
+    "NOT_FOUND": "That person isn't in this draw.",
+    "EDITION_CHANGED": "Someone changed this edition just now. Reload the page and try again.",
+    "INTERNAL": "Something went wrong on our side. Try again in a moment."
+  }
+}

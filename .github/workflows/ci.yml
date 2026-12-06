@@ -1,0 +1,59 @@
+name: CI
+on: push
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Test-only values: the app runs on localhost with its own database for the family round.
+      MONGODB_URI: mongodb://localhost:27017/?replicaSet=rs0
+      MONGODB_DB: wichtelpost_e2e
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ci-only-secret-for-the-e2e-run-0123456789
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      OWNER_NAME: Test Owner
+      OWNER_EMAIL: owner@example.test
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+      - name: TypeScript Compile
+        run: pnpm tsc
+      - name: Checks
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      # Single-node replica set as in docker-compose.yml: Better Auth uses transactions, and a service container
+      # can't pass --replSet.
+      - name: Start MongoDB
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:8 --replSet rs0
+          for i in $(seq 1 60); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' >/dev/null 2>&1 && break; sleep 1; done
+          docker exec mongo mongosh --quiet --eval "rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] })"
+          for i in $(seq 1 60); do [ "$(docker exec mongo mongosh --quiet --eval 'db.hello().isWritablePrimary')" = true ] && break; sleep 1; done
+      - name: Start app
+        run: |
+          nohup pnpm start > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/de && break; sleep 1; done
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Family round (e2e)
+        run: pnpm e2e
+        env:
+          MONGO_CONTAINER: mongo
+      - name: Upload results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-results
+          path: |
+            e2e-results
+            app.log

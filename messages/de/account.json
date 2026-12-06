@@ -1,0 +1,135 @@
+{
+  "title": "Konto",
+  "page-title": "Konto · Wichtelpost",
+  "profile": {
+    "title": "Profil",
+    "description": "So sehen dich die anderen in deinen Gruppen.",
+    "name-label": "Name in den Gruppen",
+    "email-label": "E-Mail",
+    "save": "Speichern",
+    "saved": "Name gespeichert",
+    "invalid": "1 bis 50 Zeichen, in einer Zeile.",
+    "color-label": "Avatar-Farbe",
+    "color-hint": "Gilt in allen deinen Gruppen.",
+    "color-error": "Das wurde nicht gespeichert. Versuch es gleich noch mal.",
+    "colors": {
+      "gold": "Stroh-Gold",
+      "red": "Kirschrot",
+      "green": "Tannengrün",
+      "rose": "Zuckerrosa",
+      "cream": "Zuckerguss",
+      "ink": "Tinte"
+    },
+    "summary": "{groups, plural, =0 {noch keine Gruppe} one {# Gruppe} other {# Gruppen}} · dabei seit {year}",
+    "name-hint": "So steht dein Name auf den Briefen deines Wichtels."
+  },
+  "address": {
+    "title": "Postanschriften",
+    "description": "Nur dein Wichtel sieht sie, wenn Geschenke per Post gehen.",
+    "default": "Standard",
+    "make-default": "Als Standard",
+    "default-saved": "Standardanschrift geändert",
+    "add": "Anschrift eintragen",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "removed": "Anschrift entfernt",
+    "recipient": "Name auf dem Paket",
+    "line1": "Straße und Hausnummer",
+    "line2": "Adresszusatz",
+    "postal-code": "PLZ",
+    "city": "Ort",
+    "region": "Bundesland oder Region",
+    "country": "Land",
+    "choose-country": "Land auswählen",
+    "save": "Anschrift speichern",
+    "saved": "Anschrift gespeichert",
+    "cancel": "Abbrechen",
+    "description-wide": "Für Runden im Videocall. Nur dein Wichtel sieht sie, erst nach der Auslosung.",
+    "delete": "Löschen",
+    "add-wide": "Anschrift hinzufügen"
+  },
+  "security": {
+    "title": "Anmelden auf anderen Geräten",
+    "subtitle": "Wichtelpost braucht kein Passwort"
+  },
+  "preferences": {
+    "title": "Einstellungen"
+  },
+  "language": {
+    "description": "Für diese Seite.",
+    "label": "Sprache",
+    "hint": "Gilt auf allen deinen Geräten."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "description": "Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN an, ganz ohne Schlüssel-Link.",
+    "empty": "Noch keine Passkeys.",
+    "add": "Passkey hinzufügen",
+    "added": "Passkey hinzugefügt",
+    "add-failed": "Der Passkey konnte nicht hinzugefügt werden. Versuch es noch mal.",
+    "unnamed": "Passkey",
+    "added-on": "Hinzugefügt am {date}",
+    "rename": "Umbenennen",
+    "rename-label": "Neuer Name für {name}",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "remove": "Entfernen",
+    "remove-label": "{name} entfernen",
+    "removed": "Passkey entfernt",
+    "empty-hint": "Einer pro Gerät reicht, zum Beispiel Handy und Laptop."
+  },
+  "sessions": {
+    "title": "Angemeldete Geräte",
+    "description": "Handy verloren oder an einem fremden Rechner gewesen? Melde dich auf allen Geräten ab, auch auf diesem.",
+    "sign-out-everywhere": "Überall abmelden"
+  },
+  "export": {
+    "title": "Deine Daten",
+    "description": "Lade alles herunter, was die Wichtelpost über dich speichert, als JSON-Datei.",
+    "download": "Meine Daten herunterladen",
+    "description-wide": "Lade alles herunter, was Wichtelpost über dich speichert: Profil, Wunschzettel, Gruppen und Anschriften.",
+    "download-wide": "Daten herunterladen"
+  },
+  "delete": {
+    "title": "Konto löschen",
+    "description": "Damit werden dein Wunschzettel, deine Gruppen, Tipps und Fragen gelöscht. Auslosungen, bei denen du dabei bist, gelten für die anderen weiter, dein Name wird durch „Gelöschtes Konto“ ersetzt. Bist du Orga einer Gruppe, übernimmt die Person, die nach dir als Erste beigetreten ist.",
+    "open": "Konto und alle Daten löschen",
+    "dialog-title": "Dein Konto löschen?",
+    "dialog-description": "Das lässt sich nicht rückgängig machen.",
+    "send-code": "Weiter",
+    "code-sent": "Wir haben einen 6-stelligen Code an {email} geschickt.",
+    "code-label": "6-stelliger Code",
+    "confirm": "Konto endgültig löschen",
+    "cancel": "Konto behalten",
+    "invalid-code": "Der Code stimmt nicht oder ist abgelaufen."
+  },
+  "errors": {
+    "generic": "Da ist was schiefgelaufen. Versuch es noch mal.",
+    "rate-limited": "Zu viele Versuche. Warte ein paar Minuten und versuch es dann noch mal."
+  },
+  "key": {
+    "title": "Schlüssel-Link",
+    "description": "Meldet dich auf einem anderen Gerät an. Ein neuer Link ersetzt den alten.",
+    "new": "Neuer Schlüssel-Link",
+    "failed": "Es konnte kein neuer Link erstellt werden. Versuch es später noch mal.",
+    "delete-code": "Zur Bestätigung tippe {code} ein.",
+    "description-wide": "Öffne den Link auf einem anderen Gerät, dann bist du dort angemeldet. Ein neuer Link ersetzt den alten."
+  },
+  "more": {
+    "title": "Weitere Einstellungen",
+    "description": "Postanschriften, Avatar-Farbe und deine Daten."
+  },
+  "title-note": "gilt für alle deine Gruppen",
+  "end": {
+    "title": "Abmelden oder gehen",
+    "sign-out": "Auf diesem Gerät abmelden",
+    "hint": "Löschen lässt sich nicht rückgängig machen. Wo du Orga bist, übernimmt die Person, die nach dir beigetreten ist."
+  },
+  "nav": {
+    "label": "Abschnitte",
+    "profile": "Profil",
+    "sign-in": "Anmelden"
+  },
+  "wishlist-hint": "Deinen Wunschzettel pflegst du",
+  "wishlist-link": "hier →"
+}

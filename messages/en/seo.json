@@ -1,0 +1,15 @@
+{
+  "home": {
+    "title": "Wichtelpost · Secret Santa for family and friends",
+    "description": "Organize a Secret Santa with family or friends. Invite them by link or email, and Wichtelpost draws the names and keeps the wishlists. Free and open source."
+  },
+  "privacy": {
+    "title": "Privacy · Wichtelpost",
+    "description": "What Wichtelpost stores about you, why, for how long, who helps us run it, and how to download or delete your data."
+  },
+  "pick": {
+    "title": "Random name picker · Wichtelpost",
+    "description": "Pick a random name from a list: type or paste the names, spin, and pick one or several. Free, no account, nothing is saved."
+  },
+  "image-alt": "The Wichtelpost logo: a smiling gift box"
+}
