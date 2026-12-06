@@ -1,0 +1,18 @@
+{
+  "title": "Zufallsnamen ziehen",
+  "description": "Namen eintippen oder einfügen und einen oder mehrere zufällig ziehen. Nichts wird gespeichert oder verschickt.",
+  "names": "Namen",
+  "names-help": "Einer pro Zeile oder mit Kommas getrennt.",
+  "how-many": "Wie viele",
+  "spin-each": "Für jeden Namen einzeln drehen",
+  "pick": "Ziehen",
+  "start-over": "Von vorn",
+  "left": "Noch {left} von {total}",
+  "picked": "Gezogen",
+  "announce": "Gezogen: {names}",
+  "cta": {
+    "title": "Ihr wollt wichteln?",
+    "text": "Die Wichtelpost lost für euch aus, und jeder sieht nur, wen er beschenkt.",
+    "cta": "Wichteln starten"
+  }
+}

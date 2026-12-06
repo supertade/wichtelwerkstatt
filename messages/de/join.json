@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "{organizer} lädt dich zu {group} ein",
+    "generic-title": "Du bist zum Wichteln eingeladen",
+    "description": "Mach beim Wichteln in der Wichtelpost mit: Wunschzettel schreiben und erfahren, wen du beschenkst.",
+    "description-whiteElephant": "Mach beim Klauwichteln mit: Jeder bringt ein Geschenk mit und sucht sich bei der Bescherung eins aus oder klaut eins.",
+    "description-conspiracy": "Mach beim Verschwörungswichteln mit: Ihr plant gemeinsam für jede Person ein Geschenk, ohne dass sie es mitbekommt."
+  },
+  "unavailable": {
+    "title": "Dieser Link funktioniert nicht mehr",
+    "link": "Vielleicht hat die Orga einen neuen Link erstellt. Frag nach, ob sie ihn noch mal teilt.",
+    "invite": "Diese Einladung wurde schon benutzt, abgelehnt oder ist abgelaufen. Frag die Orga nach einer neuen.",
+    "my-secret-santas": "Zu meinen Gruppen",
+    "sign-in": "Anmelden",
+    "start": "Wichteln starten"
+  },
+  "intro": {
+    "title": "Du bist eingeladen!",
+    "description": "Mach beim Wichteln mit: Wunschzettel schreiben und erfahren, wen du beschenkst.",
+    "description-whiteElephant": "Mach beim Klauwichteln mit: Jeder bringt ein Geschenk mit und sucht sich bei der Bescherung eins aus oder klaut eins.",
+    "description-conspiracy": "Mach beim Verschwörungswichteln mit: Ihr plant gemeinsam für jede Person ein Geschenk, ohne dass sie es mitbekommt.",
+    "approval": "Die Orga lässt Leute selbst rein. Du bist dabei, sobald sie zugestimmt hat.",
+    "organizer": "Orga: {name}",
+    "gift-day": "Bescherung <date></date>"
+  },
+  "requested": {
+    "title": "Fast geschafft!",
+    "description": "{organizer} muss dich noch reinlassen. Sobald das passiert ist, taucht die Gruppe in deiner Liste auf.",
+    "my-secret-santas": "Zu meinen Gruppen"
+  },
+  "details": {
+    "name": "Dein Name",
+    "name-help": "Diesen Namen sehen alle in der Gruppe.",
+    "email": "Deine E-Mail",
+    "email-help": "Wir schicken dir einen Code, um zu prüfen, dass du es bist.",
+    "signed-in": "Du machst mit als {email}.",
+    "join": "Mitmachen",
+    "send-code": "Code per E-Mail schicken"
+  },
+  "code": {
+    "errors": {
+      "rate-limited": "Das sind viele Codes. Warte ein paar Minuten und versuch es dann noch mal.",
+      "code-wrong": "Der Code stimmt nicht. Schau in die Mail und versuch es noch mal.",
+      "code-replaced": "Der Code stimmt nicht. Nur der Code aus der neuesten Mail gilt.",
+      "code-expired": "Der Code ist abgelaufen. Lass dir einen neuen schicken.",
+      "code-attempts": "Zu viele Versuche. Lass dir einen neuen Code schicken.",
+      "generic": "Da ist was schiefgelaufen. Versuch es gleich noch mal."
+    }
+  },
+  "errors": {
+    "GROUP_FULL": "Die Gruppe ist voll. Frag die Orga, ob sie Platz macht.",
+    "JOIN_LINK_INVALID": "Dieser Link funktioniert nicht mehr. Frag die Orga nach dem neuen.",
+    "RATE_LIMITED": "Das sind viele Versuche. Warte kurz und versuch es dann noch mal.",
+    "INVALID_INPUT": "Da stimmt etwas nicht. Prüf deinen Namen und versuch es noch mal.",
+    "INVITE_INVALID": "Diese Einladung wurde schon benutzt oder ist abgelaufen.",
+    "INVITE_EMAIL_MISMATCH": "Diese Einladung ist für eine andere E-Mail-Adresse.",
+    "NAME_TAKEN": "Hier gibt es schon jemanden namens {name}. Häng einen Buchstaben an, z.B. „{name} M.“",
+    "ALREADY_MEMBER": "Dein Konto gehört in dieser Gruppe schon zu jemand anderem. Frag die Orga nach einer neuen Einladung.",
+    "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+  },
+  "invite": {
+    "for": "Diese Einladung ist für {email}.",
+    "other-account": "Diese Einladung ist für {email}, du bist aber als {signedInEmail} angemeldet. Melde dich ab, um weiterzumachen.",
+    "send-code": "Code per E-Mail schicken",
+    "sign-out": "Abmelden",
+    "decline": "Nein danke",
+    "declined-title": "Kein Problem!",
+    "declined": "{organizer} sieht, dass du diesmal aussetzt.",
+    "home": "Zur Startseite"
+  }
+}

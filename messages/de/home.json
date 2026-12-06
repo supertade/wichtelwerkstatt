@@ -1,0 +1,109 @@
+{
+  "hero": {
+    "eyebrow": "Für Familie, Freunde und Team",
+    "title": "Ho ho <red>heimlich.</red>",
+    "lead": "Ihr schickt einen Link in die Gruppe, Wichtelpost verlost die Namen. Wunschzettel, anonyme Fragen und der Termin für die Bescherung liegen an einem Ort.",
+    "cta": "Wichteln starten",
+    "how-it-works": "So läuft eine Runde",
+    "claims": "Das Wichtigste",
+    "claim": {
+      "link": "Mitmachen per Link, ohne Konto",
+      "self": "Niemand zieht sich selbst",
+      "browser": "Läuft im Browser, keine App nötig"
+    },
+    "letter": {
+      "from": "Wichtelpost · Familie Sommer",
+      "alone": "Bitte erst allein öffnen",
+      "budget": "50 €",
+      "postmark": "Gezogen 20.11. Nordpol",
+      "you-give": "Du beschenkst …",
+      "name": "Daniel",
+      "north-pole": "Nordpol",
+      "line": "Budget 30–50 €, Bescherung am 24."
+    },
+    "claim-wide": {
+      "link": "Mitmachen ohne Konto",
+      "self": "Niemand zieht sich selbst",
+      "browser": "Läuft im Browser"
+    }
+  },
+  "games": {
+    "title": "Drei Sorten Post",
+    "lead": "Die Variante legt ihr beim Anlegen fest. Ablauf und Hinweise passen sich an.",
+    "secretSanta": {
+      "title": "Klassisch",
+      "description": "Alle ziehen heimlich einen Namen und beschenken genau diese Person."
+    },
+    "whiteElephant": {
+      "title": "Klauwichteln",
+      "description": "Alle bringen ein Päckchen mit. Reihum wird ausgepackt oder geklaut."
+    },
+    "conspiracy": {
+      "title": "Gemeinsam schenken",
+      "description": "Für jede Person plant der Rest zusammen ein Geschenk.",
+      "description-wide": "Für jede Person plant der Rest der Gruppe zusammen ein Geschenk."
+    }
+  },
+  "steps": {
+    "title": "Der Weg der Post",
+    "start": {
+      "title": "Runde anlegen",
+      "description": "Name, Termin, Budget. Den Link oder QR-Code schickt ihr in den Gruppenchat."
+    },
+    "draw": {
+      "title": "Lose ziehen",
+      "description": "Sind alle dabei, wird verlost. Jede Person bekommt ihren eigenen Umschlag."
+    },
+    "wishlists": {
+      "title": "Wünschen und fragen",
+      "description": "Wunschzettel schreiben, anonym nachhaken, Tipps für andere dalassen."
+    },
+    "gift-day": {
+      "title": "Bescherung",
+      "description": "Vor Ort oder im Videocall. Vorher darf geraten werden, wer wessen Wichtel war."
+    }
+  },
+  "wishlist": {
+    "title": "Ein Wunschzettel für alle Gruppen",
+    "lead": "Einmal schreiben, pro Gruppe freigeben. Was schon reserviert ist, siehst du nicht.",
+    "dear": "Lieber Wichtel,",
+    "wishes": {
+      "one": "Espressokocher, 6 Tassen",
+      "two": "Wollsocken, 43–46",
+      "three": "Überrasch mich!"
+    }
+  },
+  "questions": {
+    "title": "Fragen, ohne sich zu verraten",
+    "lead": "Dein Wichtel fragt anonym, du antwortest. Andere können Tipps dalassen.",
+    "santa": "Dein Wichtel",
+    "question": "Tee oder Kaffee?",
+    "answer": "Kaffee. Mit Hafermilch, bitte.",
+    "tip-label": "Psst, Tipp aus der Gruppe",
+    "tip": "Sie schaut seit Wochen nach einem grünen Schal."
+  },
+  "faq": {
+    "title": "Fragen",
+    "account": {
+      "question": "Braucht jede Person ein Konto?",
+      "answer": "Nein. Wer per Link beitritt, gibt nur einen Namen ein und bekommt einen persönlichen Schlüssel-Link. Keine E-Mail, kein Passwort, keine App."
+    },
+    "apart": {
+      "question": "Kann ich Paare ausschließen?",
+      "answer": "Ja. In den Einstellungen der Runde legst du fest, wer sich nicht gegenseitig ziehen soll."
+    },
+    "secret": {
+      "question": "Wer sieht, wer wen gezogen hat?",
+      "answer": "Niemand, auch nicht die Orga. Aufgedeckt wird erst bei der Bescherung."
+    },
+    "cost": {
+      "question": "Was kostet das?",
+      "answer": "Nichts. Die Wichtelpost läuft auf unserem eigenen Server, ohne Werbung."
+    }
+  },
+  "closing": {
+    "title": "Der Wichtel wartet aufs Startsignal.",
+    "lead": "Runde anlegen, Link verschicken. Ausgelost wird, wenn alle dabei sind.",
+    "cta": "Wichteln starten"
+  }
+}

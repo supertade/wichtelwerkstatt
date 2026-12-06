@@ -1,0 +1,117 @@
+{
+  "before": {
+    "title": "Alle reinholen",
+    "who": "{count, plural, =0 {Noch niemand dabei} one {# Person ist dabei} other {# Personen sind dabei}}",
+    "who-names": "{count, plural, one {# Person ist dabei} other {# Personen sind dabei}}: {names}",
+    "scheduled": "Die Lose werden am {date} gezogen.",
+    "too-few": "Für die Auslosung {count, plural, one {fehlt noch # Person} other {fehlen noch # Personen}}.",
+    "draw": "Lose ziehen",
+    "confirm-title": "Jetzt Lose ziehen?",
+    "confirm-description": "Alle bekommen sofort ihr Wichtelkind. Wer später dazukommt, wird eingefügt.",
+    "left-out": "Nicht bei dieser Auslosung dabei: {names}.",
+    "confirm": "Lose ziehen",
+    "cancel": "Noch nicht",
+    "drawn": "Die Lose sind gezogen!"
+  },
+  "lock-in": {
+    "draw": "Festlegen",
+    "too-few": "Zum Festlegen {count, plural, one {fehlt noch # Person} other {fehlen noch # Personen}}.",
+    "confirm-title": "Jetzt festlegen?",
+    "confirm-description": "Alle, die dabei sind, bringen ein Geschenk zur Bescherung mit. Wer später dazukommt, ist auch dabei.",
+    "confirm-description-conspiracy": "Alle, die dabei sind, bekommen bei der Bescherung ein Geschenk von allen anderen. Wer später dazukommt, ist auch dabei.",
+    "left-out": "Nicht dabei: {names}.",
+    "confirm": "Festlegen",
+    "cancel": "Noch nicht",
+    "drawn": "Festgelegt!",
+    "wait": "Nichts zu tun, bis {organizer} festlegt. Dann bring ein verpacktes Geschenk zur Bescherung mit.",
+    "wait-conspiracy": "Plan mit den anderen auf dem Tab Pinnwände die Geschenke für alle. {organizer} legt vor der Bescherung fest.",
+    "locked-title": "Es ist festgelegt",
+    "locked-body": "Bring ein verpacktes Geschenk zur Bescherung mit. Bei der Bescherung bestimmt die Wichtelpost, wer dran ist: ein neues Geschenk öffnen oder ein schon geöffnetes klauen.",
+    "locked-body-conspiracy": "Plant weiter auf den Pinnwänden. Bei der Bescherung packt jeder ein Geschenk aus, von uns allen."
+  },
+  "rules": {
+    "title": "Regeln für die Auslosung",
+    "avoid-previous": "Nicht dasselbe Wichtelkind wie letztes Mal",
+    "keep-apart": "Nicht gegenseitig: {groups}",
+    "none": "Jeder kann jeden ziehen.",
+    "edit": "Regeln bearbeiten"
+  },
+  "waiting": {
+    "ready": "Alles erledigt",
+    "wait": "Nichts zu tun, bis {organizer} die Lose zieht. Schau dann wieder rein.",
+    "wait-on": "Nichts zu tun, bis {organizer} am {date} die Lose zieht. Schau dann wieder rein.",
+    "in": "Du bist dabei",
+    "wishes": "{count, plural, one {# Wunsch} other {# Wünsche}} in dieser Gruppe",
+    "add": "Wunsch eintragen",
+    "address": "Anschrift eingetragen",
+    "add-address": "Anschrift eintragen"
+  },
+  "draft": {
+    "title": "Noch nichts verschickt",
+    "description": "Prüf, wer dabei ist und die Termine, dann öffne die Runde, damit alle beitreten können.",
+    "member": "Die Orga bereitet diese Runde gerade vor.",
+    "settings": "Wer dabei ist und Termine",
+    "open": "Runde öffnen",
+    "opened": "Runde geöffnet"
+  },
+  "reveal": {
+    "tap": "Tippen, um dein Wichtelkind zu sehen",
+    "hint": "Schau, dass dir niemand über die Schulter guckt.",
+    "buying-for": "Du beschenkst",
+    "hide": "Brief wieder verschließen",
+    "changed": "Dein Wichtelkind hat sich am {date} geändert: Jemand ist dazugekommen oder ausgestiegen.",
+    "changed-redrawn": "Dein Wichtelkind hat sich am {date} geändert: Die Orga hat neu gelost.",
+    "not-in": "Du bist bei dieser Auslosung nicht dabei.",
+    "not-fitted": "Du bist nach der Auslosung dazugekommen, und wir konnten dich nicht einfügen, ohne die Regeln zu brechen oder ein Wichtelkind zu ändern, für das schon jemand einkauft. Die Orga kann neu losen, damit du dabei bist.",
+    "show": "Zeigen",
+    "load-failed": "Dein Wichtelkind konnte nicht geladen werden.",
+    "envelope-title": "Dein Brief ist da",
+    "envelope-hint": "Tippen zum Öffnen. Schau, dass keiner mitliest.",
+    "letter-label": "Brief Nr. {number} · nur für dich",
+    "ho-ho": "Ho ho ho, du beschenkst …",
+    "letter-line": "{budget, select, none {} other {Budget {budget}, }}{day, select, none {} other {Bescherung am {day}{place, select, none {} other { {place}}}.}}",
+    "postmark": "Gezogen",
+    "north-pole": "Nordpol",
+    "envelope-hint-click": "Klicken zum Öffnen",
+    "seal-title": "Siegel brechen",
+    "seal-hint": "Schau, dass keiner auf deinen Bildschirm guckt.",
+    "hide-short": "Verschließen"
+  },
+  "next": {
+    "title": "Nächstes Jahr wieder?",
+    "description": "Starte eine neue Runde mit allen aus dieser.",
+    "start": "Neue Runde starten"
+  },
+  "errors": {
+    "TOO_FEW_PEOPLE": "Für die Auslosung braucht es mindestens {min} Leute.",
+    "DRAW_IMPOSSIBLE": "{count, plural, =0 {{givers} kann niemanden beschenken} other {{givers} kann nur {receivers} beschenken}}. Ändere die Ausschlüsse und versuch es noch mal.",
+    "AVOID_PREVIOUS": "Mit „Nicht dieselbe Person wie letztes Mal“ geht die Auslosung mit diesen Leuten nicht auf. Schalte es in den Einstellungen aus und versuch es noch mal.",
+    "ALREADY_DRAWN": "Die Lose sind schon gezogen.",
+    "NOT_DRAWN": "Es gibt keine Auslosung, die wiederholt werden kann.",
+    "EDITION_CHANGED": "Jemand hat diese Runde gerade geändert. Lad die Seite neu und versuch es noch mal.",
+    "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+  },
+  "calendar": {
+    "button": "In den Kalender",
+    "ics": "Apple oder Outlook (.ics)",
+    "google": "Google Kalender",
+    "outlook": "Outlook.com",
+    "gift-day": "{group}: Bescherung",
+    "post-by": "{group}: Geschenk abschicken",
+    "description": "Eure Gruppe in der Wichtelpost: {url}"
+  },
+  "gaps": {
+    "not-in": "Nicht bei der Auslosung dabei: {names}. Sie sind nach der Auslosung dazugekommen und konnten nicht eingefügt werden, ohne die Regeln zu brechen oder ein Wichtelkind zu ändern, für das schon jemand einkauft. Lose neu, damit sie dabei sind, oder lass es, dann setzen sie diesmal aus.",
+    "left": "Ausgestiegen, aber noch in der Auslosung: {names}. Mit den aktuellen Regeln ließ sich ohne sie nicht neu losen. Ändere die Regeln und lose neu, oder lass es so."
+  },
+  "redraw": {
+    "title": "Neu losen",
+    "description": "Jeder kann jemand Neues bekommen.",
+    "button": "Neu losen",
+    "confirm-title": "Alle Lose neu ziehen?",
+    "confirm-description": "Alle Lose werden neu gezogen. Jeder kann jemand Neues bekommen, und Reservierungen von allen, deren Wichtelkind sich ändert, werden gelöscht. Wer schon Geschenke gekauft hat, muss von vorn anfangen.",
+    "confirm": "Ja, neu losen",
+    "cancel": "Auslosung behalten",
+    "done": "Neu gelost"
+  }
+}

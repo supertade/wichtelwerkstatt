@@ -1,0 +1,135 @@
+{
+  "title": "Account",
+  "page-title": "Account · Wichtelpost",
+  "profile": {
+    "title": "Profile",
+    "description": "This is how people in your groups see you.",
+    "name-label": "Name in your groups",
+    "email-label": "Email",
+    "save": "Save",
+    "saved": "Name saved",
+    "invalid": "Use 1 to 50 characters, on one line.",
+    "color-label": "Avatar colour",
+    "color-hint": "Used in all your groups.",
+    "color-error": "That didn't save. Try again in a moment.",
+    "colors": {
+      "gold": "Straw gold",
+      "red": "Cherry red",
+      "green": "Fir green",
+      "rose": "Sugar pink",
+      "cream": "Icing",
+      "ink": "Ink"
+    },
+    "summary": "{groups, plural, =0 {no groups yet} one {# group} other {# groups}} · since {year}",
+    "name-hint": "This is the name on your Santa's letters."
+  },
+  "address": {
+    "title": "Postal addresses",
+    "description": "Only your Santa sees it, when gifts go by post.",
+    "default": "Default",
+    "make-default": "Make default",
+    "default-saved": "Default address changed",
+    "add": "Add an address",
+    "edit": "Edit",
+    "remove": "Remove",
+    "removed": "Address removed",
+    "recipient": "Name on the parcel",
+    "line1": "Street and number",
+    "line2": "Address line 2",
+    "postal-code": "Postal code",
+    "city": "City",
+    "region": "State or province",
+    "country": "Country",
+    "choose-country": "Choose a country",
+    "save": "Save address",
+    "saved": "Address saved",
+    "cancel": "Cancel",
+    "description-wide": "For rounds over video call. Only your Santa sees it, and only after the draw.",
+    "delete": "Delete",
+    "add-wide": "Add an address"
+  },
+  "security": {
+    "title": "Signing in on other devices",
+    "subtitle": "Wichtelpost needs no password"
+  },
+  "preferences": {
+    "title": "Preferences"
+  },
+  "language": {
+    "description": "For this site and the emails we send you.",
+    "label": "Language",
+    "hint": "Applies on all your devices."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "description": "Sign in with your fingerprint, face or device PIN instead of an email code.",
+    "empty": "No passkeys yet.",
+    "add": "Add a passkey",
+    "added": "Passkey added",
+    "add-failed": "Adding the passkey didn't work. Try again.",
+    "unnamed": "Passkey",
+    "added-on": "Added {date}",
+    "rename": "Rename",
+    "rename-label": "New name for {name}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "remove-label": "Remove {name}",
+    "removed": "Passkey removed",
+    "empty-hint": "One per device is enough, say phone and laptop."
+  },
+  "sessions": {
+    "title": "Signed-in devices",
+    "description": "Lost a phone or used a shared computer? Sign out on every device, this one included.",
+    "sign-out-everywhere": "Sign out everywhere"
+  },
+  "export": {
+    "title": "Your data",
+    "description": "Download everything Wichtelpost stores about you, as a JSON file.",
+    "download": "Download my data",
+    "description-wide": "Download everything Wichtelpost stores about you: profile, wishlist, groups and addresses.",
+    "download-wide": "Download data"
+  },
+  "delete": {
+    "title": "Delete account",
+    "description": "This removes your wishlist, your groups, tips and questions. Draws you're part of stay valid for the others, with your name replaced by “Deleted account”. If you organize a group, the person who joined it first after you takes over.",
+    "open": "Delete account and all data",
+    "dialog-title": "Delete your account?",
+    "dialog-description": "This can't be undone. To be sure it's you, we'll email you a code.",
+    "send-code": "Email me a code",
+    "code-sent": "We sent a 6-digit code to {email}.",
+    "code-label": "6-digit code",
+    "confirm": "Delete my account for good",
+    "cancel": "Keep my account",
+    "invalid-code": "That code isn't right or has expired."
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "rate-limited": "Too many attempts. Wait a few minutes and try again."
+  },
+  "key": {
+    "title": "Key link",
+    "description": "Signs you in on another device. A new link replaces the old one.",
+    "new": "New key link",
+    "failed": "Couldn't make a new link. Try again later.",
+    "delete-code": "To confirm, type {code}.",
+    "description-wide": "Open the link on another device and you're signed in there. A new link replaces the old one."
+  },
+  "more": {
+    "title": "More settings",
+    "description": "Postal addresses, avatar colour and your data."
+  },
+  "title-note": "applies to all your groups",
+  "end": {
+    "title": "Sign out or leave",
+    "sign-out": "Sign out on this device",
+    "hint": "Deleting can't be undone. Where you organise, the person who joined after you takes over."
+  },
+  "nav": {
+    "label": "Sections",
+    "profile": "Profile",
+    "sign-in": "Signing in"
+  },
+  "wishlist-hint": "You keep your wishlist",
+  "wishlist-link": "here →"
+}

@@ -1,0 +1,212 @@
+{
+  "page-title": "Gruppe",
+  "load-failed": "Die Gruppe konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch mal.",
+  "summary": {
+    "gift-day": "Bescherung",
+    "no-gift-day": "Noch offen",
+    "online": "Wir feiern online",
+    "budget": "Budget {budget}",
+    "no-budget": "Kein Budget",
+    "draw-on": "Die Lose werden am {date} gezogen",
+    "drawn": "Die Lose sind gezogen",
+    "wishlist-by": "Wunschzettel fertig bis {date}",
+    "post-by": "Geschenke abschicken bis {date}",
+    "drawn-on": "Lose am {date} gezogen",
+    "at-place": "bei {place}",
+    "oclock": "{time} Uhr",
+    "in": "in {when}",
+    "today": "heute"
+  },
+  "people": {
+    "title": "Leute",
+    "organizer": "Orga",
+    "owner": "Besitzer",
+    "you": "Du",
+    "status": {
+      "invited": "Eingeladen",
+      "requested": "Möchte mitmachen",
+      "declined": "Setzt diesmal aus",
+      "removed": "Ausgestiegen"
+    },
+    "bounced": "Mail kam zurück: Adresse prüfen",
+    "manage": "Leute einladen und verwalten"
+  },
+  "requests": {
+    "title": "{count, plural, one {# Person möchte} other {# Personen möchten}} mitmachen",
+    "approve": "Reinlassen",
+    "reject": "Ablehnen",
+    "wide-label": "Beitrittsanfrage",
+    "knock": "Klopf, klopf",
+    "wants-in": "{name} möchte mitmachen",
+    "via-link": "über den Einladungslink"
+  },
+  "share": {
+    "title": "Leute einladen",
+    "joined": "{count, plural, one {# Person ist} other {# Personen sind}} dabei",
+    "revoked": "Der Einladungslink ist ausgeschaltet.",
+    "link-label": "Einladungslink",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "copy-failed": "Kopieren hat nicht geklappt. Markier den Link und kopier ihn selbst.",
+    "share": "Teilen",
+    "share-text": "Mach mit bei {group} in der Wichtelpost",
+    "show-qr": "QR-Code zeigen",
+    "qr-label": "QR-Code mit dem Einladungslink für {group}",
+    "settings": {
+      "title": "Link-Einstellungen",
+      "approval": "Ich lasse Leute selbst rein",
+      "cap": "Höchstens",
+      "cap-help": "Sind so viele Leute dabei, kann niemand mehr über den Link beitreten.",
+      "revoke": "Link ausschalten",
+      "regenerate": "Neuen Link erstellen"
+    },
+    "or": "oder"
+  },
+  "invite": {
+    "label": "Per E-Mail einladen",
+    "placeholder": "name@example.com",
+    "help": "Adressen mit Komma oder Leerzeichen trennen.",
+    "remove": "{email} entfernen",
+    "send": "{count, plural, =0 {Einladungen schicken} one {Einladung schicken} other {# Einladungen schicken}}",
+    "sent": "{count, plural, one {Einladung verschickt} other {# Einladungen verschickt}}",
+    "failed": "{email}: {reason}",
+    "invalid": "Das ist keine E-Mail-Adresse.",
+    "errors": {
+      "ALREADY_MEMBER": "Schon in dieser Gruppe.",
+      "RATE_LIMITED": "Das sind viele Einladungen für einen Tag. Teil lieber den Link oder versuch es morgen.",
+      "GROUP_FULL": "Die Gruppe ist voll.",
+      "INVITE_LIMIT": "Das sind heute schon 3 Einladungen an diese Adresse. Versuch es morgen.",
+      "EMAIL_SUPPRESSED": "Mails an diese Adresse kamen zurück oder wurden als Spam markiert, deshalb wird nichts mehr dorthin geschickt.",
+      "INVALID_INPUT": "Prüf die E-Mail-Adresse und versuch es noch mal.",
+      "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+    }
+  },
+  "leave": {
+    "button": "Gruppe verlassen",
+    "title": "{group} verlassen?",
+    "description": "{kind, select, whiteElephant {Du siehst die Gruppe dann nicht mehr. Ist schon festgelegt, setzt du diesmal aus, auch wenn du zurückkommst.} conspiracy {Du siehst die Gruppe und die Pinnwände dann nicht mehr, und deine eigene Pinnwand verschwindet. Ist schon festgelegt, setzt du diesmal aus, auch wenn du zurückkommst. Deine Beiträge bleiben auf den Pinnwänden, dein Wunschzettel bleibt deiner.} other {Du bist dann nicht mehr bei der Auslosung dabei und siehst die Gruppe nicht mehr. Sind die Lose schon gezogen, setzt du diesmal aus, auch wenn du zurückkommst. Dein Wunschzettel bleibt deiner.}}",
+    "cancel": "Bleiben",
+    "confirm": "Verlassen",
+    "errors": {
+      "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+    }
+  },
+  "keep-apart": {
+    "title": "Ausschlüsse",
+    "description": "Wer soll sich nicht gegenseitig ziehen? Leute in derselben Zeile ziehen sich nie.",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "errors": {
+      "DRAW_IMPOSSIBLE": "Mit diesen Zeilen geht die Auslosung nicht auf. Nimm jemanden aus einer Zeile und versuch es noch mal.",
+      "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+    },
+    "rows": {
+      "label": "Zeile {number}",
+      "add": "Zeile hinzufügen",
+      "add-person": "Jemanden hinzufügen …",
+      "remove-person": "{name} rausnehmen",
+      "remove": "Zeile entfernen",
+      "needs-two": "Trag mindestens zwei Leute in diese Zeile ein.",
+      "add-person-short": "+ Person",
+      "add-person-to": "Jemanden zu {row} hinzufügen",
+      "remove-person-from": "{name} aus {row} entfernen",
+      "remove-row": "{row} löschen"
+    },
+    "feasibility": {
+      "too-few": "Für die Auslosung braucht es mindestens {min} Leute.",
+      "stuck": "{count, plural, =0 {{givers} kann niemanden beschenken} other {{givers} kann nur {receivers} beschenken}}. Nimm jemanden aus einer Zeile.",
+      "works": "Mit {people} Leuten{rows, plural, =0 {} one { und dieser Zeile} other { und diesen Zeilen}} geht die Auslosung auf. Mindestens {min} Leute sind nötig."
+    },
+    "description-wide": "Leute in derselben Zeile ziehen sich nie. Praktisch für Paare oder Geschwister."
+  },
+  "not-found": {
+    "title": "Diese Gruppe gibt es nicht",
+    "description": "Entweder existiert sie nicht, oder du bist mit diesem Konto nicht dabei. Willst du beitreten? Öffne den Link von der Orga noch mal.",
+    "my-secret-santas": "Zu meinen Gruppen",
+    "switch-account": "Mit einem anderen Schlüssel anmelden"
+  },
+  "issues": {
+    "required": "Bitte ausfüllen.",
+    "no_line_breaks": "Bitte in einer Zeile.",
+    "invalid_price_range": "Der zweite Betrag sollte größer sein.",
+    "too_long": "Das ist zu lang.",
+    "invalid": "Das sieht nicht richtig aus.",
+    "invalid_email": "Gib eine vollständige E-Mail-Adresse ein."
+  },
+  "settings-link": "Einstellungen",
+  "editions": {
+    "title": "Runden",
+    "current": "Aktuell",
+    "past": "Das ist {edition}, eine frühere Runde.",
+    "go-current": "Zur aktuellen Runde",
+    "not-found": "Diese Runde gibt es nicht.",
+    "champions": "{count, plural, one {Rate-Champion} other {Rate-Champions}}: {names}"
+  },
+  "budget-chip": "Budget {budget}",
+  "phase": {
+    "label": "Stand dieser Runde",
+    "join": "Beitreten",
+    "draw": "Auslosen",
+    "lock-in": "Festlegen",
+    "shop": "Besorgen",
+    "giftday": "Bescherung",
+    "done": "Fertig",
+    "done-state": "abgeschlossen"
+  },
+  "tabs": {
+    "label": "Diese Gruppe",
+    "overview": "Übersicht",
+    "giftee": "Mein Brief",
+    "boards": "Pinnwände",
+    "wishlist": "Wünsche",
+    "wishlists": "Wunschzettel",
+    "people": "Leute"
+  },
+  "stats": {
+    "gifts": "Geschenk besorgt",
+    "gifts-still": "Noch auf der Suche: {names}",
+    "gifts-all": "Alle haben ein Geschenk",
+    "addresses": "Anschrift eingetragen",
+    "addresses-missing": "Noch keine Anschrift: {names}",
+    "addresses-all": "Alle haben ihre eingetragen",
+    "posted": "Geschenk abgeschickt",
+    "posted-not-yet": "Noch nicht abgeschickt: {names}",
+    "posted-all": "Alle haben ihres abgeschickt",
+    "wishlists": "Wünsche eingetragen",
+    "wishlists-empty": "Leerer Wunschzettel: {names}",
+    "wishlists-all": "Alle haben Wünsche eingetragen"
+  },
+  "overview": {
+    "to-giftee": "Wunschzettel und Tipps",
+    "to-boards": "Zu den Pinnwänden"
+  },
+  "address": {
+    "title": "Deine Anschrift",
+    "private": "Geschenke gehen per Post. Nur dein Wichtel sieht deine Anschrift, sobald die Lose gezogen sind.",
+    "change": "Ändern",
+    "pick-label": "Anschrift für diese Gruppe",
+    "default-option": "{address} (Standard)",
+    "use": "Diese Anschrift verwenden",
+    "add-new": "Neue eintragen",
+    "picked": "Anschrift geändert",
+    "post-to": "Schick es an",
+    "giftee-missing": "{name} hat noch keine Anschrift eingetragen."
+  },
+  "arrival": {
+    "title": "Dein Geschenk ist unterwegs",
+    "description": "Dein Wichtel hat es abgeschickt. Sag Bescheid, wenn es da ist.",
+    "mark": "Ist angekommen",
+    "arrived-title": "Dein Geschenk ist angekommen",
+    "arrived-description": "Dein Wichtel sieht nur, dass es angekommen ist.",
+    "arrived": "Angekommen",
+    "undo": "Rückgängig"
+  },
+  "back": "Gruppen",
+  "kind": {
+    "secretSanta": "Klassisch",
+    "whiteElephant": "Klauwichteln",
+    "conspiracy": "Gemeinsam schenken"
+  },
+  "people-count": "{count, plural, =1 {1 Person} other {# Leute}}",
+  "back-all": "Alle Gruppen"
+}

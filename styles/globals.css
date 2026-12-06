@@ -1,0 +1,325 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Design tokens: the Wichtelpost design (design/wichtelpost). */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  /* Text, borders and hard shadows: dark brown. */
+  --color-ink: #2b1d14;
+  --color-outline: #2b1d14;
+  --color-control: #2b1d14;
+  /* Kraft paper behind everything, cream cards and letters on top. */
+  --color-page: #f1dfc0;
+  --color-surface: #fff8ec;
+  /* Christmas red: main buttons, active nav, highlights. White text on it. */
+  --color-primary: #d7263d;
+  --color-primary-muted: #ffe7e3;
+  --color-red: #d7263d;
+  --color-red-dark: #a81a2d;
+  /* Fir green: second action (live, save, guess). White text on it. */
+  --color-green: #1e6b4a;
+  --color-pine: #134634;
+  --color-green-muted: #d8e8df;
+  /* Gold: stars, badges, Psst!. Dark text on it. */
+  --color-gold: #f2b632;
+  --color-blush: #f6a28f;
+  /* Light fills with dark text. */
+  --color-coral: #f6a28f;
+  --color-yellow: #f2b632;
+  --color-mint: #d8e8df;
+  /* Dashed lines, dividers and lined paper. */
+  --color-tan: #d9bf96;
+  --color-tan-light: #e7cfa6;
+  --color-line: #b59a7a;
+  --color-muted: #6b5440;
+  --color-danger: #a81a2d;
+  --color-link: #a81a2d;
+  --color-focus: #2b1d14;
+  --color-overlay: rgb(43 29 20 / 0.6);
+
+  /* The families are set in components/shell/heading-font.tsx from next/font. */
+  --font-heading: var(--font-heading-family), var(--font-body-family), system-ui, sans-serif;
+  --font-sans: var(--font-body-family), system-ui, sans-serif;
+  --font-hand: var(--font-hand-family), cursive;
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-sm: 2px 2px 0 0 var(--color-outline);
+  --shadow-md: 3px 3px 0 0 var(--color-outline);
+  --shadow-lg: 5px 5px 0 0 var(--color-outline);
+  --shadow-brand: 5px 5px 0 0 var(--color-outline);
+
+  --breakpoint-xs: 30rem;
+
+  --default-transition-duration: 80ms;
+  --default-transition-timing-function: linear;
+}
+
+:root {
+  --border-width: 2.5px;
+  /* Corner of every `bordered` box; a component sets its own with [--box-radius:…]. */
+  --box-radius: 12px;
+}
+
+/* Box border: 2.5px outline with rounded corners (--box-radius). */
+@utility bordered {
+  border: var(--border-width) solid var(--color-outline);
+  border-radius: var(--box-radius);
+}
+
+/* Patterns from the design. */
+@utility paper {
+  background-color: var(--color-page);
+  background-image: radial-gradient(rgb(255 248 236 / 0.95) 1.4px, transparent 2px);
+  background-size: 26px 26px;
+}
+
+/* Red zigzag under the header. */
+@utility zigzag {
+  height: 12px;
+  background:
+    linear-gradient(135deg, var(--zigzag, var(--color-red)) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(225deg, var(--zigzag, var(--color-red)) 25%, transparent 25%) -6px 0 / 12px 12px;
+}
+
+/* Airmail envelope edge: red, cream, green, cream. */
+/* --airmail: stripe width; the web designs use 12px or 14px. */
+@utility airmail {
+  --stripe: var(--airmail, 10px);
+  background: repeating-linear-gradient(
+    -45deg,
+    #d7263d 0 var(--stripe),
+    #fff8ec var(--stripe) calc(2 * var(--stripe)),
+    #1e6b4a calc(2 * var(--stripe)) calc(3 * var(--stripe)),
+    #fff8ec calc(3 * var(--stripe)) calc(4 * var(--stripe))
+  );
+}
+
+/* Danger zone: pale red with faint stripes (WebKonto, WebEinstellungen). */
+@utility danger-stripes {
+  background: #f8d9d3 repeating-linear-gradient(-45deg, transparent 0 18px, rgb(215 38 61 / 0.07) 18px 36px);
+}
+
+/* Candy cane: progress bars. */
+@utility candy {
+  background: repeating-linear-gradient(-45deg, #d7263d 0 7px, #fff8ec 7px 14px);
+}
+
+/* Lined letter paper. */
+@utility lined {
+  background: #fff8ec repeating-linear-gradient(#fff8ec 0 33px, #e7cfa6 33px 35px);
+}
+
+/* Night sky with snow for the live gift day. */
+@utility night {
+  background-color: #134634;
+  background-image:
+    radial-gradient(rgb(255 248 236 / 0.55) 1.5px, transparent 2.2px),
+    radial-gradient(rgb(255 248 236 / 0.3) 1px, transparent 1.6px);
+  background-size: 34px 34px, 21px 21px;
+  background-position: 0 0, 10px 14px;
+}
+
+/* Perforated postage stamp edge; --stamp-hole is the colour behind it. */
+@utility stamp {
+  background: #fff8ec radial-gradient(circle, var(--stamp-hole, #f1dfc0) 4px, transparent 4.6px) -7px -7px / 14px 14px;
+}
+
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+}
+
+/* Press into the shadow; pair with shadow-md. */
+@utility pressable {
+  transition-property: translate, box-shadow;
+  transition-duration: 80ms;
+  transition-timing-function: linear;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled, [data-disabled]) {
+      translate: 2px 2px;
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  &:active:not(:disabled, [data-disabled]) {
+    translate: 4px 4px;
+    box-shadow: none;
+  }
+}
+
+/* Unlayered, so it wins over font-bold and friends: Bagel Fat One has one weight, no faux bold. */
+:is(h1, h2, h3, h4, h5, h6):not(.font-sans),
+.font-heading {
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+/* A heading in text type (design/wichtelpost: "Tipps aus der Gruppe"). */
+:is(h1, h2, h3, h4, h5, h6).font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Numbers stay in Nunito, not monospace. */
+.mono {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    background-image: radial-gradient(rgb(255 248 236 / 0.95) 1.4px, transparent 2px);
+    background-size: 26px 26px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* Keeps focused fields clear of the sticky bottom app nav on phones (WCAG 2.4.11). */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+
+
+  /* The design rounds every outlined box. Zero specificity, so rounded-* wins. */
+  :where([class~='border-2']) {
+    border-radius: 10px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* On dark fills the brown ring disappears. */
+  :is(.bg-primary, .bg-red, .bg-green, .bg-pine, .night) {
+    --color-focus: #f2b632;
+  }
+
+  /* Tailwind v4 leaves buttons on the default cursor. */
+  button,
+  summary,
+  select,
+  label[for],
+  input[type='checkbox'],
+  input[type='radio'],
+  [role='button'],
+  [role='tab'],
+  [role='switch'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='menuitem'],
+  [role='menuitemcheckbox'],
+  [role='menuitemradio'],
+  [role='option'] {
+    cursor: pointer;
+  }
+
+  :is(button, select, input, summary, [role]):is(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The design has no dark mode; `dark:` classes left in components never match. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * View transitions: page changes (<main> in AppShell), the app nav highlight and the theme picker.
+ * Short, and clicks pass through to the live page while one runs.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+/* Old and new pages differ in height: no morph, just the old page out and the new one in. */
+::view-transition-group(.page) {
+  animation: none;
+}
+
+::view-transition-old(.page) {
+  animation: 100ms ease-in both page-out;
+}
+
+::view-transition-new(.page) {
+  animation: 180ms ease-out 80ms both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* App pages' static HTML is English; another language waits for _app (components/shell/use-preferred-locale.ts). */
+[data-locale-pending] body {
+  visibility: hidden;
+}

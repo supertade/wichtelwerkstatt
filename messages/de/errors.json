@@ -1,0 +1,15 @@
+{
+  "status": "Fehler {code}",
+  "not-found": {
+    "title": "Diese Seite gibt es nicht",
+    "description": "Vielleicht ist der Link alt oder hat einen Tippfehler."
+  },
+  "fallback": {
+    "title": "Da ist was schiefgelaufen",
+    "description": "Das liegt an uns, nicht an dir. Versuch es gleich noch mal."
+  },
+  "invite-hint": "Du hast einen Link von der Orga? Öffne ihn noch mal aus der Nachricht oder melde dich mit deinem Schlüssel an.",
+  "try-again": "Noch mal versuchen",
+  "sign-in": "Anmelden",
+  "home": "Zur Startseite"
+}

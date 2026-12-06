@@ -1,0 +1,71 @@
+{
+  "title": "Meine Gruppen",
+  "page-title": "Meine Gruppen · Wichtelpost",
+  "start": "Neue Runde",
+  "load-failed": "Deine Gruppen konnten nicht geladen werden.",
+  "empty": {
+    "title": "Noch keine Gruppen",
+    "body": "Starte ein Wichteln für Familie, Freunde oder Kollegen. Du wurdest eingeladen? Öffne den Link aus der Nachricht."
+  },
+  "past": "Frühere Runden",
+  "organizer": "Du bist die Orga",
+  "no-edition": "Noch keine Runde",
+  "archived": "Archiviert",
+  "gift-day": {
+    "past": "Bescherung war am <date></date>",
+    "none": "Noch kein Termin für die Bescherung"
+  },
+  "giftee-ready": "Dein Wichtelkind steht fest",
+  "hi": "Hallo {name}!",
+  "todo": {
+    "title": "Im Briefkasten",
+    "giftDay": {
+      "text": "Heute ist Bescherung!"
+    },
+    "question": {
+      "text": "{count, plural, =1 {Dein Wichtel hat eine Frage} other {Dein Wichtel hat # Fragen}}"
+    },
+    "getGift": {
+      "text": "Geschenk schon besorgt?"
+    },
+    "joinRequests": {
+      "text": "{count, plural, =1 {1 Person möchte mitmachen} other {# Personen möchten mitmachen}}"
+    },
+    "readyToDraw": {
+      "text": "Alle sind dabei: Die Lose können gezogen werden"
+    },
+    "readyToLockIn": {
+      "text": "Alle sind dabei: Ihr könnt festlegen"
+    },
+    "draft": {
+      "text": "Einladung noch nicht verschickt"
+    },
+    "noWishes": {
+      "text": "Dein Wichtel sieht einen leeren Wunschzettel. Trag ein paar Wünsche ein."
+    },
+    "markReceived": {
+      "text": "Hak die Geschenke ab, die du bekommen hast"
+    },
+    "open": "Öffnen"
+  },
+  "up-next": "Als Nächstes",
+  "your-groups": "Deine Gruppen",
+  "open-group": "Gruppe öffnen",
+  "see-giftee": "Mein Wichtelkind",
+  "countdown": {
+    "left": "{unit, select, hour {{count, plural, =1 {Stunde} other {Stunden}}} day {{count, plural, =1 {Tag} other {Tage}}} week {{count, plural, =1 {Woche} other {Wochen}}} month {{count, plural, =1 {Monat} other {Monate}}} other {{count, plural, =1 {Jahr} other {Jahre}}}} bis zur Bescherung",
+    "today": "Heute!",
+    "today-label": "ist Bescherung",
+    "live": "bis zur Bescherung",
+    "still": "noch <big>{count} {unit, select, hour {{count, plural, =1 {Stunde} other {Stunden}}} day {{count, plural, =1 {Tag} other {Tage}}} week {{count, plural, =1 {Woche} other {Wochen}}} month {{count, plural, =1 {Monat} other {Monate}}} other {{count, plural, =1 {Jahr} other {Jahre}}}}</big>",
+    "until": "<big>{count} {unit, select, hour {{count, plural, =1 {Stunde} other {Stunden}}} day {{count, plural, =1 {Tag} other {Tage}}} week {{count, plural, =1 {Woche} other {Wochen}}} month {{count, plural, =1 {Monat} other {Monate}}} other {{count, plural, =1 {Jahr} other {Jahre}}}}</big> bis zur Bescherung",
+    "today-big": "<big>Heute</big> ist Bescherung"
+  },
+  "live": "Live dabei",
+  "people": "{count, plural, =1 {1 Person} other {# Leute}}",
+  "you-organize": "du organisierst",
+  "only-you": "erst du dabei",
+  "new-round": "Neue Runde anlegen",
+  "wishlist-tip": "Tipp: Den Wunschzettel pflegst du einmal für alle Gruppen.",
+  "wishlist-tip-link": "Zum Zettel →"
+}

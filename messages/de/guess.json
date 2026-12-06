@@ -1,0 +1,58 @@
+{
+  "card": {
+    "title": "Wer ist dein Wichtel?",
+    "open": "Gib einen Tipp ab. Ändern geht bis zur Bescherung, dann wird aufgelöst.",
+    "make": "Tipp abgeben",
+    "change": "Tipps ändern",
+    "you-guessed": "Dein Tipp: <name>{guess}</name>",
+    "closed": "Raten ist vorbei.",
+    "from": "Dein Geschenk war von <name>{santa}</name>",
+    "no-guess": "Diesmal hast du nicht geraten.",
+    "so-far": "Bisherige Tipps"
+  },
+  "dialog": {
+    "title": "Wer ist wessen Wichtel?",
+    "description": "Für jedes richtige Paar gibt es einen Punkt. Niemand sieht deine Tipps, bis die Wichtel bei der Bescherung aufgedeckt werden.",
+    "yours": "Dein Wichtel",
+    "cancel": "Noch nicht",
+    "save": "Tipps speichern",
+    "saved": "Tipps gespeichert",
+    "row": "Wichtel von {giftee}",
+    "you": "Du",
+    "no-guess": "Kein Tipp"
+  },
+  "result": {
+    "guessed": "hat auf <name>{guess}</name> getippt",
+    "no-guess": "kein Tipp",
+    "right": "Richtig!",
+    "wrong": "Knapp daneben",
+    "score": "{right} von {total} haben ihren Wichtel erraten",
+    "leaderboard": "Rangliste",
+    "points": "{points, plural, one {# Punkt} other {# Punkte}}"
+  },
+  "present": {
+    "show": "Von wem war's?",
+    "from": "Von <name>{santa}</name>",
+    "you-guessed": "Dein Tipp: <name>{guess}</name>",
+    "no-guess": "Diesmal kein Tipp",
+    "on-phones": "Ratet auf euren Handys: Von wem ist es?"
+  },
+  "live": {
+    "ask": "Dein Tipp",
+    "hint": "Tipp auf einen Namen. Du kannst ihn ändern, bis der Wichtel aufgedeckt wird.",
+    "tally": "Alle Tipps",
+    "no-guesses": "Keine Tipps",
+    "guesses": "{count, plural, one {# Tipp} other {# Tipps}}",
+    "picked": "Getippt: {guess}. Aufgelöst wird, wenn {name} das Geschenk hochhält."
+  },
+  "settings": {
+    "switch": "Rate deinen Wichtel",
+    "description": "Alle raten, wer wessen Wichtel ist, und sammeln Punkte. In der Präsentation wird jeder Wichtel aufgedeckt, wenn sein Geschenk dran ist."
+  },
+  "errors": {
+    "GUESSING_CLOSED": "Raten ist vorbei.",
+    "NOT_FOUND": "Diese Person ist bei der Auslosung nicht dabei.",
+    "EDITION_CHANGED": "Jemand hat diese Runde gerade geändert. Lad die Seite neu und versuch es noch mal.",
+    "INTERNAL": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch mal."
+  }
+}
