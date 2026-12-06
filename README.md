@@ -107,6 +107,8 @@ Welche Variablen es braucht, zeigt `.env.example`. So läuft die App auf einem e
 3. **Starten** auf dem Server: `pnpm install --prod --frozen-lockfile`, dann `next start -H 127.0.0.1 -p 3100` als systemd-Dienst. Die übrigen Variablen kommen aus einer Umgebungsdatei, die nur der Dienst lesen darf.
 4. **nginx** mit HTTPS davor. `proxy_set_header X-Real-IP $remote_addr;` ist Pflicht, nach diesem Header zählen die Anfragelimits pro IP. Ohne ihn teilen sich alle Besucher ein Limit, und nach 10 Neuanmeldungen in 10 Minuten kommt niemand mehr rein. Aus demselben Grund darf ein CDN-Proxy wie Cloudflare nicht dazwischen. `/api/giftday/` ist der Live-Stream der Bescherung und braucht `proxy_buffering off` und ein langes `proxy_read_timeout`.
 
+Die Instanz unter wichteln.juergensen.me bekommt jeden Push auf `master` automatisch, sobald Checks und Familienrunde grün sind (Job `Deploy` in `.github/workflows/ci.yml`).
+
 Danach prüft `BASE=https://… MONGO_SSH=user@host pnpm e2e` den Server mit einer kompletten Runde und löscht die Testgruppe am Ende wieder.
 
 <img src=".github/assets/airmail.svg" width="100%" alt="">

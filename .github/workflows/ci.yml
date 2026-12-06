@@ -57,3 +57,57 @@ jobs:
           path: |
             e2e-results
             app.log
+
+  # Every push to master that passes the checks and the family round goes live. Built here, not on the server:
+  # a build there could run Minecraft out of memory. The key may only upload into an incoming folder and start the
+  # server's release script, which keeps the previous version and switches back if the new one doesn't answer.
+  Deploy:
+    needs: Build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: production
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+      # These end up in the pages (privacy page, links); everything else is in the server's /etc/wichtelpost.env.
+      - name: Build
+        run: pnpm build
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          OWNER_NAME: ${{ vars.OWNER_NAME }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      - name: Upload and release
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH="ssh -i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          # The anchors keep .next/node_modules: Turbopack's links to the server packages must go along.
+          rsync -az --delete -e "$SSH" \
+            --exclude /node_modules --exclude /.git --exclude /.next/cache --exclude /.next/dev \
+            --exclude /design --exclude '/.env.development*' \
+            ./ "deploy@$DEPLOY_HOST:/"
+          $SSH "deploy@$DEPLOY_HOST" release
+      - name: Check the site
+        run: curl -fsS -o /dev/null -w '%{http_code} ${{ vars.SITE_URL }}\n' "${{ vars.SITE_URL }}/"
