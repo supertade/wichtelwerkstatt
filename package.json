@@ -1,8 +1,16 @@
 {
   "name": "wichtelwerkstatt",
   "version": "1.0.0",
-  "description": "Secret Santa app",
-  "main": "index.js",
+  "private": true,
+  "description": "Wichtelpost: Wichteln für Familie, Freunde und Team, ohne E-Mail und auf dem eigenen Server",
+  "homepage": "https://wichteln.juergensen.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supertade/wichtelwerkstatt.git"
+  },
+  "bugs": "https://github.com/supertade/wichtelwerkstatt/issues",
+  "author": "Tade Jürgensen",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.21.0",
   "engines": {
@@ -21,8 +29,6 @@
     "test": "node tests/run.mjs",
     "e2e": "node e2e/family-run.mjs"
   },
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "@base-ui/react": "^1.9.0",

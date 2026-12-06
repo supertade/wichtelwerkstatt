@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="14" viewBox="0 0 1200 14">
+  <defs>
+    <pattern id="s" width="56" height="14" patternUnits="userSpaceOnUse">
+      <rect width="56" height="14" fill="#fff8ec"/>
+      <path d="M0 14 7 0h14l-7 14z" fill="#d7263d"/>
+      <path d="M28 14 35 0h14l-7 14z" fill="#1e6b4a"/>
+    </pattern>
+    <clipPath id="c"><rect x="1.5" y="1.5" width="1197" height="11" rx="5.5"/></clipPath>
+  </defs>
+  <rect x="1.5" y="1.5" width="1197" height="11" rx="5.5" fill="url(#s)" clip-path="url(#c)"/>
+  <rect x="1.5" y="1.5" width="1197" height="11" rx="5.5" fill="none" stroke="#2b1d14" stroke-width="2"/>
+</svg>

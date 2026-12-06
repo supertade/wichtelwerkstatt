@@ -96,7 +96,11 @@ const fresh = async (device) => {
   const page = await ctx.newPage();
   return { ctx, page, bodies: [], save: (as) => ctx.storageState({ path: statePath(as) }), close: () => ctx.close() };
 };
-const shot = (page, name) => page.screenshot({ path: here(`shots/${name}.png`), fullPage: true });
+// The dev server's "N" badge sits over the page; hidden so shots look like production (README pictures come from here).
+const shot = async (page, name) => {
+  await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+  await page.screenshot({ path: here(`shots/${name}.png`), fullPage: true });
+};
 const textOf = (page) => page.locator('body').innerText();
 
 /** All objects in a tRPC body (deep), for checks on what the server sends. */
