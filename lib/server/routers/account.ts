@@ -7,6 +7,9 @@ import { deleteAccount } from '../account/delete';
 import { exportAccount } from '../account/export';
 import { isKeyEmail } from '../../key';
 import { hashKey, newKey } from '../key';
+import { PAIR_MOTIFS } from '../../pairing';
+import { PairId } from '../../schema/pairing';
+import { approvalFor, approvedUntil, hashPairId } from '../pairing';
 import { accountGroups } from '../account/groups';
 import { getAuth } from '../auth';
 import { newId } from '../db';
@@ -54,6 +57,37 @@ export const accountRouter = router({
     await ctx.db.users.updateOne(ownAccount(ctx.user.id), { $set: { keyHash: hashKey(key), updatedAt: new Date() } });
     return { key };
   }),
+
+  /**
+   * Airmail pairing, the signed-in half (lib/pairing.ts): what the scanned code wants. Only open codes; the motif to
+   * pick is never sent, just the choices.
+   */
+  pairPreview: authedProcedure.input(v.object({ id: PairId })).query(async ({ ctx, input }) => {
+    await enforceRateLimit(`pair:preview:${ctx.user.id}`, { window: 60 * 60, max: 60 });
+    const pairing = await ctx.db.pairings.findOne({ _id: hashPairId(input.id) });
+    if (!pairing || pairing.status !== 'pending' || pairing.expiresAt <= new Date()) throw new AppError('NOT_FOUND');
+    return { device: pairing.device, choices: pairing.choices, expiresAt: pairing.expiresAt };
+  }),
+
+  /** Lets the device in when the picked motif matches; any other pick burns the code (one try). */
+  pairApprove: authedProcedure
+    .input(v.object({ id: PairId, motif: v.picklist(PAIR_MOTIFS) }))
+    .mutation(async ({ ctx, input }) => {
+      await enforceRateLimit(`pair:approve:${ctx.user.id}`, { window: 60 * 60, max: 20 });
+      const now = new Date();
+      const _id = hashPairId(input.id);
+      const pairing = await ctx.db.pairings.findOne({ _id });
+      if (!pairing) throw new AppError('NOT_FOUND');
+      const result = approvalFor(pairing, { motif: input.motif, now });
+      if (result !== 'approved' && result !== 'rejected') return { result };
+      const change =
+        result === 'approved'
+          ? { status: 'approved' as const, userId: ctx.user.id, expiresAt: approvedUntil(now) }
+          : { status: 'rejected' as const };
+      // Only from pending: two phones answering at once can't both decide.
+      const { modifiedCount } = await ctx.db.pairings.updateOne({ _id, status: 'pending' }, { $set: change });
+      return { result: modifiedCount ? result : ('used' as const) };
+    }),
 
   groups: authedProcedure.query(({ ctx }) => accountGroups(ctx.db, ctx.user.id)),
 

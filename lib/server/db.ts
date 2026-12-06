@@ -7,6 +7,7 @@ import type { Guess } from '../schema/guess';
 import type { Invite } from '../schema/invite';
 import type { SentNotification, WishlistNotification } from '../schema/notification';
 import type { Nudge } from '../schema/nudge';
+import type { Pairing } from '../schema/pairing';
 import type { Question } from '../schema/question';
 import type { RateLimitCounter } from '../schema/rate-limit';
 import type { Tip } from '../schema/tip';
@@ -39,6 +40,7 @@ export const collections = (db: Db) => ({
   sentNotifications: db.collection<SentNotification>('sentNotifications'),
   wishlistNotifications: db.collection<WishlistNotification>('wishlistNotifications'),
   rateLimits: db.collection<RateLimitCounter>('rateLimits'),
+  pairings: db.collection<Pairing>('pairings'),
 });
 export type Collections = ReturnType<typeof collections>;
 
@@ -87,6 +89,7 @@ export const createIndexes = async (db: Db, c: Collections) => {
     c.wishlistNotifications.createIndex({ editionId: 1, gifteeMemberId: 1 }, { unique: true }),
     c.wishlistNotifications.createIndex({ notifyAfter: 1 }, { sparse: true }),
     c.rateLimits.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    c.pairings.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
   ]);
 };
 

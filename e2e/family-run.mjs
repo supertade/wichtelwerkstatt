@@ -178,15 +178,39 @@ const steps = {
       await p.save(name);
       await p.close();
     }
-    // Alex's phone: the personal key link from creating the group signs Alex in on a second device.
+    // Alex's phone: the personal key link from creating the group signs Alex in on a second device. It shows a letter
+    // first and signs in only after a tap, so a link alone can't switch anyone's account.
     const tp = await fresh(PHONE);
     await tp.page.goto(run.tadeKey, { waitUntil: 'networkidle' });
-    await sleep(1500);
+    const letter = tp.page.getByTestId('letter-name');
+    await letter.waitFor();
+    const letterTo = (await letter.innerText()).trim();
+    const before = await tp.page.evaluate(() => fetch('/api/auth/get-session').then((r) => r.json()));
+    check('Der Schlüssel-Link zeigt erst einen Brief an Alex und meldet noch niemanden an', letterTo === 'Alex' && !before, letterTo);
+    await tp.page.getByRole('button', { name: 'Brief öffnen' }).click();
+    await tp.page.waitForURL('**/app');
     await tp.page.goto(group(), { waitUntil: 'networkidle' });
     const tpText = await textOf(tp.page);
     check('Alex meldet sich zusätzlich am eigenen Handy an (Schlüssel-Link)', tpText.includes('Familienwichteln Probelauf') && !/Mitmachen/.test(tpText));
     await tp.save('AlexPhone');
     await tp.close();
+
+    // Airmail pairing: a laptop shows a code and a motif, Alex's phone scans it and picks the same motif.
+    const laptop = await fresh(DESKTOP);
+    await laptop.page.goto('/auth/sign-in', { waitUntil: 'networkidle' });
+    await laptop.page.getByRole('button', { name: 'Mit dem Handy anmelden' }).click();
+    const pairCode = laptop.page.locator('[data-pair-link]');
+    await pairCode.waitFor();
+    const pairUrl = await pairCode.getAttribute('data-pair-link');
+    const motif = (await laptop.page.getByTestId('pair-motif').innerText()).trim();
+    const phone = await open('AlexPhone', PHONE);
+    await phone.page.goto(pairUrl, { waitUntil: 'networkidle' });
+    await phone.page.getByRole('button', { name: motif }).click();
+    await phone.page.getByText('Erledigt').waitFor();
+    const paired = await laptop.page.waitForURL('**/app', { timeout: 15_000 }).then(() => true, () => false);
+    check('Alex meldet einen Laptop per Luftpost-Kopplung an (Handy scannt, Motiv passt)', paired, motif);
+    await phone.close();
+    await laptop.close();
 
     const members = dbGroup().members.filter((m) => m.status === 'joined');
     check('Alle 8 sind in der Gruppe', members.length === 8, members.map((m) => m.name).join(', '));
