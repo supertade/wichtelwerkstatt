@@ -4,6 +4,7 @@ import { isDrawn } from '../../schema/edition';
 import { AnswerFields, QuestionFields, type Question } from '../../schema/question';
 import { ownAndManagedIds, santaActionProcedure, santaViewProcedure } from '../between/santa-role';
 import { newId } from '../db';
+import { deliveryTime } from '../delivery';
 import { AppError } from '../errors';
 import { enforceRateLimit } from '../rate-limit';
 import { editionProcedure, router } from '../trpc';
@@ -46,7 +47,7 @@ export const questionRouter = router({
       gifteeMemberId: ctx.giftee.id,
       askerMemberId: ctx.santa.id,
       text: input.text,
-      notifyAfter: now,
+      notifyAfter: deliveryTime(now),
       createdAt: now,
     };
     await ctx.db.questions.insertOne(question);

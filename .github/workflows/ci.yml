@@ -13,6 +13,8 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       OWNER_NAME: Test Owner
       OWNER_EMAIL: owner@example.test
+      # Questions and Psst!s at once: the family round can't wait for the next full hour.
+      DELIVERY_SLOT_MINUTES: '0'
 
     steps:
       - uses: actions/checkout@v7

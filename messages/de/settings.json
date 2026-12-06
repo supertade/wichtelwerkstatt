@@ -50,7 +50,7 @@
   },
   "avoid-previous": {
     "label": "Nicht dieselbe Person wie letztes Mal",
-    "help": "Niemand zieht die Person, die er letztes Mal hatte. Wer das war, sieht niemand, auch du nicht."
+    "help": "Niemand zieht die Person, die er letztes Mal hatte, sofern die Auslosung das zulässt. Wer das war, sieht niemand, auch du nicht."
   },
   "people": {
     "title": "Leute",
@@ -103,7 +103,7 @@
     "DATES_OUT_OF_ORDER": "Die Auslosung muss vor der Bescherung liegen, Wunschzettel und Versand spätestens am Tag der Bescherung.",
     "INVALID_INPUT": "Da stimmt etwas nicht. Prüf die Felder und versuch es noch mal.",
     "ALREADY_DRAWN": "Die Lose sind schon gezogen, deshalb lassen sich das Auslosungsdatum und „Nicht dieselbe Person wie letztes Mal“ nicht mehr ändern.",
-    "AVOID_PREVIOUS": "Mit „Nicht dieselbe Person wie letztes Mal“ geht die Auslosung mit diesen Leuten nicht auf.",
+    "DRAW_IMPOSSIBLE": "Ohne diese Person geht die Auslosung mit den Ausschlüssen nicht mehr auf. Ändere erst die Ausschlüsse.",
     "EDITION_CLOSED": "Diese Runde ist vorbei und kann nicht mehr geändert werden.",
     "EDITION_CHANGED": "Jemand hat diese Runde gerade geändert. Lad die Seite neu und versuch es noch mal.",
     "OWNER_CANNOT_LEAVE": "Der Besitzer kann nicht entfernt werden.",

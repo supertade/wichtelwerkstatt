@@ -3,8 +3,8 @@ import { withSentryConfig } from '@sentry/nextjs/config';
 const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
 // One static policy for every page, no nonce: a nonce needs per-request rendering, and the pages are prerendered.
-// So inline scripts (theme, locale, Turbopack's chunk loader) run under 'unsafe-inline'; the rest limits where
-// an injected script could load from or send to. React needs eval only in development.
+// `pnpm build` swaps 'unsafe-inline' for the hashes of the inline scripts (theme, locale, Turbopack's chunk loader)
+// once they exist (scripts/csp-hashes.mjs); dev keeps it. React needs eval only in development.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,

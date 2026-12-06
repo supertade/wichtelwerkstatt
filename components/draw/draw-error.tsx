@@ -7,7 +7,7 @@ import type { GroupMember } from '../group/group-data';
 
 const knownErrors = ['TOO_FEW_PEOPLE', 'DRAW_IMPOSSIBLE', 'ALREADY_DRAWN', 'NOT_DRAWN', 'EDITION_CHANGED'] as const;
 
-type DrawDetails = { givers?: string[]; receivers?: string[]; avoidPreviousGiftees?: boolean; min?: number };
+type DrawDetails = { givers?: string[]; receivers?: string[]; min?: number };
 
 /** Why a draw or re-draw was refused; names the stuck people, never the previous edition's pairs. */
 export const DrawError = ({ error, members }: { error: unknown; members: GroupMember[] }) => {
@@ -19,9 +19,7 @@ export const DrawError = ({ error, members }: { error: unknown; members: GroupMe
 
   const message =
     code === 'DRAW_IMPOSSIBLE'
-      ? details.avoidPreviousGiftees
-        ? t('AVOID_PREVIOUS')
-        : t('DRAW_IMPOSSIBLE', { givers: names(details.givers), receivers: names(details.receivers), count: details.receivers?.length ?? 0 })
+      ? t('DRAW_IMPOSSIBLE', { givers: names(details.givers), receivers: names(details.receivers), count: details.receivers?.length ?? 0 })
       : code === 'TOO_FEW_PEOPLE'
         ? t('TOO_FEW_PEOPLE', { min: details.min ?? MIN_PARTICIPANTS })
         : t(code);

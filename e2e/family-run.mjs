@@ -59,10 +59,15 @@ const dbEdition = () => mongo(`const g = db.groups.findOne({ slug: ${JSON.string
 const ids = () => Object.fromEntries(dbGroup().members.filter((m) => m.status === 'joined').map((m) => [m.name, m.id]));
 
 const browsers = {};
+// A script the CSP blocks shows up as a console error; the production build allows inline scripts by hash only.
+const cspBlocked = [];
+const watchCsp = (page, who) =>
+  page.on('console', (msg) => msg.type() === 'error' && /Content Security Policy/.test(msg.text()) && cspBlocked.push(`${who}: ${msg.text().slice(0, 160)}`));
 const open = async (name, device) => {
   const browser = (browsers.b ??= await chromium.launch({ channel: 'chromium', args: ['--lang=de-DE'] }));
   const ctx = await browser.newContext({ baseURL: BASE, locale: 'de-DE', timezoneId: 'Europe/Berlin', ...device, ...(name && { storageState: statePath(name) }) });
   const page = await ctx.newPage();
+  watchCsp(page, name ?? 'new');
   const bodies = [];
   page.on('pageerror', (e) => console.log(`  [${name}] pageerror`, e.message.split('\n')[0]));
   page.on('response', async (res) => {
@@ -94,6 +99,7 @@ const fresh = async (device) => {
   const browser = (browsers.b ??= await chromium.launch({ channel: 'chromium', args: ['--lang=de-DE'] }));
   const ctx = await browser.newContext({ baseURL: BASE, locale: 'de-DE', timezoneId: 'Europe/Berlin', ...device });
   const page = await ctx.newPage();
+  watchCsp(page, 'fresh');
   return { ctx, page, bodies: [], save: (as) => ctx.storageState({ path: statePath(as) }), close: () => ctx.close() };
 };
 // The dev server's "N" badge sits over the page; hidden so shots look like production (README pictures come from here).
@@ -512,6 +518,13 @@ try {
     if (only.length && !only.includes(name)) continue;
     console.log(`== ${name}`);
     await step();
+  }
+  if (!only.length) {
+    const csp = (await fetch(new URL('/', BASE))).headers.get('content-security-policy') ?? '';
+    const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src')) ?? '';
+    // Dev allows eval and inline scripts; a production build allows inline scripts by hash only.
+    if (!scriptSrc.includes('unsafe-eval')) check('CSP erlaubt Inline-Skripte nur per Hash', scriptSrc.includes("'sha256-") && !scriptSrc.includes('unsafe-inline'), scriptSrc.slice(0, 60));
+    check('Keine Seite hat ein Skript wegen der CSP blockiert', cspBlocked.length === 0, cspBlocked[0]);
   }
 } catch (e) {
   check('Skript lief durch', false, e.message.split('\n')[0]);

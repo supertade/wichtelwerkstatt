@@ -4,7 +4,7 @@ import { slotIn, takeOut } from '../../draw-patch';
 import type { Assignments, Draw, Edition } from '../../schema/edition';
 import { MIN_PARTICIPANTS, type Group } from '../../schema/group';
 import type { Collections } from '../db';
-import { allRules, assertDrawable, drawParticipantIds, drawRules } from './rules';
+import { assertDrawable, drawParticipantIds, drawRules, effectiveRules } from './rules';
 import { saveDraw } from './save';
 
 const ATTEMPTS = 5;
@@ -47,7 +47,7 @@ const startedSantas = async (db: Collections, editionId: string): Promise<string
 export const slotInLateJoiner = (db: Collections, groupId: string, editionId: string, memberId: string) =>
   patchDraw(db, groupId, editionId, async (group, edition, assignments) => {
     if (memberId in assignments || !drawParticipantIds(group, edition).includes(memberId)) return 'skip';
-    const rules = allRules(await drawRules(db, group, edition));
+    const rules = effectiveRules([...Object.keys(assignments), memberId], await drawRules(db, group, edition));
     const next = slotIn(assignments, memberId, rules, randomInt, await startedSantas(db, edition._id));
     return next ? { next } : 'skip';
   });
@@ -62,18 +62,20 @@ export const takeOutOfDraw = (db: Collections, groupId: string, editionId: strin
   patchDraw(db, groupId, editionId, async (group, edition, assignments) => {
     if (!(memberId in assignments)) return 'skip';
     const rules = await drawRules(db, group, edition);
-    const patched = takeOut(assignments, memberId, allRules(rules), randomInt);
+    const staying = Object.keys(assignments).filter((id) => id !== memberId);
+    const patched = takeOut(assignments, memberId, effectiveRules(staying, rules), randomInt);
     if (patched) return { next: patched };
     const rest = drawParticipantIds(group, edition).filter((id) => id !== memberId);
-    const stuck = rest.length < MIN_PARTICIPANTS || Boolean(findStuckGivers(rest, allRules(rules)));
+    const stuck = rest.length < MIN_PARTICIPANTS || Boolean(findStuckGivers(rest, rules.standing));
     if (stuck && refuse) assertDrawable(rest, rules);
-    return stuck ? 'skip' : { next: drawAssignments(rest, allRules(rules), randomInt), redraw: refuse ? 'organizer' : 'leave' };
+    return stuck ? 'skip' : { next: drawAssignments(rest, effectiveRules(rest, rules), randomInt), redraw: refuse ? 'organizer' : 'leave' };
   });
 
 /** What taking this member out does to the names drawn: nothing (not in the draw), a patch, or a re-draw for everyone. */
 export const removalEffect = async (db: Collections, group: Group, edition: Edition, memberId: string) => {
   const assignments = edition.draw?.assignments;
   if (edition.status !== 'drawn' || !assignments || !(memberId in assignments)) return 'none';
-  const rules = allRules(await drawRules(db, group, edition));
+  const staying = Object.keys(assignments).filter((id) => id !== memberId);
+  const rules = effectiveRules(staying, await drawRules(db, group, edition));
   return takeOut(assignments, memberId, rules, () => 0) === null ? 'redraw' : 'patch';
 };

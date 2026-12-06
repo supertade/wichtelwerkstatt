@@ -15,22 +15,26 @@ const isValid = (assignments, exclusions = []) => {
 
 const cycle = { ann: 'bob', bob: 'cee', cee: 'dan', dan: 'ann' };
 
-// Slot in: only one Santa's giftee changes, and the joiner gives to their old giftee.
+// Slot in rotates through two Santas: A→joiner, joiner→C's old giftee, C→A's old giftee. A one-Santa slot (A→joiner→B)
+// would tell A for sure who gives to B.
 for (let i = 0; i < 200; i++) {
   const next = slotIn(cycle, 'eve', [], randomInt);
-  assert.ok(isValid(next));
+  assert.ok(isValid(next), JSON.stringify(next));
   const changed = changedSantas(cycle, next).filter((santa) => santa !== 'eve');
-  assert.equal(changed.length, 1);
-  assert.equal(next[changed[0]], 'eve');
-  assert.equal(next.eve, cycle[changed[0]]);
+  assert.equal(changed.length, 2, JSON.stringify(next));
+  const toEve = changed.find((santa) => next[santa] === 'eve');
+  assert.ok(toEve);
+  assert.notEqual(next.eve, cycle[toEve], 'the joiner never takes the old giftee of the Santa who now gives to them');
 }
-// Slot in respects exclusions: Eve may only give to Dan, so Dan's Santa (Cee) is the only fit.
+// Slot in respects exclusions: Eve may only give to Dan, so Dan's Santa (Cee) hands Dan over and takes another giftee.
 const slotRules = [{ from: 'eve', to: 'bob' }, { from: 'eve', to: 'cee' }, { from: 'eve', to: 'ann' }];
 for (let i = 0; i < 50; i++) {
   const next = slotIn(cycle, 'eve', slotRules, randomInt);
-  assert.deepEqual(next, { ...cycle, cee: 'eve', eve: 'dan' });
+  assert.ok(isValid(next, slotRules), JSON.stringify(next));
+  assert.equal(next.eve, 'dan');
+  assert.notEqual(next.cee, 'eve');
 }
-// Santas who started on their gift keep their giftee: only Dan is free.
+// Only one Santa hasn't started: no rotation possible, so the one-Santa slot is the fallback.
 for (let i = 0; i < 50; i++) {
   assert.deepEqual(slotIn(cycle, 'eve', [], randomInt, ['ann', 'bob', 'cee']), { ...cycle, dan: 'eve', eve: 'ann' });
 }
@@ -38,12 +42,19 @@ assert.equal(slotIn(cycle, 'eve', [], randomInt, ['ann', 'bob', 'cee', 'dan']), 
 // Nobody fits: Eve may give to nobody.
 assert.equal(slotIn(cycle, 'eve', ['ann', 'bob', 'cee', 'dan'].map((to) => ({ from: 'eve', to })), randomInt), null);
 
-// Take out: A→leaver→B becomes A→B, nobody else changes.
+// Take out: a swap when one fits (A→D, C→B), so A can't tell who gets the leaver's giftee.
+const five = { ann: 'bob', bob: 'cee', cee: 'dan', dan: 'eve', eve: 'ann' };
+for (let i = 0; i < 50; i++) {
+  const next = takeOut(five, 'cee', [], randomInt);
+  assert.ok(isValid(next), JSON.stringify(next));
+  assert.equal(changedSantas(five, next).length, 2, JSON.stringify(next));
+  assert.notEqual(next.bob, 'dan');
+}
+// No swap fits (four people, three left): A→leaver→B becomes A→B, nobody else changes.
 const without = takeOut(cycle, 'cee', [], randomInt);
 assert.deepEqual(without, { ann: 'bob', bob: 'dan', dan: 'ann' });
 assert.deepEqual(changedSantas(cycle, without), ['bob']);
-// A→B excluded: one swap, two Santas change, still valid.
-const five = { ann: 'bob', bob: 'cee', cee: 'dan', dan: 'eve', eve: 'ann' };
+// A→B excluded: still one swap, still valid.
 const bobDan = [{ from: 'bob', to: 'dan' }];
 for (let i = 0; i < 50; i++) {
   const next = takeOut(five, 'cee', bobDan, randomInt);

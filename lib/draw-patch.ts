@@ -5,8 +5,9 @@ type Assignments = Record<string, string>;
 type RandomInt = (max: number) => number;
 
 /**
- * Late joiner: A→B becomes A→joiner→B, for a random A where both new pairs are allowed and who hasn't
- * `started` on B's gift. Only A's giftee changes. Null when nobody fits.
+ * Late joiner: a rotation through two Santas who haven't `started`: A→joiner, joiner→C's old giftee, C→A's old giftee.
+ * A one-Santa slot (A→joiner→B) would tell A for sure that the joiner gives to B; this way A and C each only see a
+ * new giftee. Falls back to that one-Santa slot when no rotation fits; null when nothing fits.
  */
 export const slotIn = (
   assignments: Assignments,
@@ -16,18 +17,27 @@ export const slotIn = (
   started: string[] = []
 ): Assignments | null => {
   const allowed = allowedBy(exclusions);
-  const santas = Object.keys(assignments).filter(
-    (santa) => !started.includes(santa) && allowed(santa, joiner) && allowed(joiner, assignments[santa])
+  const free = Object.keys(assignments).filter((santa) => !started.includes(santa));
+  const rotations = free.flatMap((a) =>
+    allowed(a, joiner)
+      ? free
+          .filter((c) => c !== a && allowed(joiner, assignments[c]) && allowed(c, assignments[a]))
+          .map((c) => [a, c] as const)
+      : []
   );
+  if (rotations.length > 0) {
+    const [a, c] = rotations[randomInt(rotations.length)];
+    return { ...assignments, [a]: joiner, [joiner]: assignments[c], [c]: assignments[a] };
+  }
+  const santas = free.filter((santa) => allowed(santa, joiner) && allowed(joiner, assignments[santa]));
   if (santas.length === 0) return null;
   const santa = santas[randomInt(santas.length)];
   return { ...assignments, [santa]: joiner, [joiner]: assignments[santa] };
 };
 
 /**
- * Someone leaves: A→leaver→B becomes A→B. When A may not give to B (A is B, or excluded),
- * A swaps with a random other Santa C instead (A→D, C→B), so two giftees change. Null when
- * neither works; unchanged when the leaver isn't in the draw.
+ * Someone leaves: A→leaver→B. Preferably A swaps with a random other Santa C (A→D, C→B), so A can't tell who gets B;
+ * when no swap fits, A→B. Null when neither works; unchanged when the leaver isn't in the draw.
  */
 export const takeOut = (
   assignments: Assignments,
@@ -39,11 +49,12 @@ export const takeOut = (
   const santa = Object.keys(rest).find((id) => rest[id] === leaver);
   if (giftee === undefined || santa === undefined) return assignments;
   const allowed = allowedBy(exclusions);
-  if (allowed(santa, giftee)) return { ...rest, [santa]: giftee };
   const swaps = Object.keys(rest).filter((other) => other !== santa && allowed(santa, rest[other]) && allowed(other, giftee));
-  if (swaps.length === 0) return null;
-  const other = swaps[randomInt(swaps.length)];
-  return { ...rest, [santa]: rest[other], [other]: giftee };
+  if (swaps.length > 0) {
+    const other = swaps[randomInt(swaps.length)];
+    return { ...rest, [santa]: rest[other], [other]: giftee };
+  }
+  return allowed(santa, giftee) ? { ...rest, [santa]: giftee } : null;
 };
 
 /** Santas whose giftee is different (or new) in `next`. */

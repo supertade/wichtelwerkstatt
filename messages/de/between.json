@@ -68,7 +68,7 @@
     "text": "Deine Frage",
     "placeholder": "z.B. Welche Größe hast du?",
     "submit": "Anonym fragen",
-    "sent": "Frage ist unterwegs. {name} bekommt sie gleich.",
+    "sent": "Frage ist unterwegs. {name} bekommt sie zur nächsten vollen Stunde, so verrät die Uhrzeit dich nicht.",
     "asked-title": "Deine Fragen",
     "waiting": "Noch keine Antwort",
     "answer-label": "Antwort",
@@ -81,7 +81,7 @@
     "emptyWishlist": "Der Wunschzettel von {name} ist leer. Schick ein Psst!, dann erfährt {name}, dass der Wichtel sich über Ideen freuen würde.",
     "moreDetails": "Schick ein Psst!, dann erfährt {name}, dass der Wichtel gern mehr Details zu den Wünschen hätte.",
     "send": "Psst! schicken",
-    "sent": "Psst! verschickt. {name} erfährt es gleich, ohne deinen Namen.",
+    "sent": "Psst! verschickt. {name} erfährt es zur nächsten vollen Stunde, ohne deinen Namen.",
     "next": "Das nächste Psst! kannst du ab {date} schicken.",
     "button": "Psst-Hinweis"
   },

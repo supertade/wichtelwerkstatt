@@ -23,7 +23,7 @@
     "seed": "node --env-file=.env.development --env-file-if-exists=.env.development.local --import ./tests/ts-hooks.mjs scripts/seed.ts",
     "migrate": "node --import ./tests/ts-hooks.mjs migrations/run.ts",
     "migrate:sample": "node --import ./tests/ts-hooks.mjs migrations/generate-v1.ts",
-    "build": "next build",
+    "build": "next build && node scripts/csp-hashes.mjs",
     "start": "next start",
     "tsc": "tsc --noEmit",
     "test": "node tests/run.mjs",

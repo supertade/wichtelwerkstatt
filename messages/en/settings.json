@@ -50,7 +50,7 @@
   },
   "avoid-previous": {
     "label": "Not the same as last time",
-    "help": "Nobody draws the person they had last time. Nobody sees who that was, not even you."
+    "help": "Nobody draws the person they had last time, as far as the draw allows. Nobody sees who that was, not even you."
   },
   "people": {
     "title": "People",
@@ -103,7 +103,7 @@
     "DATES_OUT_OF_ORDER": "The draw has to come before gift day, and wishlists and posting no later than gift day.",
     "INVALID_INPUT": "Something doesn't look right. Check the fields and try again.",
     "ALREADY_DRAWN": "Names are drawn already, so the draw date and \"not the same as last time\" can't change.",
-    "AVOID_PREVIOUS": "With \"not the same as last time\" a draw would be impossible for these people.",
+    "DRAW_IMPOSSIBLE": "Without this person, no draw works with the exclusions. Change the exclusions first.",
     "EDITION_CLOSED": "This edition is over, so it can't be changed anymore.",
     "EDITION_CHANGED": "Someone changed this edition just now. Reload the page and try again.",
     "OWNER_CANNOT_LEAVE": "The owner can't be removed.",
