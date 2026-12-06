@@ -24,7 +24,9 @@ export const MainNav = ({ user }: { user: CurrentUser | null }) => {
       ))}
       <Link
         href={user ? '/app' : '/auth/sign-in'}
-        prefetch={false}
+        // The small sign-in page loads ahead, so the click answers at once instead of leaving the home page
+        // standing for a second on a phone. The app page needs a session and stays on demand.
+        prefetch={user ? false : undefined}
         className={buttonVariants({ variant: 'green', size: 'sm', className: 'lg:h-[46px] lg:px-5 lg:text-base' })}
       >
         {user ? t('home') : t('sign-in')}
