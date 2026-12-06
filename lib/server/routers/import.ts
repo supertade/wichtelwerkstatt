@@ -8,11 +8,17 @@ import { enforceRateLimit } from '../rate-limit';
 import { authedProcedure, router } from '../trpc';
 
 const IMPORT_LIMIT = { window: 10 * 60, max: 20 };
+// Each import may store a 2 MB image and accounts are free: per day and in total, so fresh accounts can't fill the
+// disk faster than retention removes unused images. A family never gets near either.
+const IMPORT_DAILY = { window: 24 * 60 * 60, max: 60 };
+const IMPORT_DAILY_ALL = { window: 24 * 60 * 60, max: 300 };
 
 /** Paste a product URL, get a prefilled wish to edit before saving. */
 export const importRouter = router({
   fromUrl: authedProcedure.input(v.object({ url: HttpUrl })).mutation(async ({ ctx, input }) => {
     await enforceRateLimit(`import:user:${ctx.user.id}`, IMPORT_LIMIT);
+    await enforceRateLimit(`import:user-day:${ctx.user.id}`, IMPORT_DAILY);
+    await enforceRateLimit('import:all-day', IMPORT_DAILY_ALL);
     try {
       return await importProduct(input.url, ctx.user.id);
     } catch (error) {

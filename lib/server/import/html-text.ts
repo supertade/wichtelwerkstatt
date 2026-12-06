@@ -1,5 +1,8 @@
 // Small, regex-based helpers for reading product pages. We only pull strings out of the
-// HTML; nothing fetched is ever rendered as HTML (39, 03 XSS).
+// HTML; nothing fetched is ever rendered as HTML.
+// Anyone can point the importer at a page, so every pattern must stay linear on 2 MB of hostile markup: a start
+// tag never runs past the next `<` (`[^<>]*`), and closing tags are found with one forward search, never a lazy
+// `[\s\S]*?` that the regex engine retries from every opening tag (tests/import-redos.check.mjs).
 
 const NAMED_ENTITIES: Record<string, string> = {
   amp: '&',
@@ -42,8 +45,8 @@ export const decodeEntities = (text: string): string =>
 /** Plain text: tags dropped, entities decoded, whitespace and control characters collapsed, capped. */
 export const cleanText = (value: unknown, max: number): string | undefined => {
   if (typeof value !== 'string') return undefined;
-  const text = decodeEntities(value.replace(/<[^>]*>/g, ' '))
-    .replace(/<[^>]*>/g, ' ')
+  const text = decodeEntities(value.replace(/<[^<>]*>/g, ' '))
+    .replace(/<[^<>]*>/g, ' ')
     // Some shops over-escape punctuation in JSON-LD ("beschadigingen\\, zodat").
     .replace(/\\(?=[,.;:!?])/g, '')
     .replace(/[\s\u0000-\u001f\u007f]+/g, ' ')
@@ -65,7 +68,21 @@ export const tagAttributes = (tag: string): Record<string, string> => {
 
 /** Every `<tagName …>` start tag's attributes, in document order. */
 export const startTags = (html: string, tagName: string): Record<string, string>[] =>
-  [...html.matchAll(new RegExp(`<${tagName}\\b[^>]*>`, 'gi'))].map(([tag]) => tagAttributes(tag));
+  [...html.matchAll(new RegExp(`<${tagName}\\b[^<>]*>`, 'gi'))].map(([tag]) => tagAttributes(tag));
+
+/** The text from `from` up to the next `</tagName>`, or undefined if it never closes. */
+export const untilClosing = (html: string, from: number, tagName: string): string | undefined => {
+  const closing = new RegExp(`</${tagName}\\s*>`, 'gi');
+  closing.lastIndex = from;
+  const end = closing.exec(html);
+  return end ? html.slice(from, end.index) : undefined;
+};
+
+/** The inner text of the first element whose start tag matches `startTag` (which must not contain `[^>]*`). */
+const firstElement = (html: string, startTag: RegExp, tagName: string): string | undefined => {
+  const match = startTag.exec(html);
+  return match ? untilClosing(html, match.index + match[0].length, tagName) : undefined;
+};
 
 /** `<meta>` values by property / name / itemprop (lower-cased); the first one wins. */
 export const metaValues = (html: string): Map<string, string> => {
@@ -77,28 +94,33 @@ export const metaValues = (html: string): Map<string, string> => {
   return values;
 };
 
-export const titleTag = (html: string): string | undefined => html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+export const titleTag = (html: string): string | undefined => firstElement(html, /<title\b[^<>]*>/i, 'title');
 
 /** The text inside the first `<tagName id="id">…</tagName>`, tags and all. */
 export const elementById = (html: string, tagName: string, id: string): string | undefined =>
-  html.match(new RegExp(`<${tagName}\\b[^>]*\\sid=["']${id}["'][^>]*>([\\s\\S]*?)</${tagName}>`, 'i'))?.[1];
+  firstElement(html, new RegExp(`<${tagName}\\b[^<>]*\\sid=["']${id}["'][^<>]*>`, 'i'), tagName);
 
 /**
  * Microdata of the first schema.org Product: `itemprop` values (lower-cased names, first one
  * wins) from the Product's start tag on. A value is the `content`, an image's `src`, a link's
  * `href`, or the element's text.
  */
+const MAX_MICRODATA_PROPS = 60;
+
 export const microdataProduct = (html: string): Map<string, string> => {
   const values = new Map<string, string>();
   const start = html.search(/itemtype\s*=\s*["']?https?:\/\/schema\.org\/Product\b/i);
   if (start < 0) return values;
   const scope = html.slice(start);
-  for (const match of scope.matchAll(/<([a-z0-9]+)\b[^>]*\bitemprop\s*=[^>]*>/gi)) {
+  let lookups = 0;
+  for (const match of scope.matchAll(/<([a-z0-9]+)\b[^<>]*\bitemprop\s*=[^<>]*>/gi)) {
     const [tag, tagName] = match;
     const attributes = tagAttributes(tag);
     const key = attributes.itemprop?.toLowerCase();
     if (!key || values.has(key)) continue;
-    const inner = () => scope.slice(match.index + tag.length).match(new RegExp(`^([\\s\\S]*?)</${tagName}>`, 'i'))?.[1];
+    // Each text lookup may scan to the end of the page: a real product has far fewer properties than this.
+    if (++lookups > MAX_MICRODATA_PROPS) break;
+    const inner = () => untilClosing(scope, match.index + tag.length, tagName);
     const value = attributes.content ?? attributes.src ?? attributes.href ?? inner();
     if (value?.trim()) values.set(key, value);
   }

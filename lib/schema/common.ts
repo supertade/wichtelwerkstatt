@@ -86,3 +86,6 @@ export const Price = v.pipe(
   )
 );
 export type Price = v.InferOutput<typeof Price>;
+
+/** Most calls per tRPC batch request; a page asks for about ten at once. */
+export const TRPC_BATCH_MAX = 16;

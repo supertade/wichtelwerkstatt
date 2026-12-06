@@ -5,13 +5,13 @@ import { subscribeGiftDay } from '@/lib/server/giftday-stream';
 import { log } from '@/lib/server/log';
 import { memberViews } from '@/lib/server/giftday/giftday-view';
 import { memberEdition } from '@/lib/server/trpc';
+import { LIVE_HEARTBEAT_MS } from '@/lib/schema/live';
 import { getHTTPStatusCodeFromError } from '@trpc/server/http';
 import superjson from 'superjson';
 
 /** Ends the stream after this long; EventSource reconnects, so no connection stays open forever. */
 export const maxDuration = 300;
 const CLOSE_AFTER_MS = 280_000;
-const HEARTBEAT_MS = 25_000;
 
 /** giftday.get's member view as server-sent events: now, then after every change to the edition. */
 export async function GET(request: Request, { params }: { params: Promise<{ slug: string; edition: string }> }) {
@@ -46,13 +46,17 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
         },
         close: end,
       });
-      const heartbeat = setInterval(() => write(': heartbeat\n\n'), HEARTBEAT_MS);
+      // An event, not a comment: the client counts these to notice a connection that died without closing.
+      const heartbeat = setInterval(() => write('event: ping\ndata: 1\n\n'), LIVE_HEARTBEAT_MS);
       const timeout = setTimeout(end, CLOSE_AFTER_MS);
-      ended.addEventListener('abort', () => {
+      const cleanUp = () => {
         unsubscribe();
         clearInterval(heartbeat);
         clearTimeout(timeout);
-      });
+      };
+      // A request that ended before this ran fires no abort event: clean up now, or it stays counted.
+      if (ended.aborted) cleanUp();
+      else ended.addEventListener('abort', cleanUp);
       try {
         const view = superjson.stringify((await memberViews(db, group, edition))(member.id));
         // A change pushed while this was built is newer than it.

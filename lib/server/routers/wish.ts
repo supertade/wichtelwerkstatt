@@ -155,11 +155,14 @@ export const wishRouter = router({
     return { wishId: wish._id };
   }),
 
-  /** Drag or keyboard reorder: put the wish at `toIndex` of the list. */
   /** "I got this" (owner only): after gift day, or any time from the wishlist. Received wishes leave every list and every Santa's view. */
   markReceived: authedProcedure
     .input(v.object({ wishId: Id, received: v.boolean() }))
     .mutation(async ({ ctx, input }) => {
+      // Received wishes go to the archive: the same cap as archiving, or create + receive would grow it without end.
+      if (input.received && (await ctx.db.wishes.countDocuments({ ownerId: ctx.user.id, _id: { $ne: input.wishId }, ...inArchive })) >= MAX_WISHES) {
+        throw new AppError('ARCHIVE_FULL', { details: { max: MAX_WISHES } });
+      }
       const now = new Date();
       const saved = await ctx.db.wishes.updateOne(
         { _id: input.wishId, ownerId: ctx.user.id },
@@ -171,6 +174,7 @@ export const wishRouter = router({
       return { wishId: input.wishId, received: input.received };
     }),
 
+  /** Drag or keyboard reorder: put the wish at `toIndex` of the list. */
   move: authedProcedure
     .input(v.object({ ...WishInput.entries, toIndex: v.pipe(v.number(), v.integer(), v.minValue(0)) }))
     .mutation(async ({ ctx, input }) => {

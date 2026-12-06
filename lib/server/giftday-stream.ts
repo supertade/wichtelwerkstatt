@@ -43,22 +43,46 @@ const watch = async (db: Collections) => {
       changes = null;
       const all = [...subscribers.values()].flatMap((set) => [...set]);
       subscribers.clear();
+      streamsByUser.clear();
       for (const subscriber of all) subscriber.close();
     }
   }
 };
 
+/**
+ * A presenter screen, a phone and a few tabs. Every stream costs a view per change, so one person can't hold hundreds.
+ * Past this the oldest one closes, never the new one: a phone on a flaky network leaves dead streams behind that the
+ * server can't tell from live ones for minutes, and refusing would lock it out right when it reconnects.
+ */
+export const MAX_STREAMS_PER_USER = 6;
+/** By user id, oldest first. */
+const streamsByUser = new Map<string, { editionId: string; subscriber: Subscriber }[]>();
+
+export const openStreamsOf = (userId: string) => streamsByUser.get(userId)?.length ?? 0;
+
+const remove = (editionId: string, subscriber: Subscriber) => {
+  const own = streamsByUser.get(subscriber.userId)?.filter((stream) => stream.subscriber !== subscriber) ?? [];
+  if (own.length) streamsByUser.set(subscriber.userId, own);
+  else streamsByUser.delete(subscriber.userId);
+  const set = subscribers.get(editionId);
+  set?.delete(subscriber);
+  if (set?.size === 0) subscribers.delete(editionId);
+  if (subscribers.size === 0 && changes) {
+    changes.close().catch((error: unknown) => log.warn({ err: error }, 'gift day stream close failed'));
+    changes = null;
+  }
+};
+
 /** The edition's member view after every change to it, until the returned unsubscribe. */
 export const subscribeGiftDay = (db: Collections, editionId: string, subscriber: Subscriber) => {
+  const own = streamsByUser.get(subscriber.userId) ?? [];
+  streamsByUser.set(subscriber.userId, [...own, { editionId, subscriber }]);
   subscribers.set(editionId, (subscribers.get(editionId) ?? new Set()).add(subscriber));
   if (!changes) void watch(db);
-  return () => {
-    const set = subscribers.get(editionId);
-    set?.delete(subscriber);
-    if (set?.size === 0) subscribers.delete(editionId);
-    if (subscribers.size === 0 && changes) {
-      changes.close().catch((error: unknown) => log.warn({ err: error }, 'gift day stream close failed'));
-      changes = null;
-    }
-  };
+  if (own.length >= MAX_STREAMS_PER_USER) {
+    const oldest = own[0];
+    remove(oldest.editionId, oldest.subscriber);
+    oldest.subscriber.close();
+  }
+  return () => remove(editionId, subscriber);
 };
