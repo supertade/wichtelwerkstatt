@@ -1,10 +1,8 @@
 import * as v from 'valibot';
-import { findStuckGivers } from '../../draw';
 import { todayIn, zonedInstant } from '../../local-date';
 import { LocalDate, MultiLine, Price } from '../../schema/common';
 import { checkEditionDates, drawsNames, EditionKind, EditionTitle, GiftDay, isBeforeDraw, type Edition } from '../../schema/edition';
-import { ExchangeMode, MIN_PARTICIPANTS } from '../../schema/group';
-import { allRules, drawParticipantIds, drawRules } from '../draw/rules';
+import { ExchangeMode } from '../../schema/group';
 import { compactGiftDay, compactPrice } from '../edition/fields';
 import { AppError } from '../errors';
 import { organizerEditionProcedure } from '../trpc';
@@ -96,17 +94,10 @@ export const updateEdition = organizerEditionProcedure.input(EditionSettingsInpu
   return { ok: true };
 });
 
-/** "Not the same as last time": before the draw only; turning it on must leave a possible draw. */
+/** "Not the same as last time": before the draw only. Always accepted; the draw drops it when it can't be met (`effectiveRules`). */
 export const setAvoidPrevious = organizerEditionProcedure.input(v.object({ enabled: v.boolean() })).mutation(async ({ ctx, input }) => {
   const { edition } = ctx;
   if (!isBeforeDraw(edition)) throw new AppError('ALREADY_DRAWN');
-  if (input.enabled && !edition.avoidPreviousGiftees) {
-    const ids = drawParticipantIds(ctx.group, edition);
-    const rules = await drawRules(ctx.db, ctx.group, { ...edition, avoidPreviousGiftees: true });
-    if (ids.length >= MIN_PARTICIPANTS && !findStuckGivers(ids, rules.standing) && findStuckGivers(ids, allRules(rules))) {
-      throw new AppError('DRAW_IMPOSSIBLE', { details: { avoidPreviousGiftees: true } });
-    }
-  }
   const saved = await ctx.db.editions.updateOne(
     { _id: edition._id, status: edition.status },
     { $set: { avoidPreviousGiftees: input.enabled, updatedAt: new Date() } }

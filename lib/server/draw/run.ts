@@ -4,7 +4,7 @@ import { drawsNames, isBeforeDraw, type Edition } from '../../schema/edition';
 import { MIN_PARTICIPANTS, type Group } from '../../schema/group';
 import type { Collections } from '../db';
 import { AppError } from '../errors';
-import { allRules, assertDrawable, drawParticipantIds, drawRules } from './rules';
+import { assertDrawable, drawParticipantIds, drawRules, effectiveRules } from './rules';
 import { historyWith, saveDraw } from './save';
 
 /** "Draw names", by the organizer or the scheduler: draft/open → drawn. */
@@ -14,7 +14,7 @@ export const drawEdition = async (db: Collections, group: Group, edition: Editio
   const ids = drawParticipantIds(group, edition);
   const rules = await drawRules(db, group, edition);
   assertDrawable(ids, rules);
-  const assignments = drawAssignments(ids, allRules(rules), randomInt);
+  const assignments = drawAssignments(ids, effectiveRules(ids, rules), randomInt);
   const drawn = await db.editions.updateOne(
     // Not switched to a kind without a draw since it was read.
     { _id: edition._id, status: edition.status, kind: edition.kind ?? { $exists: false } },
@@ -51,7 +51,7 @@ export const redrawEdition = async (db: Collections, group: Group, edition: Edit
   const ids = drawParticipantIds(group, edition);
   const rules = await drawRules(db, group, edition);
   assertDrawable(ids, rules);
-  const assignments = drawAssignments(ids, allRules(rules), randomInt);
+  const assignments = drawAssignments(ids, effectiveRules(ids, rules), randomInt);
   const saved = await saveDraw(db, { ...edition, draw: edition.draw }, assignments, now, { redraw: 'organizer' });
   if (!saved) throw new AppError('EDITION_CHANGED');
 };

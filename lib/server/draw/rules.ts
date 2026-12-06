@@ -63,14 +63,18 @@ export const drawRules = async (db: Collections, group: Group, edition: Edition)
 export const allRules = ({ standing, previous }: DrawRules): Exclusion[] => [...standing, ...previous];
 
 /**
- * TOO_FEW_PEOPLE or DRAW_IMPOSSIBLE. Stuck names come from the standing rules only: a stuck
- * set under "not the same as last time" could hint at the previous pairs, so that case has no names.
+ * The rules a draw of these people goes by. "Not the same as last time" is a wish: when no draw honours it, the draw
+ * quietly goes without it. Never an error of its own; whether it fits would let an organizer probe last time's pairs
+ * by trying out who's in.
  */
+export const effectiveRules = (ids: string[], rules: DrawRules): Exclusion[] => {
+  const all = allRules(rules);
+  return rules.previous.length > 0 && findStuckGivers(ids, all) ? rules.standing : all;
+};
+
+/** TOO_FEW_PEOPLE or DRAW_IMPOSSIBLE, by the standing rules only (see `effectiveRules`). */
 export const assertDrawable = (ids: string[], rules: DrawRules) => {
   if (ids.length < MIN_PARTICIPANTS) throw new AppError('TOO_FEW_PEOPLE', { details: { min: MIN_PARTICIPANTS } });
   const stuck = findStuckGivers(ids, rules.standing);
   if (stuck) throw new AppError('DRAW_IMPOSSIBLE', { details: { givers: stuck.givers, receivers: stuck.receivers } });
-  if (rules.previous.length > 0 && findStuckGivers(ids, allRules(rules))) {
-    throw new AppError('DRAW_IMPOSSIBLE', { details: { avoidPreviousGiftees: true } });
-  }
 };

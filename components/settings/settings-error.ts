@@ -1,5 +1,5 @@
 import { TRPCClientError } from '@trpc/client';
-import { appErrorCode, knownAppError } from '../group/app-error-code';
+import { knownAppError } from '../group/app-error-code';
 
 const knownErrors = [
   'DATE_IN_PAST',
@@ -10,12 +10,12 @@ const knownErrors = [
   'EDITION_CHANGED',
   'OWNER_CANNOT_LEAVE',
   'NOT_OWNER',
+  'DRAW_IMPOSSIBLE',
 ] as const;
 
-/** Key under `settings.errors`. The schema's date-order check and "not the same as last time" get their own message. */
+/** Key under `settings.errors`. The schema's date-order check gets its own message. */
 export const settingsErrorKey = (error: unknown) => {
   const issues: { message: string }[] = (error instanceof TRPCClientError && error.data?.issues) || [];
   if (issues.some((issue) => issue.message === 'dates_out_of_order')) return 'DATES_OUT_OF_ORDER';
-  if (appErrorCode(error) === 'DRAW_IMPOSSIBLE') return 'AVOID_PREVIOUS';
   return knownAppError(error, knownErrors);
 };

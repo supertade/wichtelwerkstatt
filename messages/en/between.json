@@ -68,7 +68,7 @@
     "text": "Your question",
     "placeholder": "e.g. What size are you?",
     "submit": "Ask anonymously",
-    "sent": "Question on its way. {name} gets it shortly.",
+    "sent": "Question on its way. {name} gets it at the next full hour, so the time doesn't give you away.",
     "asked-title": "Your questions",
     "waiting": "No answer yet",
     "answer-label": "Answer",
@@ -81,7 +81,7 @@
     "emptyWishlist": "{name}'s wishlist is empty. Send a Psst! and they'll hear their Santa would love some ideas.",
     "moreDetails": "Send a Psst! and {name} will hear their Santa would love more detail on their wishes.",
     "send": "Send Psst!",
-    "sent": "Psst! sent. {name} hears about it shortly, without your name.",
+    "sent": "Psst! sent. {name} hears about it at the next full hour, without your name.",
     "next": "You can send another Psst! from {date}.",
     "button": "Psst hint"
   },

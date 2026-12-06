@@ -3,6 +3,7 @@ import { isDrawn } from '../../schema/edition';
 import { NudgeKind, type Nudge } from '../../schema/nudge';
 import { ownAndManagedIds, santaActionProcedure, santaViewProcedure } from '../between/santa-role';
 import { newId } from '../db';
+import { deliveryTime } from '../delivery';
 import { AppError } from '../errors';
 import { enforceRateLimit } from '../rate-limit';
 import { editionProcedure, router } from '../trpc';
@@ -54,7 +55,7 @@ export const nudgeRouter = router({
       santaMemberId: ctx.santa.id,
       gifteeMemberId: ctx.giftee.id,
       kind: input.kind,
-      sendAfter: now,
+      sendAfter: deliveryTime(now),
       createdAt: now,
     };
     await ctx.db.nudges.insertOne(nudge);
