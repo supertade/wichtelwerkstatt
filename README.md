@@ -117,6 +117,8 @@ Danach prüft `BASE=https://… MONGO_SSH=user@host pnpm e2e` den Server mit ein
 
 MIT, siehe [LICENSE](LICENSE). Sicherheitslücken bitte privat melden, wie in [SECURITY.md](SECURITY.md) beschrieben.
 
+Wichtelpost ist ein privates Projekt. Lesen, forken und selbst betreiben ist ausdrücklich erlaubt, Issues und Pull Requests von außen sind aber geschlossen.
+
 <p align="center">
   <img src="public/favicon.svg" width="40" alt=""><br>
   <sub><b>Wichtelpost</b> · <a href="https://wichteln.juergensen.me">wichteln.juergensen.me</a></sub>
