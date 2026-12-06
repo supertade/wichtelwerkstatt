@@ -39,7 +39,7 @@ export default function PrivacyPage({ owner }: { owner: OwnerContact }) {
   );
 }
 
-// The German twin is pages/de/: only indexable pages have the language in the URL.
+// The English twin is pages/en/: only indexable pages have the language in the URL.
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { locale: 'en', messages: await loadMessages('en', ['privacy', 'seo']), owner: ownerContact() },
+  props: { locale: 'de', messages: await loadMessages('de', ['privacy', 'seo']), owner: ownerContact() },
 });

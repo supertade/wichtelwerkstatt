@@ -39,7 +39,7 @@ const fromLoaded = (locale: Locale, namespaces: Namespace[]) =>
  */
 const usePageMessages = (locale: Locale | null, pageProps: PageProps) => {
   const namespaces = Object.keys(pageProps.messages ?? {}) as Namespace[];
-  const pageLocale = pageProps.locale ?? 'en';
+  const pageLocale = pageProps.locale ?? 'de';
   for (const namespace of namespaces) loaded.set(`${pageLocale}/${namespace}`, pageProps.messages?.[namespace]);
   const wanted = locale ?? pageLocale;
   const shown = useRef<Locale | null>(null);
@@ -71,7 +71,7 @@ const usePageMessages = (locale: Locale | null, pageProps: PageProps) => {
 export default function WichtelpostApp({ Component, pageProps, router }: AppProps<PageProps>) {
   const isPublicPage = Boolean(publicPathOf(router.pathname));
   const [clientLocale, setClientLocale] = useClientLocaleState(isPublicPage ? undefined : pageProps.locale);
-  const page = usePageMessages(isPublicPage ? (pageProps.locale ?? 'en') : clientLocale, pageProps);
+  const page = usePageMessages(isPublicPage ? (pageProps.locale ?? 'de') : clientLocale, pageProps);
 
   useEffect(() => {
     document.documentElement.lang = page.locale;

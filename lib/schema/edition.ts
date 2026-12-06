@@ -47,7 +47,7 @@ export const isPosted = ({ exchangeMode }: { exchangeMode: ExchangeMode }) => ex
 export const EditionTitle = SingleLine(80);
 
 /** "Secret Santa 2026", or "Secret Santa 2026 (2)", "(3)" … when the group has that title already. */
-export const defaultEditionTitle = (year: number, takenTitles: string[], kind: EditionKind = 'secretSanta', locale: Locale = 'en'): string => {
+export const defaultEditionTitle = (year: number, takenTitles: string[], kind: EditionKind = 'secretSanta', locale: Locale = 'de'): string => {
   const title = `${kindTitles[locale][kind]} ${year}`;
   const numbered = (n: number) => (n === 1 ? title : `${title} (${n})`);
   return Array.from({ length: takenTitles.length + 1 }, (_, i) => numbered(i + 1)).find((title) => !takenTitles.includes(title))!;

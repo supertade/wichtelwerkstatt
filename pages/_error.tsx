@@ -13,7 +13,7 @@ NextErrorPage.getInitialProps = async (context) => {
   const { res, err } = context;
   return {
     statusCode: res?.statusCode ?? err?.statusCode ?? 500,
-    messages: await loadMessages('en', ['errors']),
+    messages: await loadMessages('de', ['errors']),
   };
 };
 

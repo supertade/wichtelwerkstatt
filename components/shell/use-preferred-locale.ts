@@ -9,7 +9,7 @@ const isLocale = (value: string | undefined): value is Locale => locales.include
 
 /**
  * The language of app pages, which have none in the URL. Null until the browser is known
- * (the first render matches the English static HTML). A server-rendered page (join) brings its own.
+ * (the first render matches the German static HTML). A server-rendered page (join) brings its own.
  */
 export const useClientLocaleState = (serverLocale: Locale | undefined) => {
   const [locale, setLocale] = useState<Locale | null>(serverLocale ?? null);
@@ -26,7 +26,7 @@ let appliedAccountLocale: string | undefined;
 
 /**
  * The account's language wins once the session arrives, and is remembered so the next load
- * paints in it from the start. Marketing pages keep their URL's language: crawlers must see /de in German.
+ * paints in it from the start. Marketing pages keep their URL's language: crawlers must see /en in English.
  */
 export const usePreferredLocale = () => {
   const setLocale = useContext(ClientLocale);

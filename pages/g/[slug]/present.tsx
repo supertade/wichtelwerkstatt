@@ -27,5 +27,5 @@ export default function PresentPage() {
 export const getStaticPaths: GetStaticPaths = async () => ({ paths: [], fallback: 'blocking' });
 
 export const getStaticProps: GetStaticProps = async () => ({
-  props: { messages: await loadMessages('en', ['giftday', 'group', 'guess', 'manage', 'settings']) },
+  props: { messages: await loadMessages('de', ['giftday', 'group', 'guess', 'manage', 'settings']) },
 });
