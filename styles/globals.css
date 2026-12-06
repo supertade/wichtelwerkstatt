@@ -284,30 +284,30 @@
   animation-timing-function: ease-out;
 }
 
-/* Old and new pages differ in height: no morph, just the old page out and the new one in. */
-::view-transition-group(.page) {
+/*
+ * Page changes swap at once. A fade fitted the old page's snapshot into the new page's box: the wide home page
+ * squeezed into the narrow sign-in column for a moment (and back), which read as a phone layout loading first, and
+ * the footer, outside <main>, jumped over the fading page. Named elements inside (the segmented highlight) still slide.
+ * By name and by class: React sets the `page` class only when old and new pair up, not on every navigation.
+ */
+::view-transition-group(page),
+::view-transition-old(page),
+::view-transition-new(page),
+::view-transition-group(page),
+::view-transition-old(page),
+::view-transition-new(page),
+::view-transition-group(.page),
+::view-transition-old(.page),
+::view-transition-new(.page),
+::view-transition-old(root),
+::view-transition-new(root) {
   animation: none;
 }
 
+/* Even unanimated, the old snapshot sits stretched over the new page for one frame before the transition ends. */
+::view-transition-old(page),
 ::view-transition-old(.page) {
-  animation: 100ms ease-in both page-out;
-}
-
-::view-transition-new(.page) {
-  animation: 180ms ease-out 80ms both page-in;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
