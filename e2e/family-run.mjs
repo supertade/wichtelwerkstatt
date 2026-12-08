@@ -137,6 +137,21 @@ const openLetter = async (page) => {
 // ---------------------------------------------------------------------------------------------------------------
 
 const steps = {
+  // Pages without a group, also on the narrowest phone (320 px, iPhone SE 1st gen): nothing sticks out sideways.
+  async pages() {
+    const paths = [['/', 200], ['/en', 200], ['/auth/sign-in', 200], ['/privacy', 200], ['/k', 200], ['/gibt-es-nicht', 404]];
+    for (const device of [DESKTOP, { ...PHONE, viewport: { width: 320, height: 568 } }]) {
+      const t = await fresh(device);
+      for (const [path, status] of paths) {
+        const response = await t.page.goto(path, { waitUntil: 'networkidle' });
+        // Against the device width: a mobile browser widens its layout viewport to fit what sticks out.
+        const { width } = device.viewport;
+        const scroll = await t.page.evaluate(() => document.documentElement.scrollWidth);
+        check(`${path} bei ${width} px: Status ${status}, nichts ragt seitlich raus`, response.status() === status && scroll <= width, `${response.status()}, ${scroll} px breit`);
+      }
+      await t.close();
+    }
+  },
   async create() {
     const t = await fresh(DESKTOP);
     await t.page.goto('/', { waitUntil: 'networkidle' });
@@ -519,13 +534,11 @@ try {
     console.log(`== ${name}`);
     await step();
   }
-  if (!only.length) {
-    const csp = (await fetch(new URL('/', BASE))).headers.get('content-security-policy') ?? '';
-    const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src')) ?? '';
-    // Dev allows eval and inline scripts; a production build allows inline scripts by hash only.
-    if (!scriptSrc.includes('unsafe-eval')) check('CSP erlaubt Inline-Skripte nur per Hash', scriptSrc.includes("'sha256-") && !scriptSrc.includes('unsafe-inline'), scriptSrc.slice(0, 60));
-    check('Keine Seite hat ein Skript wegen der CSP blockiert', cspBlocked.length === 0, cspBlocked[0]);
-  }
+  const csp = (await fetch(new URL('/', BASE))).headers.get('content-security-policy') ?? '';
+  const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src')) ?? '';
+  // Dev allows eval and inline scripts; a production build allows inline scripts by hash only.
+  if (!scriptSrc.includes('unsafe-eval')) check('CSP erlaubt Inline-Skripte nur per Hash', scriptSrc.includes("'sha256-") && !scriptSrc.includes('unsafe-inline'), scriptSrc.slice(0, 60));
+  check('Keine Seite hat ein Skript wegen der CSP blockiert', cspBlocked.length === 0, cspBlocked[0]);
 } catch (e) {
   check('Skript lief durch', false, e.message.split('\n')[0]);
   throw e;
