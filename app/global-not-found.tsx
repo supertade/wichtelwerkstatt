@@ -3,29 +3,29 @@ import { WichtelLogo } from '@/components/wichtel-logo';
 import { AppHeader } from '@/components/shell/app-header';
 import { FlowPage, MessageCard } from '@/components/shell/flow-page';
 import { buttonVariants } from '@/components/ui/button';
-import { preferredLocale } from '@/lib/server/locale';
-import { headers } from 'next/headers';
 import type { CSSProperties } from 'react';
 import { bodyFont, handFont, headingFont } from '../styles/fonts';
+import errors from '../messages/de/errors.json';
+import shell from '../messages/de/shell.json';
 import '../styles/globals.css';
 
 /**
  * With app/ there (the gift day stream, 97), unknown URLs get the App Router's 404 instead of pages/404.tsx. ErrorPage
  * needs the Pages Router, so this is its card with a plain header. The font variables are set here, as HeadingFont
- * (styled-jsx) only runs in the Pages Router.
+ * (styled-jsx) only runs in the Pages Router. Static and in German, the default: the build hashes its inline
+ * scripts for the CSP (scripts/csp-hashes.mjs), which a page rendered per request would break.
  */
+const t = errors;
+const { description } = shell;
 const fontVariables = {
   '--font-heading-family': headingFont.style.fontFamily,
   '--font-body-family': bodyFont.style.fontFamily,
   '--font-hand-family': handFont.style.fontFamily,
 } as CSSProperties;
 
-export default async function GlobalNotFound() {
-  const locale = preferredLocale(await headers());
-  const t = (await import(`../messages/${locale}/errors.json`)).default;
-  const { description } = (await import(`../messages/${locale}/shell.json`)).default;
+export default function GlobalNotFound() {
   return (
-    <html lang={locale} style={fontVariables}>
+    <html lang="de" style={fontVariables}>
       <head>
         <ThemeScript />
         <title>{`${t['not-found'].title} · Wichtelpost`}</title>

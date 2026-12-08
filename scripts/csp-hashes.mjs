@@ -42,16 +42,29 @@ const bootstraps = new Set(
     .map((text) => sha256(htmlEscapeJsonString(text)))
 );
 
-// Every other inline script, from the prerendered pages: the theme and language scripts in _document.tsx. A bootstrap
-// found here must already be one computed above, else the computation is off and dynamic pages would break.
+// App Router pages (the 404 for unknown URLs) are only covered when prerendered: one rendered per request carries
+// inline scripts no build can know. _global-error only renders when the server itself fails.
+const prerendered = Object.keys(JSON.parse(readFileSync(join(NEXT_DIR, 'prerender-manifest.json'), 'utf8')).routes);
+const appPages = Object.keys(JSON.parse(readFileSync(join(NEXT_DIR, 'server', 'app-paths-manifest.json'), 'utf8')))
+  .filter((path) => path.endsWith('/page') && path !== '/_global-error/page')
+  .map((path) => path.slice(0, -'/page'.length));
+const dynamicAppPage = appPages.find((path) => !prerendered.includes(path));
+if (dynamicAppPage) fail(`app${dynamicAppPage} is rendered per request; keep App Router pages static`);
+
+// Every other inline script, from the prerendered pages: the theme and language scripts in _document.tsx, and all
+// of an App Router page's. A Pages Router bootstrap found here must already be one computed above, else the
+// computation is off and dynamic pages would break.
+// App Router HTML is told apart by its flight data: Next also copies the static 404 to pages/404.html.
 const own = new Set();
 for (const file of filesUnder(join(NEXT_DIR, 'server'), (name) => name.endsWith('.html'))) {
-  for (const [, attrs, body] of readFileSync(file, 'utf8').matchAll(INLINE_SCRIPT)) {
+  const html = readFileSync(file, 'utf8');
+  const appRouter = html.includes('self.__next_f');
+  for (const [, attrs, body] of html.matchAll(INLINE_SCRIPT)) {
     if (/type="application\/(ld\+)?json"/.test(attrs)) continue;
     const hash = sha256(body);
-    if (body.includes(`globalThis[${JSON.stringify(chunkLoadingGlobal)}]`)) {
-      if (!bootstraps.has(hash)) fail(`${file}: Turbopack bootstrap doesn't match the one computed from the manifests`);
-    } else own.add(hash);
+    const pagesBootstrap = !appRouter && body.includes(`globalThis[${JSON.stringify(chunkLoadingGlobal)}]`);
+    if (pagesBootstrap && !bootstraps.has(hash)) fail(`${file}: Turbopack bootstrap doesn't match the one computed from the manifests`);
+    if (!pagesBootstrap) own.add(hash);
   }
 }
 if (own.size === 0) fail('no inline scripts of our own found in the prerendered pages');
