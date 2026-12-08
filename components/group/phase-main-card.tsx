@@ -8,6 +8,8 @@ import { Confetti } from '@/components/giftday/presenter/confetti';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { IconCardTitle } from '@/components/ui/icon-card-title';
+import { useTRPC } from '@/lib/client/trpc';
+import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Gift } from 'lucide-react';
 import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
@@ -17,6 +19,24 @@ import { useDrawnNow } from './use-drawn-now';
 import type { GroupTab } from './use-group-tab';
 
 type PhaseMainCardProps = { group: GroupData; edition: GroupEdition; manage: boolean; showTab: (tab: GroupTab) => void };
+
+/**
+ * The envelope, only for someone with a letter: left out by the organizer, back after leaving, or a late joiner who
+ * didn't fit gets the reason instead (the same query as the letter, so it's cached for the tab).
+ */
+const MyLetterCard = ({ groupSlug, edition, onOpen }: { groupSlug: string; edition: GroupEdition; onOpen: () => void }) => {
+  const t = useTranslations('draw.reveal');
+  const trpc = useTRPC();
+  const mine = useQuery(trpc.draw.mine.queryOptions({ groupSlug, editionNumber: edition.number }));
+  if (!mine.data || mine.data.giftee) return <EnvelopeCard onOpen={onOpen} />;
+  return (
+    <Card>
+      <CardContent>
+        <p className="font-bold">{t(mine.data.inEdition ? 'not-fitted' : 'not-in')}</p>
+      </CardContent>
+    </Card>
+  );
+};
 
 /** The one thing that matters in this phase, first on the overview. */
 export const PhaseMainCard = ({ group, edition, manage, showTab }: PhaseMainCardProps) => {
@@ -57,7 +77,7 @@ export const PhaseMainCard = ({ group, edition, manage, showTab }: PhaseMainCard
               )}
             </Card>
           ) : (
-            <EnvelopeCard onOpen={() => showTab('giftee')} />
+            <MyLetterCard groupSlug={slug} edition={edition} onOpen={() => showTab('giftee')} />
           )}
         </m.div>
       );

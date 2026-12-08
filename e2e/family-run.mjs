@@ -56,6 +56,14 @@ const mongo = (js) => {
 };
 const dbGroup = () => mongo(`return db.groups.findOne({ slug: ${JSON.stringify(run.slug)} })`);
 const dbEdition = () => mongo(`const g = db.groups.findOne({ slug: ${JSON.stringify(run.slug)} }); return db.editions.find({ groupId: g._id }).sort({ number: -1 }).limit(1).toArray()[0]`);
+// On a server questions and Psst!s arrive at the next full hour (lib/server/delivery.ts): wait for the latest one.
+const waitForDelivery = async (collection, field, what) => {
+  const at = mongo(`const g = db.groups.findOne({ slug: ${JSON.stringify(run.slug)} }); const e = db.editions.find({ groupId: g._id }).sort({ number: -1 }).limit(1).toArray()[0]; return db.${collection}.find({ editionId: e._id }).sort({ ${field}: -1 }).limit(1).toArray()[0]?.${field} ?? null`);
+  const wait = at ? new Date(at.$date ?? at).getTime() - Date.now() : 0;
+  if (wait <= 0) return;
+  console.log(`     warte ${Math.ceil(wait / 60_000)} min, bis die ${what} zugestellt sind`);
+  await sleep(wait + 5_000);
+};
 const ids = () => Object.fromEntries(dbGroup().members.filter((m) => m.status === 'joined').map((m) => [m.name, m.id]));
 
 const browsers = {};
@@ -305,6 +313,7 @@ const steps = {
       asked[run.assign[santa]] = { santa, q };
       await p.close();
     }
+    await waitForDelivery('questions', 'notifyAfter', 'Fragen');
     for (const giftee of EVERYONE) {
       const { santa, q } = asked[giftee];
       const p = await open(giftee, PHONE);

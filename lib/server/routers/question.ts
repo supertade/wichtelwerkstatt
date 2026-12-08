@@ -3,7 +3,7 @@ import { Id } from '../../schema/common';
 import { isDrawn } from '../../schema/edition';
 import { AnswerFields, QuestionFields, type Question } from '../../schema/question';
 import { ownAndManagedIds, santaActionProcedure, santaViewProcedure } from '../between/santa-role';
-import { newId } from '../db';
+import { randomId } from '../db';
 import { deliveryTime } from '../delivery';
 import { AppError } from '../errors';
 import { enforceRateLimit } from '../rate-limit';
@@ -42,7 +42,7 @@ export const questionRouter = router({
     await enforceRateLimit(`question:ask:${ctx.edition._id}:${ctx.santa.id}`, { window: DAY, max: 3 });
     const now = new Date();
     const question: Question = {
-      _id: newId(),
+      _id: randomId(),
       editionId: ctx.edition._id,
       gifteeMemberId: ctx.giftee.id,
       askerMemberId: ctx.santa.id,

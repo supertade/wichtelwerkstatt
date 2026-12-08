@@ -110,8 +110,10 @@ const keySignIn = () =>
     },
     rateLimit: [
       { pathMatcher: (path: string) => path === '/key/sign-up', window: 10 * 60, max: 10 },
-      { pathMatcher: (path: string) => path === '/key/sign-in', window: 60, max: 10 },
-      { pathMatcher: (path: string) => path === '/key/peek', window: 60, max: 10 },
+      // Keys are 256 bits, nothing to guess: the limit only has to stop floods. A family on one Wi-Fi opening their
+      // letters at once (peek, then sign-in each) must fit.
+      { pathMatcher: (path: string) => path === '/key/sign-in', window: 60, max: 30 },
+      { pathMatcher: (path: string) => path === '/key/peek', window: 60, max: 30 },
     ],
   }) satisfies BetterAuthPlugin;
 

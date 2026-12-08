@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useTRPC } from '@/lib/client/trpc';
@@ -23,6 +23,9 @@ export const JoinLinkSettings = ({ slug, joinLink }: { slug: string; joinLink: J
   const regenerate = useMutation(trpc.join.regenerateLink.mutationOptions({ onSuccess: invalidate }));
   const save = (requiresApproval: boolean, maxMembers: string) =>
     update.mutate({ groupSlug: slug, requiresApproval, maxMembers: maxMembers ? Number(maxMembers) : null });
+  const capValue = Number(cap);
+  const capValid = cap === '' || (Number.isInteger(capValue) && capValue >= MIN_PARTICIPANTS && capValue <= MAX_MEMBERS);
+  const capError = !capValid ? t('cap-range', { min: MIN_PARTICIPANTS, max: MAX_MEMBERS }) : update.isError ? t('save-failed') : null;
 
   return (
     <div className="flex flex-col gap-5">
@@ -35,7 +38,7 @@ export const JoinLinkSettings = ({ slug, joinLink }: { slug: string; joinLink: J
         />
         <FieldLabel htmlFor="requires-approval">{t('approval')}</FieldLabel>
       </Field>
-      <Field>
+      <Field data-invalid={capError ? 'true' : undefined}>
         <FieldLabel htmlFor="member-cap" optional hint={t('cap-help')}>
           {t('cap')}
         </FieldLabel>
@@ -47,9 +50,12 @@ export const JoinLinkSettings = ({ slug, joinLink }: { slug: string; joinLink: J
           max={MAX_MEMBERS}
           className="max-w-32"
           value={cap}
+          aria-invalid={capError ? true : undefined}
+          aria-describedby={capError ? 'member-cap-error' : undefined}
           onChange={(event) => setCap(event.target.value)}
-          onBlur={() => cap !== String(joinLink.maxMembers ?? '') && save(joinLink.requiresApproval, cap)}
+          onBlur={() => capValid && cap !== String(joinLink.maxMembers ?? '') && save(joinLink.requiresApproval, cap)}
         />
+        {capError && <FieldError id="member-cap-error">{capError}</FieldError>}
       </Field>
       {!joinLink.revoked && (
         <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">

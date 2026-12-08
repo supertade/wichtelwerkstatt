@@ -45,6 +45,29 @@ const giftDayToday = ({ giftDay }: Edition, today: string): Edition['giftDay'] =
   return { date: today, ...(place && { place }), ...(callUrl && { callUrl }) };
 };
 
+type Dates = Pick<Edition, 'giftDay' | 'wishlistBy' | 'postBy' | 'plannedDates'>;
+
+/** What starting gift day early overwrites, kept for "back to shopping". */
+export const plannedDates = ({ giftDay, wishlistBy, postBy }: Dates): NonNullable<Edition['plannedDates']> => ({
+  ...(giftDay && { giftDay }),
+  ...(wishlistBy && { wishlistBy }),
+  ...(postBy && { postBy }),
+});
+
+/** Back to shopping with a new gift day date: the planned time and deadlines again, none after the new date. */
+export const shoppingDates = (edition: Dates, giftDayDate: string): Pick<Edition, 'giftDay' | 'wishlistBy' | 'postBy'> => {
+  const planned = edition.plannedDates;
+  const notAfter = (date: string | undefined) => (date && date > giftDayDate ? giftDayDate : date);
+  const time = planned?.giftDay?.time;
+  const wishlistBy = planned ? notAfter(planned.wishlistBy) : edition.wishlistBy;
+  const postBy = planned ? notAfter(planned.postBy) : edition.postBy;
+  return {
+    giftDay: { ...edition.giftDay, ...(time && { time }), date: giftDayDate },
+    ...(wishlistBy && { wishlistBy }),
+    ...(postBy && { postBy }),
+  };
+};
+
 /** Gift day becomes today; deadlines after today move to today (they can't be after gift day). */
 const datesToday = (edition: Edition, today: string) => {
   const notAfterToday = (date: string | undefined) => (date && date > today ? today : date);
@@ -74,6 +97,7 @@ export const toGiftDayToday = async (db: Collections, group: Group, edition: Edi
         status: 'giftday',
         'statusChangedAt.giftday': now,
         ...datesToday(edition, todayIn(group.timeZone, now)),
+        ...(from === 'drawn' && { plannedDates: plannedDates(edition) }),
         ...(!edition.unwrapOrder && { unwrapOrder: newUnwrapOrder(playerIds(group, edition), now) }),
         ...(isRevealed(edition) && !edition.reveal.revealedAt && { 'reveal.revealedAt': now }),
         updatedAt: now,

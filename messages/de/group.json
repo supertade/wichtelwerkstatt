@@ -57,6 +57,8 @@
       "approval": "Ich lasse Leute selbst rein",
       "cap": "Höchstens",
       "cap-help": "Sind so viele Leute dabei, kann niemand mehr über den Link beitreten.",
+      "cap-range": "Bitte eine Zahl von {min} bis {max}, oder leer lassen.",
+      "save-failed": "Das hat nicht geklappt. Versuch es gleich noch mal.",
       "revoke": "Link ausschalten",
       "regenerate": "Neuen Link erstellen"
     },

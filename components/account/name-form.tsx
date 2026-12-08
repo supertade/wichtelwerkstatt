@@ -18,8 +18,11 @@ export const NameForm = ({ name, email, wide = false }: { name: string; email: s
   const [value, setValue] = useState(name);
   const setName = useMutation(
     trpc.account.setName.mutationOptions({
-      onSuccess: async () => {
-        toast.add({ title: t('profile.saved') });
+      onSuccess: async ({ kept }) => {
+        toast.add({
+          title: t('profile.saved'),
+          description: kept.length > 0 ? t('profile.name-kept', { groups: kept.join(', ') }) : undefined,
+        });
         authClient.$store.notify('$sessionSignal');
         await queryClient.invalidateQueries({ queryKey: trpc.account.get.queryKey() });
       },

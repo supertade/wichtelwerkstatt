@@ -5,16 +5,17 @@ import { keySignUp } from '@/lib/client/key';
 import { useTRPC } from '@/lib/client/trpc';
 import type { JoinPreview } from '@/lib/server/join-preview';
 import { useMutation } from '@tanstack/react-query';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
 import { appErrorCode, knownAppError } from '../group/app-error-code';
 import { KeyLinkCard } from '../key/key-link-card';
+import { rememberLocale } from '../shell/remember-locale';
 import { JoinIntro } from './join-intro';
 import { JoinRequested } from './join-requested';
 import { NameForm } from './name-form';
 
-const knownErrors = ['GROUP_FULL', 'JOIN_LINK_INVALID', 'RATE_LIMITED', 'INVALID_INPUT', 'NAME_TAKEN'] as const;
+const knownErrors = ['GROUP_FULL', 'JOIN_LINK_INVALID', 'JOIN_REFUSED', 'RATE_LIMITED', 'INVALID_INPUT', 'NAME_TAKEN'] as const;
 
 type JoinFlowProps = { slug: string; token: string; preview: JoinPreview };
 
@@ -28,6 +29,7 @@ export const JoinFlow = ({ slug, token, preview }: JoinFlowProps) => {
   const tAuth = useTranslations('auth');
   const trpc = useTRPC();
   const router = useRouter();
+  const locale = useLocale();
   const session = authClient.useSession();
   const [name, setName] = useState('');
   const [ownName, setOwnName] = useState(false);
@@ -71,6 +73,8 @@ export const JoinFlow = ({ slug, token, preview }: JoinFlowProps) => {
   const askName = !signedIn || !session.data?.user.name || ownName;
   const join = async () => {
     if (!signedIn) {
+      // The new account takes the language of this page (the group's, or the one switched to), read from the cookie.
+      rememberLocale(locale);
       const newKey = await signUp.mutateAsync(name.trim()).catch(() => null);
       if (!newKey) return;
       keyShown.current = true;
@@ -82,6 +86,16 @@ export const JoinFlow = ({ slug, token, preview }: JoinFlowProps) => {
     accept.mutate({ groupSlug: slug, token, ...(askName && { name }) });
   };
   const errorCode = accept.error && appErrorCode(accept.error) !== 'NAME_REQUIRED' && knownAppError(accept.error, knownErrors);
+  // Full: a new account here could join nothing and would only be left behind on this device.
+  if (preview.full && !signedIn) {
+    return (
+      <JoinIntro preview={preview}>
+        <Alert variant="danger">
+          <AlertDescription>{t('errors.GROUP_FULL')}</AlertDescription>
+        </Alert>
+      </JoinIntro>
+    );
+  }
 
   return (
     <JoinIntro preview={preview}>

@@ -5,8 +5,8 @@ import { log } from '../log';
 
 /**
  * Scheduled draws: every open edition whose `drawAt` has passed. Safe to call on every
- * cron tick (S7). A draw that can't run (too few people, rules) drops its schedule, so the
- * organizer draws by hand instead of the job retrying every tick.
+ * cron tick (S7). A draw that can't run (too few people, rules) drops its schedule and tells the
+ * organizer (`missedDraw`), who draws by hand instead of the job retrying every tick.
  * `editionIds` (tests only, see JobScope) limits it to those editions, so a test never draws another test's.
  */
 export const runDueDraws = async (now = new Date(), editionIds?: string[]) => {
@@ -24,7 +24,10 @@ export const runDueDraws = async (now = new Date(), editionIds?: string[]) => {
       if (!(error instanceof AppError)) throw error;
       failed.push(edition._id);
       log.warn({ editionId: edition._id, appCode: error.appCode }, 'scheduled draw failed');
-      await db.editions.updateOne({ _id: edition._id, status: 'open' }, { $unset: { drawAt: true }, $set: { updatedAt: now } });
+      await db.editions.updateOne(
+        { _id: edition._id, status: 'open' },
+        { $unset: { drawAt: true }, $set: { missedDraw: { at: edition.drawAt ?? now, reason: error.appCode }, updatedAt: now } }
+      );
     }
   }
   if (due.length > 0) log.info({ drawn: drawn.length, failed: failed.length }, 'scheduled draws');

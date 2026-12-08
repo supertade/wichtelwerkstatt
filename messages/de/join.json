@@ -50,6 +50,7 @@
   "errors": {
     "GROUP_FULL": "Die Gruppe ist voll. Frag die Orga, ob sie Platz macht.",
     "JOIN_LINK_INVALID": "Dieser Link funktioniert nicht mehr. Frag die Orga nach dem neuen.",
+    "JOIN_REFUSED": "Die Orga hat dich aus dieser Gruppe genommen. Wenn das ein Versehen war, frag sie nach einer Einladung.",
     "RATE_LIMITED": "Das sind viele Versuche. Warte kurz und versuch es dann noch mal.",
     "INVALID_INPUT": "Da stimmt etwas nicht. Prüf deinen Namen und versuch es noch mal.",
     "INVITE_INVALID": "Diese Einladung wurde schon benutzt oder ist abgelaufen.",

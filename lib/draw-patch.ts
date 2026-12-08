@@ -36,25 +36,31 @@ export const slotIn = (
 };
 
 /**
- * Someone leaves: A→leaver→B. Preferably A swaps with a random other Santa C (A→D, C→B), so A can't tell who gets B;
- * when no swap fits, A→B. Null when neither works; unchanged when the leaver isn't in the draw.
+ * Someone leaves: A→leaver→B. Preferably A swaps with a random other Santa C who hasn't `started` (A→D, C→B), so A
+ * can't tell who gets B; else A→B; else (A and the leaver gave to each other) a swap with someone who has started,
+ * one changed gift instead of a re-draw for everyone. Null when nothing works; unchanged when the leaver isn't in the
+ * draw. Two left give to each other: better than a Santa giving to someone who's gone (the remove dialog says so).
  */
 export const takeOut = (
   assignments: Assignments,
   leaver: string,
   exclusions: Exclusion[],
-  randomInt: RandomInt
+  randomInt: RandomInt,
+  started: string[] = []
 ): Assignments | null => {
   const { [leaver]: giftee, ...rest } = assignments;
   const santa = Object.keys(rest).find((id) => rest[id] === leaver);
   if (giftee === undefined || santa === undefined) return assignments;
   const allowed = allowedBy(exclusions);
   const swaps = Object.keys(rest).filter((other) => other !== santa && allowed(santa, rest[other]) && allowed(other, giftee));
-  if (swaps.length > 0) {
-    const other = swaps[randomInt(swaps.length)];
+  const swapWith = (candidates: string[]) => {
+    const other = candidates[randomInt(candidates.length)];
     return { ...rest, [santa]: rest[other], [other]: giftee };
-  }
-  return allowed(santa, giftee) ? { ...rest, [santa]: giftee } : null;
+  };
+  const fresh = swaps.filter((other) => !started.includes(other));
+  if (fresh.length > 0) return swapWith(fresh);
+  if (allowed(santa, giftee)) return { ...rest, [santa]: giftee };
+  return swaps.length > 0 ? swapWith(swaps) : null;
 };
 
 /** Santas whose giftee is different (or new) in `next`. */

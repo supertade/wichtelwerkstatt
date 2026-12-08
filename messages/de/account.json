@@ -8,6 +8,7 @@
     "email-label": "E-Mail",
     "save": "Speichern",
     "saved": "Name gespeichert",
+    "name-kept": "In {groups} heißt schon jemand so, dort bleibt dein bisheriger Name.",
     "invalid": "1 bis 50 Zeichen, in einer Zeile.",
     "color-label": "Avatar-Farbe",
     "color-hint": "Gilt in allen deinen Gruppen.",
@@ -92,7 +93,7 @@
   },
   "delete": {
     "title": "Konto löschen",
-    "description": "Damit werden dein Wunschzettel, deine Gruppen, Tipps und Fragen gelöscht. Auslosungen, bei denen du dabei bist, gelten für die anderen weiter, dein Name wird durch „Gelöschtes Konto“ ersetzt. Bist du Orga einer Gruppe, übernimmt die Person, die nach dir als Erste beigetreten ist.",
+    "description": "Damit werden dein Wunschzettel, deine Gruppen, Tipps und Fragen gelöscht. Auslosungen, bei denen du dabei bist, gelten für die anderen weiter, dein Name wird durch „Gelöschtes Konto“ ersetzt. Gehört dir eine Gruppe, übernimmt sie jemand aus der Orga, sonst die Person, die am längsten dabei ist.",
     "open": "Konto und alle Daten löschen",
     "dialog-title": "Dein Konto löschen?",
     "dialog-description": "Das lässt sich nicht rückgängig machen.",
@@ -123,7 +124,7 @@
   "end": {
     "title": "Abmelden oder gehen",
     "sign-out": "Auf diesem Gerät abmelden",
-    "hint": "Löschen lässt sich nicht rückgängig machen. Wo du Orga bist, übernimmt die Person, die nach dir beigetreten ist."
+    "hint": "Löschen lässt sich nicht rückgängig machen. Gehört dir eine Gruppe, übernimmt sie jemand aus der Orga, sonst wer am längsten dabei ist."
   },
   "nav": {
     "label": "Abschnitte",

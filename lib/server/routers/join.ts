@@ -50,7 +50,7 @@ export const joinRouter = router({
       // Someone rejoining keeps what they showed here before; anyone new, invitees included, starts with nothing shown.
       const reusedId = existing?.id ?? invite?.memberId ?? invitedEarlier?.id;
       const reused = group.members.find((m) => m.id === reusedId);
-      if (reused && refusedByLink(reused)) throw new AppError('JOIN_LINK_INVALID');
+      if (reused && refusedByLink(reused)) throw new AppError('JOIN_REFUSED');
       const profile = await memberProfile(ctx.db, ctx.user.id, input.name, (name) => nameTaken(group, name, reusedId));
       const status = group.joinLink.requiresApproval ? 'requested' : 'joined';
       const now = new Date();

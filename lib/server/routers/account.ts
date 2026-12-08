@@ -97,17 +97,23 @@ export const accountRouter = router({
    */
   setName: authedProcedure.input(v.object({ name: PersonName })).mutation(async ({ ctx, input }) => {
     const now = new Date();
-    const previous = await ctx.db.users.findOne({ _id: new ObjectId(ctx.user.id) }, { projection: { name: 1 } });
     await ctx.db.users.updateOne({ _id: new ObjectId(ctx.user.id) }, { $set: { name: input.name, updatedAt: now } });
-    const groups = await ctx.db.groups.find({ 'members.userId': ctx.user.id }).toArray();
+    const groups = await ctx.db.groups.find({ 'members.userId': ctx.user.id, deletedAt: { $exists: false } }).toArray();
+    // Every group follows, except where someone else already has the name: there the old one stays, and the
+    // caller says so. A later change catches up there too.
+    const kept: string[] = [];
     await Promise.all(
       groups.flatMap((group) => {
         const me = group.members.find((m) => m.userId === ctx.user.id);
-        if (!me || me.name !== previous?.name || nameTaken(group, input.name, me.id)) return [];
+        if (!me || me.name === input.name) return [];
+        if (nameTaken(group, input.name, me.id)) {
+          kept.push(group.name);
+          return [];
+        }
         return [ctx.db.groups.updateOne({ _id: group._id, 'members.id': me.id }, { $set: { 'members.$.name': input.name, updatedAt: now } })];
       })
     );
-    return { name: input.name };
+    return { name: input.name, kept };
   }),
 
   /** Like the name, every group shows it. */

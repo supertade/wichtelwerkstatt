@@ -258,6 +258,10 @@ export const Edition = v.object({
    * later edits. Absent: it ended before wishlists were kept. Arrays, so account deletion can pull a person's entry.
    */
   wishlists: v.optional(v.array(v.object({ memberId: Id, wishes: v.array(SavedWish) }))),
+  /** A scheduled draw that couldn't run (too few people, rules): when, and why, for the organizer. */
+  missedDraw: v.optional(v.object({ at: v.date(), reason: v.string() })),
+  /** The dates before gift day was started early: "back to shopping" puts the time and the deadlines back. */
+  plannedDates: v.optional(v.object({ giftDay: v.optional(GiftDay), wishlistBy: v.optional(LocalDate), postBy: v.optional(LocalDate) })),
   /** iCalendar SEQUENCE, absent = 0: bumped when the calendar events change, so re-imports update instead of duplicating. */
   calendarSequence: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0))),
   createdAt: v.date(),
