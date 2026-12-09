@@ -57,6 +57,8 @@
       "approval": "I let people in myself",
       "cap": "Most people",
       "cap-help": "When this many people are in, the link stops letting people join.",
+      "cap-range": "Enter a number from {min} to {max}, or leave it empty.",
+      "save-failed": "That didn't work. Try again in a moment.",
       "revoke": "Turn off the link",
       "regenerate": "Make a new link"
     },

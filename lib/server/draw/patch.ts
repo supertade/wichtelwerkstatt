@@ -63,7 +63,7 @@ export const takeOutOfDraw = (db: Collections, groupId: string, editionId: strin
     if (!(memberId in assignments)) return 'skip';
     const rules = await drawRules(db, group, edition);
     const staying = Object.keys(assignments).filter((id) => id !== memberId);
-    const patched = takeOut(assignments, memberId, effectiveRules(staying, rules), randomInt);
+    const patched = takeOut(assignments, memberId, effectiveRules(staying, rules), randomInt, await startedSantas(db, edition._id));
     if (patched) return { next: patched };
     const rest = drawParticipantIds(group, edition).filter((id) => id !== memberId);
     const stuck = rest.length < MIN_PARTICIPANTS || Boolean(findStuckGivers(rest, rules.standing));
@@ -71,11 +71,17 @@ export const takeOutOfDraw = (db: Collections, groupId: string, editionId: strin
     return stuck ? 'skip' : { next: drawAssignments(rest, effectiveRules(rest, rules), randomInt), redraw: refuse ? 'organizer' : 'leave' };
   });
 
-/** What taking this member out does to the names drawn: nothing (not in the draw), a patch, or a re-draw for everyone. */
+/**
+ * What taking this member out does to the names drawn, as takeOutOfDraw with `refuse` will: nothing (not in the draw),
+ * a patch (`pair` when two are left, who then know each other's Santa), a re-draw for everyone, or `blocked` (too few
+ * left, or no draw fits the rules without them).
+ */
 export const removalEffect = async (db: Collections, group: Group, edition: Edition, memberId: string) => {
   const assignments = edition.draw?.assignments;
   if (edition.status !== 'drawn' || !assignments || !(memberId in assignments)) return 'none';
   const staying = Object.keys(assignments).filter((id) => id !== memberId);
-  const rules = effectiveRules(staying, await drawRules(db, group, edition));
-  return takeOut(assignments, memberId, rules, () => 0) === null ? 'redraw' : 'patch';
+  const rules = await drawRules(db, group, edition);
+  if (takeOut(assignments, memberId, effectiveRules(staying, rules), () => 0) !== null) return staying.length === 2 ? 'pair' : 'patch';
+  const rest = drawParticipantIds(group, edition).filter((id) => id !== memberId);
+  return rest.length < MIN_PARTICIPANTS || findStuckGivers(rest, rules.standing) ? 'blocked' : 'redraw';
 };

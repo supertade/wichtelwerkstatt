@@ -3,7 +3,7 @@ import { todayIn } from '../../local-date';
 import { LocalDate } from '../../schema/common';
 import { MIN_PARTICIPANTS } from '../../schema/group';
 import { playerIds } from '../draw/rules';
-import { finishEdition, toGiftDayToday, wrongStatus } from '../edition/status';
+import { finishEdition, shoppingDates, toGiftDayToday, wrongStatus } from '../edition/status';
 import { AppError } from '../errors';
 import { giftDayUnderway } from '../giftday/giftday-view';
 import { currentEdition } from '../membership';
@@ -59,11 +59,18 @@ export const manageRouter = router({
         {
           $set: {
             status: 'drawn',
-            giftDay: { ...edition.giftDay, date: input.giftDayDate },
+            ...shoppingDates(edition, input.giftDayDate),
             calendarSequence: (edition.calendarSequence ?? 0) + 1,
             updatedAt: now,
           },
-          $unset: { 'statusChangedAt.giftday': true, 'unwrapOrder.progress': true },
+          $unset: {
+            'statusChangedAt.giftday': true,
+            'unwrapOrder.progress': true,
+            plannedDates: true,
+            // Planned without these: the ones datesToday set go too.
+            ...(edition.plannedDates && !edition.plannedDates.wishlistBy && { wishlistBy: true }),
+            ...(edition.plannedDates && !edition.plannedDates.postBy && { postBy: true }),
+          },
         }
       );
       if (saved.matchedCount === 0) throw new AppError('EDITION_CHANGED');

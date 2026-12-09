@@ -2,7 +2,7 @@ import * as v from 'valibot';
 import { isDrawn } from '../../schema/edition';
 import { NudgeKind, type Nudge } from '../../schema/nudge';
 import { ownAndManagedIds, santaActionProcedure, santaViewProcedure } from '../between/santa-role';
-import { newId } from '../db';
+import { randomId } from '../db';
 import { deliveryTime } from '../delivery';
 import { AppError } from '../errors';
 import { enforceRateLimit } from '../rate-limit';
@@ -50,7 +50,7 @@ export const nudgeRouter = router({
     await enforceRateLimit(`nudge:${ctx.edition._id}:${ctx.santa.id}`, { window: NUDGE_INTERVAL_MS / 1000, max: 1 });
     const now = new Date();
     const nudge: Nudge = {
-      _id: newId(),
+      _id: randomId(),
       editionId: ctx.edition._id,
       santaMemberId: ctx.santa.id,
       gifteeMemberId: ctx.giftee.id,

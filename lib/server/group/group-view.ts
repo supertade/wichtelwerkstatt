@@ -94,6 +94,8 @@ export const groupView = async (
       timeZone: group.timeZone,
       giftDay: edition.giftDay,
       drawAt: edition.drawAt,
+      // Until it's rescheduled or drawn by hand.
+      missedDraw: edition.status === 'open' && !edition.drawAt ? edition.missedDraw : undefined,
       drawnAt: edition.statusChangedAt?.drawn,
       wishlistBy: edition.wishlistBy,
       postBy: edition.postBy,

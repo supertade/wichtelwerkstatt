@@ -1,4 +1,5 @@
 import { MongoClient, ObjectId, type Db } from 'mongodb';
+import { randomBytes } from 'node:crypto';
 import type { Claim } from '../schema/claim';
 import type { Edition } from '../schema/edition';
 import type { Gift } from '../schema/gift';
@@ -20,6 +21,9 @@ import { requireEnv } from './env';
 export type UserDoc = User & { _id: ObjectId };
 
 export const newId = (): string => new ObjectId().toHexString();
+
+/** An id without the creation time an ObjectId starts with: for what a giftee sees but mustn't date (questions, Psst!s). */
+export const randomId = (): string => randomBytes(12).toString('hex');
 
 export const isDuplicateKey = (error: unknown) => (error as { code?: number }).code === 11000;
 

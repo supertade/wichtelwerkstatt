@@ -45,8 +45,8 @@ export const EnvelopeCard = ({ onOpen, letter = false }: { onOpen: () => void; l
       <span className={cn('absolute inset-x-0 bottom-[18px] flex flex-col items-center gap-0.5 px-1 text-center', letter ? 'lg:bottom-[34px] lg:gap-1.5' : 'lg:bottom-5')}>
         <span className={cn('font-heading text-[22px]', !letter && 'lg:text-[26px]', big('lg:hidden'))}>{t('envelope-title')}</span>
         {letter && <span className="hidden font-heading text-[40px] lg:inline">{t('seal-title')}</span>}
-        <span className="text-sm font-extrabold text-primary-muted lg:hidden">{t('envelope-hint')}</span>
-        <span className={cn('hidden font-extrabold text-primary-muted lg:inline', letter ? 'text-[17px]' : 'text-[15px]')}>
+        <span className="text-sm font-extrabold text-white lg:hidden">{t('envelope-hint')}</span>
+        <span className={cn('hidden font-extrabold text-white lg:inline', letter ? 'text-[17px]' : 'text-[15px]')}>
           {t(letter ? 'seal-hint' : 'envelope-hint-click')}
         </span>
       </span>

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { keySignIn } from '@/lib/client/key';
+import { keySignIn, type KeyFailure } from '@/lib/client/key';
 import { keyFromLink } from '@/lib/key';
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
@@ -11,18 +11,19 @@ export const KeyForm = ({ onSignedIn }: { onSignedIn: () => void }) => {
   const t = useTranslations('auth.key');
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState(false);
-  const [invalid, setInvalid] = useState(false);
+  const [failed, setFailed] = useState<KeyFailure | null>(null);
+  const invalid = failed !== null;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const key = keyFromLink(value);
-    setInvalid(false);
-    if (!key) return setInvalid(true);
+    setFailed(null);
+    if (!key) return setFailed('invalid');
     setBusy(true);
-    const ok = await keySignIn(key);
+    const result = await keySignIn(key);
     setBusy(false);
-    if (ok) onSignedIn();
-    else setInvalid(true);
+    if (result) setFailed(result);
+    else onSignedIn();
   };
 
   return (
@@ -41,7 +42,7 @@ export const KeyForm = ({ onSignedIn }: { onSignedIn: () => void }) => {
           onChange={(event) => setValue(event.target.value)}
         />
         {invalid ? (
-          <FieldError id="key-link-error">{t('invalid')}</FieldError>
+          <FieldError id="key-link-error">{t(failed)}</FieldError>
         ) : (
           <p id="key-link-hint" className="text-sm text-muted">
             {t('lost')}

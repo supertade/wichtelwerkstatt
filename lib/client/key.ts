@@ -10,17 +10,22 @@ export const keySignUp = async (name: string): Promise<string> => {
   return data.key;
 };
 
-/** Signs in with a key; false when it fits no account. */
-export const keySignIn = async (key: string): Promise<boolean> => {
+/** Why a key opened nothing: it fits no account, or too many tries from this network just now. */
+export type KeyFailure = 'invalid' | 'busy';
+const failure = (error: { status: number }): KeyFailure => (error.status === 429 ? 'busy' : 'invalid');
+
+/** Signs in with a key; null when it worked. */
+export const keySignIn = async (key: string): Promise<KeyFailure | null> => {
   const { error } = await authClient.$fetch('/key/sign-in', { method: 'POST', body: { key } });
-  if (!error) authClient.$store.notify('$sessionSignal');
-  return !error;
+  if (error) return failure(error);
+  authClient.$store.notify('$sessionSignal');
+  return null;
 };
 
 export type KeyOwner = { name: string; current: 'none' | 'same' | 'other'; currentName?: string };
 
-/** Whose key this is, and who is signed in on this device right now; null when it fits no account. */
-export const keyPeek = async (key: string): Promise<KeyOwner | null> => {
+/** Whose key this is, and who is signed in on this device right now. */
+export const keyPeek = async (key: string): Promise<KeyOwner | KeyFailure> => {
   const { data, error } = await authClient.$fetch<KeyOwner>('/key/peek', { method: 'POST', body: { key } });
-  return error || !data ? null : data;
+  return error ? failure(error) : (data ?? 'invalid');
 };

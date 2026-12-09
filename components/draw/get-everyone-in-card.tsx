@@ -29,6 +29,14 @@ export const GetEveryoneInCard = ({ group, edition }: { group: GroupData; editio
         {edition.drawAt && (
           <CardDescription>{t('scheduled', { date: format.dateTime(edition.drawAt, { dateStyle: 'full', timeZone: edition.timeZone }) })}</CardDescription>
         )}
+        {group.me.isOrganizer && edition.missedDraw && (
+          <p role="status" className="rounded-[12px] bg-gold/30 p-3 font-semibold">
+            {t('missed', {
+              date: format.dateTime(edition.missedDraw.at, { dateStyle: 'full', timeZone: edition.timeZone }),
+              reason: edition.missedDraw.reason === 'TOO_FEW_PEOPLE' ? 'few' : edition.missedDraw.reason === 'DRAW_IMPOSSIBLE' ? 'rules' : 'other',
+            })}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {people.length === 0 ? (

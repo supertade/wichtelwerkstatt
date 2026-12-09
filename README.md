@@ -94,6 +94,12 @@ pnpm seed        # (zweites Terminal) leert die lokale Datenbank, legt Demo-Grup
 - Geplante Auslosungen, der Start der Bescherung und das nächtliche Aufräumen laufen im Serverprozess (`lib/server/scheduler.ts`): alle 5 Minuten bzw. einmal am Tag. `pnpm cron tick` oder `pnpm cron retention` stößt einen Lauf sofort an.
 - `pnpm test` führt die Checks unter `tests/` aus.
 - `pnpm e2e` spielt bei laufender App eine komplette Runde mit acht Leuten im Browser durch: Gruppe anlegen, beitreten, Wunschzettel, Auslosung, anonyme Fragen, Bescherung mit Würfeln und Live-Tipps, Rangliste. Wogegen der Lauf geht, steht oben in `e2e/family-run.mjs`. Die CI macht das bei jedem Push.
+- Drei weitere Läufe prüfen, was die Runde nicht abdeckt. Sie brauchen jeweils eine eigene Test-Datenbank, weil sie dort die Limits zurücksetzen:
+  - `e2e/feature-draw.mjs`: Klauwichteln, Gemeinsam schenken, Ausschlüsse, Neuziehung, Nachzügler und Austreten.
+  - `e2e/feature-between.mjs`: „Psst!“ und Fragen mit Zustellzeit, Tipps, Reservierungen, Import, Versand per Post, Kalender und die Bescherungs-Werkzeuge.
+  - `e2e/feature-account.mjs`: Schlüssel-Link, Passkey, Kopplung, Konto, Gruppeneinstellungen, Rechte, Englisch und Barrierefreiheit.
+
+  Aufruf und Variablen stehen jeweils oben in der Datei.
 - `docker compose down` stoppt MongoDB, `docker compose down -v` löscht zusätzlich die Daten.
 
 In `.env.development` stehen die lokalen Einstellungen (im Repo, nur Entwicklungswerte). Abweichungen für den eigenen Rechner, etwa ein anderer Port, gehören in `.env.development.local`.

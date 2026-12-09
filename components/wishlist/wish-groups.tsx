@@ -74,11 +74,13 @@ export const WishGroupsPicker = ({ shownIn, onChange, wishTitle }: WishGroupsPic
   const choices = useGroupChoices();
   if (choices.length === 0) return null;
   const shown = choices.filter((group) => shownIn.includes(group.slug)).map(({ name }) => name);
+  const count = shown.length === choices.length ? t('all-groups', { count: shown.length }) : String(shown.length);
 
   return (
     <Popover>
       {withTooltip(
-        wishTitle ? t('groups-label', { title: wishTitle }) : t('groups', { count: shown.length }),
+        // The name starts with the visible text, so voice control finds the button by what it shows.
+        wishTitle ? t('groups-label', { title: wishTitle }) : `${count} (${t('groups', { count: shown.length })})`,
         <PopoverTrigger
           render={
             wishTitle ? (
@@ -89,7 +91,7 @@ export const WishGroupsPicker = ({ shownIn, onChange, wishTitle }: WishGroupsPic
           }
         >
           <Users aria-hidden="true" />
-          {!wishTitle && (shown.length === choices.length ? t('all-groups', { count: shown.length }) : shown.length)}
+          {!wishTitle && count}
         </PopoverTrigger>
       )}
       <PopoverContent align={wishTitle ? 'end' : 'start'}>

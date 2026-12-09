@@ -50,6 +50,7 @@
   "errors": {
     "GROUP_FULL": "This group is full. Ask the organizer to make room.",
     "JOIN_LINK_INVALID": "This link doesn't work anymore. Ask the organizer for the new one.",
+    "JOIN_REFUSED": "The organizer took you out of this group. If that was a mistake, ask them to invite you.",
     "RATE_LIMITED": "That's a lot of tries. Wait a bit and try again.",
     "INVALID_INPUT": "Something doesn't look right. Check your name and try again.",
     "INVITE_INVALID": "This invite was already used or has expired.",

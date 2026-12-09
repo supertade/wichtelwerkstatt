@@ -1,5 +1,6 @@
-import { useCurrentUser } from '@/lib/client/session';
+import { authClient } from '@/lib/client/auth';
 import { locales, type Locale } from '@/lib/schema/common';
+import { useLocale } from 'next-intl';
 import { useRouter } from 'next/router';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { publicPathOf } from './public-pages';
@@ -27,11 +28,21 @@ let appliedAccountLocale: string | undefined;
 /**
  * The account's language wins once the session arrives, and is remembered so the next load
  * paints in it from the start. Marketing pages keep their URL's language: crawlers must see /en in English.
+ * Someone without an account takes a marketing page's language along, so /en leads on to English app pages.
  */
 export const usePreferredLocale = () => {
   const setLocale = useContext(ClientLocale);
   const isPublicPage = Boolean(publicPathOf(useRouter().pathname));
-  const accountLocale = useCurrentUser()?.locale ?? undefined;
+  const pageLocale = useLocale();
+  const session = authClient.useSession();
+  const accountLocale = session.data?.user.locale ?? undefined;
+
+  useEffect(() => {
+    if (!isPublicPage || session.isPending || session.data || !isLocale(pageLocale)) return;
+    rememberLocale(pageLocale);
+    // App pages reached from here without a reload read the language from this state, not the cookie.
+    setLocale(pageLocale);
+  }, [isPublicPage, pageLocale, session.isPending, session.data]);
 
   useEffect(() => {
     if (isPublicPage || !isLocale(accountLocale) || accountLocale === appliedAccountLocale) return;

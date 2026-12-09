@@ -45,7 +45,7 @@ export const PsstButton = ({ input }: { input: EditionInput }) => {
           <DialogDescription>{t(kind, { name: giftee.name })}</DialogDescription>
         </DialogHeader>
         {nextAt ? (
-          <p className="text-sm text-muted">{t('next', { date: format.dateTime(nextAt, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p>
+          <p className="text-sm text-muted">{t('next', { date: format.dateTime(nextAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) })}</p>
         ) : (
           <DialogFooter>
             <Button disabled={send.isPending} onClick={() => send.mutate({ ...input, kind })}>

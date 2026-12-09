@@ -4,6 +4,7 @@
     "who": "{count, plural, =0 {Noch niemand dabei} one {# Person ist dabei} other {# Personen sind dabei}}",
     "who-names": "{count, plural, one {# Person ist dabei} other {# Personen sind dabei}}: {names}",
     "scheduled": "Die Lose werden am {date} gezogen.",
+    "missed": "Die geplante Auslosung am {date} hat nicht geklappt{reason, select, few {, weil zu wenige dabei waren} rules {, weil die Ausschlüsse so nicht aufgehen} other {}}. Zieh die Lose von Hand oder plan einen neuen Termin.",
     "too-few": "Für die Auslosung {count, plural, one {fehlt noch # Person} other {fehlen noch # Personen}}.",
     "draw": "Lose ziehen",
     "confirm-title": "Jetzt Lose ziehen?",

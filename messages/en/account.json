@@ -8,6 +8,7 @@
     "email-label": "Email",
     "save": "Save",
     "saved": "Name saved",
+    "name-kept": "Someone in {groups} already has that name, so your old name stays there.",
     "invalid": "Use 1 to 50 characters, on one line.",
     "color-label": "Avatar colour",
     "color-hint": "Used in all your groups.",
@@ -92,7 +93,7 @@
   },
   "delete": {
     "title": "Delete account",
-    "description": "This removes your wishlist, your groups, tips and questions. Draws you're part of stay valid for the others, with your name replaced by “Deleted account”. If you organize a group, the person who joined it first after you takes over.",
+    "description": "This removes your wishlist, your groups, tips and questions. Draws you're part of stay valid for the others, with your name replaced by “Deleted account”. If a group is yours, another organizer takes it over, otherwise whoever has been in it longest.",
     "open": "Delete account and all data",
     "dialog-title": "Delete your account?",
     "dialog-description": "This can't be undone. To be sure it's you, we'll email you a code.",
@@ -123,7 +124,7 @@
   "end": {
     "title": "Sign out or leave",
     "sign-out": "Sign out on this device",
-    "hint": "Deleting can't be undone. Where you organise, the person who joined after you takes over."
+    "hint": "Deleting can't be undone. If a group is yours, another organizer takes it over, otherwise whoever has been in it longest."
   },
   "nav": {
     "label": "Sections",

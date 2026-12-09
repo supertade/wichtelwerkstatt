@@ -51,8 +51,14 @@ export const RemovePersonDialog = ({ groupSlug, person, editionStatus, editionKi
         ? 'remove-before'
         : effect.data === 'redraw'
           ? 'remove-redraw'
-          : 'remove-after';
-  const drawRefused = remove.error && ['DRAW_IMPOSSIBLE', 'TOO_FEW_PEOPLE'].includes(appErrorCode(remove.error));
+          : effect.data === 'blocked'
+            ? 'remove-impossible'
+            : effect.data === 'pair'
+              ? 'remove-pair'
+              : 'remove-after';
+  // After the draw the rules can't change any more, so the draw's own advice ("change the exclusions") doesn't fit.
+  const refusedCode = remove.error ? appErrorCode(remove.error) : undefined;
+  const drawRefused = refusedCode === 'DRAW_IMPOSSIBLE' || refusedCode === 'TOO_FEW_PEOPLE';
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -65,7 +71,11 @@ export const RemovePersonDialog = ({ groupSlug, person, editionStatus, editionKi
           <DialogDescription>{t(`people.${description}`, { name: person.name, kind: editionKind })}</DialogDescription>
         </DialogHeader>
         {remove.error &&
-          (drawRefused ? (
+          (drawRefused && drawn ? (
+            <p role="alert" className="text-danger">
+              {t(refusedCode === 'TOO_FEW_PEOPLE' ? 'people.remove-too-few' : 'people.remove-impossible', { name: person.name })}
+            </p>
+          ) : drawRefused ? (
             <DrawError error={remove.error} members={members} />
           ) : (
             <p role="alert" className="text-danger">
@@ -76,7 +86,7 @@ export const RemovePersonDialog = ({ groupSlug, person, editionStatus, editionKi
           <DialogClose render={<Button variant="neutral" />}>{t('people.cancel')}</DialogClose>
           <Button
             variant="danger"
-            disabled={remove.isPending || (drawn && effect.isPending)}
+            disabled={remove.isPending || (drawn && (effect.isPending || effect.data === 'blocked'))}
             onClick={() => remove.mutate({ groupSlug, memberId: person.id })}
           >
             {t('people.remove-confirm', { name: person.name })}

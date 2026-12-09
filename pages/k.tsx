@@ -4,7 +4,7 @@ import { SignInFlow } from '@/components/auth/sign-in-flow';
 import { LogoAnimation } from '@/components/logo-animation/logo-animation';
 import { AppShell } from '@/components/shell/app-shell';
 import { FlowPage } from '@/components/shell/flow-page';
-import { keyPeek, keySignIn, type KeyOwner } from '@/lib/client/key';
+import { keyPeek, keySignIn, type KeyFailure, type KeyOwner } from '@/lib/client/key';
 import { keyFromLink } from '@/lib/key';
 import { loadMessages } from '@/messages/load';
 import type { GetStaticProps } from 'next';
@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 /** Long enough for the flap to open before the page changes. */
 const OPEN_MS = 550;
 
-type State = { step: 'reading' } | { step: 'letter'; key: string; owner: KeyOwner; opening: boolean } | { step: 'failed' };
+type State = { step: 'reading' } | { step: 'letter'; key: string; owner: KeyOwner; opening: boolean } | { step: 'failed'; reason: KeyFailure };
 
 /**
  * Where a key link lands (lib/key.ts). The key sits in the fragment, which never reaches the server or its logs;
@@ -32,21 +32,22 @@ export default function KeyPage() {
     started.current = true;
     const key = keyFromLink(location.hash);
     history.replaceState(history.state, '', location.pathname);
-    if (!key) return setState({ step: 'failed' });
+    if (!key) return setState({ step: 'failed', reason: 'invalid' });
     void keyPeek(key).then((owner) => {
       // Already this person here: nothing to open.
-      if (owner?.current === 'same') location.replace('/app');
-      else setState(owner ? { step: 'letter', key, owner, opening: false } : { step: 'failed' });
+      if (typeof owner === 'string') setState({ step: 'failed', reason: owner });
+      else if (owner.current === 'same') location.replace('/app');
+      else setState({ step: 'letter', key, owner, opening: false });
     });
   }, []);
 
   const open = async () => {
     if (state.step !== 'letter' || state.opening) return;
     setState({ ...state, opening: true });
-    const [ok] = await Promise.all([keySignIn(state.key), new Promise((resolve) => setTimeout(resolve, OPEN_MS))]);
+    const [failed] = await Promise.all([keySignIn(state.key), new Promise((resolve) => setTimeout(resolve, OPEN_MS))]);
     // A full load, so every page starts from the new session.
-    if (ok) location.replace('/app');
-    else setState({ step: 'failed' });
+    if (failed) setState({ step: 'failed', reason: failed });
+    else location.replace('/app');
   };
 
   return (
@@ -56,7 +57,7 @@ export default function KeyPage() {
         <meta name="referrer" content="no-referrer" />
       </Head>
       {state.step === 'failed' ? (
-        <AuthCard title={t('key.sign-in-title')} intro={t('key.invalid')}>
+        <AuthCard title={t('key.sign-in-title')} intro={t(`key.${state.reason}`)}>
           <SignInFlow redirect="/app" />
         </AuthCard>
       ) : state.step === 'letter' ? (

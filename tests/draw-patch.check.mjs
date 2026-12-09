@@ -72,6 +72,26 @@ for (let i = 0; i < 50; i++) {
 assert.equal(takeOut(cycle, 'cee', bobDan, randomInt), null);
 // No swap possible: two people left who may not give to each other.
 assert.equal(takeOut({ ann: 'bob', bob: 'cee', cee: 'ann' }, 'cee', [{ from: 'bob', to: 'ann' }], randomInt), null);
+// Someone has started (Dibs! or a gift marked): never swapped, their giftee stays. Only Bob (the leaver's Santa) or
+// one of the others who haven't started may change.
+for (let i = 0; i < 100; i++) {
+  const next = takeOut(five, 'cee', [], randomInt, ['ann', 'dan']);
+  assert.ok(isValid(next), JSON.stringify(next));
+  assert.equal(next.ann, 'bob');
+  assert.equal(next.dan, 'eve');
+}
+// Everyone else has started: only the leaver's Santa changes, A→B.
+assert.deepEqual(takeOut(five, 'cee', [], randomInt, ['ann', 'dan', 'eve']), { ann: 'bob', bob: 'dan', dan: 'eve', eve: 'ann' });
+// Leaver and their Santa give to each other and everyone else has started: one of them has to swap, which beats a
+// re-draw for everyone.
+const mutual = { ann: 'bob', bob: 'ann', cee: 'dan', dan: 'eve', eve: 'cee' };
+for (let i = 0; i < 50; i++) {
+  const next = takeOut(mutual, 'bob', [], randomInt, ['cee', 'dan', 'eve']);
+  assert.ok(isValid(next), JSON.stringify(next));
+  assert.equal(changedSantas(mutual, next).length, 2, JSON.stringify(next));
+}
+// Two left: they give to each other rather than to someone who's gone.
+assert.deepEqual(takeOut({ ann: 'bob', bob: 'cee', cee: 'ann' }, 'cee', [], randomInt), { ann: 'bob', bob: 'ann' });
 // Not in the draw: unchanged.
 assert.equal(takeOut(cycle, 'zed', [], randomInt), cycle);
 
