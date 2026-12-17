@@ -43,7 +43,9 @@
     "remove-link": "Link zu {shop} entfernen",
     "dear-santa": "Lieber Wichtel, ich wünsche mir …",
     "all-groups": "Alle {count}",
-    "all-groups-chip": "Alle Gruppen"
+    "all-groups-chip": "Alle Gruppen",
+    "unsaved": "Noch nicht gespeichert: Tipp auf „{button}“, dann steht der Wunsch auf deinem Zettel.",
+    "untitled": "Etwas von {shop}"
   },
   "item": {
     "edit": "„{title}“ bearbeiten",
