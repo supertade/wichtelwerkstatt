@@ -43,7 +43,9 @@
     "remove-link": "Remove the link to {shop}",
     "dear-santa": "Dear Santa, I wish for …",
     "all-groups": "All {count}",
-    "all-groups-chip": "All groups"
+    "all-groups-chip": "All groups",
+    "unsaved": "Not saved yet: tap “{button}” to put the wish on your list.",
+    "untitled": "Something from {shop}"
   },
   "item": {
     "edit": "Edit “{title}”",

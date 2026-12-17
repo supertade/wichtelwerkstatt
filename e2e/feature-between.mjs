@@ -337,6 +337,31 @@ const steps = {
     const pasteNotice = await b.page.getByText('Diese Adresse geht nicht').first().waitFor({ timeout: 8000 }).then(() => true, () => false);
     check('Private Adresse eingefügt (Paste): Hinweis „Diese Adresse geht nicht“', pasteNotice);
 
+    // A shop page the server can't read, pasted on a phone: the link shows up in the form at once, but the wish is
+    // only saved with the button. The form has to say so, keep it across pages, and save it without a typed title.
+    const titleField = b.page.locator('input[id$="-title"]').first();
+    const unsavedHint = b.page.getByText('Noch nicht gespeichert').first();
+    await titleField.fill('');
+    await titleField.focus();
+    await b.page.evaluate(() => {
+      const data = new DataTransfer();
+      data.setData('text/plain', 'https://www.gibt-es-nicht.invalid/p/4711');
+      document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    check('Nicht lesbarer Shop eingefügt: Formular sagt sichtbar „Noch nicht gespeichert“', await unsavedHint.waitFor({ timeout: 8000 }).then(() => unsavedHint.isVisible(), () => false));
+    await b.page.goto('/account', { waitUntil: 'networkidle' });
+    await b.page.goto('/wishlist', { waitUntil: 'networkidle' });
+    const linkKept = await b.page.getByText('gibt-es-nicht.invalid').first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+    check('Seitenwechsel: der eingefügte Link ist danach noch im Formular, mit Hinweis', linkKept && (await unsavedHint.isVisible()));
+    await shot(b.page, 'i02-entwurf-nach-seitenwechsel');
+    await b.page.getByRole('button', { name: 'Auf den Zettel' }).click();
+    await sleep(1500);
+    const linkWish = (await api(b.page, 'wish.list', undefined)).data.find((w) => w.links?.some((l) => l.url.includes('gibt-es-nicht.invalid')));
+    check('Ohne getippten Titel: „Auf den Zettel“ speichert den Wunsch als „Etwas von …“', linkWish?.title === 'Etwas von gibt-es-nicht.invalid', linkWish?.title ?? 'nichts gespeichert');
+    await b.page.reload({ waitUntil: 'networkidle' });
+    check('Nach dem Speichern ist der Entwurf weg', !(await unsavedHint.isVisible()) && (await titleField.inputValue()) === '');
+    if (linkWish) await api(b.page, 'wish.delete', { wishId: linkWish.id }, true);
+
     // One request to a public page.
     const ex = await api(b.page, 'import.fromUrl', { url: 'https://example.com/' }, true);
     check('Import von https://example.com liefert einen Titel', ex.ok && /Example Domain/i.test(ex.data?.title ?? ''), JSON.stringify(ex.ok ? ex.data : ex).slice(0, 200));

@@ -6,11 +6,21 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { ChevronDown, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useId, useState, type ClipboardEvent, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ClipboardEvent, type FormEvent, type ReactNode } from 'react';
 import { MAX_WISH_LINKS } from '@/lib/schema/wish';
 import { findUrls, removeUrls } from './text-urls';
 import { useLinkImport } from './use-link-import';
-import { addImportedLink, draftToInput, emptyDraft, type ImportedWish, type WishDraft, type WishInput } from './wish-draft';
+import {
+  addImportedLink,
+  draftToInput,
+  emptyDraft,
+  isDraftChanged,
+  readStoredDraft,
+  titleForSave,
+  type ImportedWish,
+  type WishDraft,
+  type WishInput,
+} from './wish-draft';
 import { WishFormLinks } from './wish-form-links';
 import { WishMoreFields } from './wish-more-fields';
 
@@ -26,7 +36,46 @@ interface WishFormProps {
   compact?: boolean;
   /** Beside the submit button, e.g. the groups that see the wish. */
   children?: ReactNode;
+  /** Keeps an unsaved new wish on the device, so leaving the page doesn't lose it. Cleared with `clearStoredWishDraft`. */
+  storageKey?: string;
 }
+
+export const clearStoredWishDraft = (key: string) => {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Storage off (private mode): nothing was kept.
+  }
+};
+
+/** Restores a kept draft once `key` is known, then keeps the draft up to date while it has something in it. */
+const useStoredDraft = (key: string | undefined, draft: WishDraft, setDraft: (draft: WishDraft) => void) => {
+  const [restoredFor, setRestoredFor] = useState<string>();
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    if (!key || restoredFor === key) return;
+    try {
+      const saved = readStoredDraft(localStorage.getItem(key));
+      if (saved) {
+        setDraft(saved);
+        setRestored(true);
+      }
+    } catch {
+      // Storage off: start empty.
+    }
+    setRestoredFor(key);
+  }, [key]);
+  useEffect(() => {
+    if (!key || restoredFor !== key) return;
+    try {
+      if (isDraftChanged(draft, emptyDraft)) localStorage.setItem(key, JSON.stringify(draft));
+      else localStorage.removeItem(key);
+    } catch {
+      // Full or off: the form still works, it just isn't kept.
+    }
+  }, [key, restoredFor, draft]);
+  return restored;
+};
 
 const hasDetails = (draft: WishDraft) =>
   (Object.keys(emptyDraft) as (keyof WishDraft)[]).some(
@@ -37,12 +86,16 @@ const hasDetails = (draft: WishDraft) =>
  * Add or edit a wish: the wish and notes; a link pasted or typed into either becomes one of the
  * wish's links, read from the page. Editing has the rest under "More details".
  */
-export const WishForm = ({ initial, submitLabel, busy, error, onSubmit, onCancel, autoFocus, compact, children }: WishFormProps) => {
+export const WishForm = ({ initial, submitLabel, busy, error, onSubmit, onCancel, autoFocus, compact, children, storageKey }: WishFormProps) => {
   const t = useTranslations('wishlist');
   const id = useId();
   const [draft, setDraft] = useState(initial);
   const [showMore, setShowMore] = useState(() => hasDetails(initial));
   const links = useLinkImport();
+  const restored = useStoredDraft(storageKey, draft, setDraft);
+  // A pasted link shows up in the form at once but is on nobody's list until saved: say so plainly.
+  const unsaved = isDraftChanged(draft, initial) && (restored || draft.links.length > 0);
+  const status = links.reading ? t('import.busy') : links.notice && !links.added ? links.notice : unsaved ? t('form.unsaved', { button: submitLabel }) : '';
   const update = (changes: Partial<WishDraft>) => setDraft((current) => ({ ...current, ...changes }));
   const addLink = (product: ImportedWish) => {
     setDraft((current) => addImportedLink(current, product));
@@ -76,7 +129,7 @@ export const WishForm = ({ initial, submitLabel, busy, error, onSubmit, onCancel
     // A wish that was only a link no page title could replace keeps the link as its title.
     const next = withLinks.title ? withLinks : { ...withLinks, title: draft.title };
     setDraft(next);
-    onSubmit(draftToInput(next));
+    onSubmit(draftToInput({ ...next, title: titleForSave(next, (shop) => t('form.untitled', { shop })) }));
   };
 
   return (
@@ -87,7 +140,8 @@ export const WishForm = ({ initial, submitLabel, busy, error, onSubmit, onCancel
         </FieldLabel>
         <Input
           id={`${id}-title`}
-          required
+          // A link is enough: titleForSave names the wish after it.
+          required={draft.links.length === 0}
           maxLength={200}
           autoFocus={autoFocus}
           className="h-[54px] border-(length:--border-width) border-outline text-[17px]"
@@ -113,8 +167,8 @@ export const WishForm = ({ initial, submitLabel, busy, error, onSubmit, onCancel
         />
       </Field>
       <WishFormLinks links={draft.links} onChange={(links) => update({ links })} />
-      <p role="status" className={links.added && !links.reading ? 'sr-only' : 'text-sm font-semibold empty:hidden'}>
-        {links.reading ? t('import.busy') : links.notice}
+      <p role="status" className={cn('text-sm font-semibold empty:hidden', unsaved && !links.reading && 'rounded-[12px] bg-gold/30 p-3')}>
+        {status}
       </p>
       {!compact && (
         <>

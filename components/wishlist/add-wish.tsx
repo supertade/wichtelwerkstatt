@@ -1,4 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { authClient } from '@/lib/client/auth';
 import { useTRPC } from '@/lib/client/trpc';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -6,7 +7,7 @@ import { useState } from 'react';
 import { useErrorMessage } from './use-error-message';
 import { useWishMutations } from './use-wish-mutations';
 import { emptyDraft } from './wish-draft';
-import { WishForm } from './wish-form';
+import { clearStoredWishDraft, WishForm } from './wish-form';
 import { isActiveGroup, WishGroupsPicker } from './wish-groups';
 
 /**
@@ -27,6 +28,9 @@ export const AddWish = ({ groupSlug, empty = false }: { groupSlug?: string; empt
   // A group ticked earlier may have ended since (done, white elephant, archived).
   const shownIn = picked ? picked.filter((slug) => activeSlugs.includes(slug)) : activeSlugs;
   const groupSlugs = groupSlug ? [groupSlug] : shownIn;
+  // Per person: on a shared tablet nobody finds someone else's half-written wish.
+  const userId = authClient.useSession().data?.user.id;
+  const storageKey = userId && `wichtelpost:wish-draft:${userId}:${groupSlug ?? 'wishlist'}`;
   const toggle = (slug: string, checked: boolean) =>
     setPicked(checked ? [...shownIn, slug] : shownIn.filter((other) => other !== slug));
 
@@ -53,7 +57,18 @@ export const AddWish = ({ groupSlug, empty = false }: { groupSlug?: string; empt
           // On /wishlist, needs account.groups: it holds the default groups.
           busy={create.isPending || (!groupSlug && !groups.isSuccess)}
           error={create.error ? errorMessage(create.error) : groups.error ? errorMessage(groups.error) : undefined}
-          onSubmit={(input) => create.mutate({ ...input, groupSlugs }, { onSuccess: () => setFormKey((key) => key + 1) })}
+          storageKey={storageKey || undefined}
+          onSubmit={(input) =>
+            create.mutate(
+              { ...input, groupSlugs },
+              {
+                onSuccess: () => {
+                  if (storageKey) clearStoredWishDraft(storageKey);
+                  setFormKey((key) => key + 1);
+                },
+              }
+            )
+          }
         >
           {!groupSlug && <WishGroupsPicker shownIn={shownIn} onChange={toggle} />}
         </WishForm>
